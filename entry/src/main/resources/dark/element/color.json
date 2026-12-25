@@ -1,0 +1,120 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#0A1020"
+    },
+    {
+      "name": "primary",
+      "value": "#7AB8FF"
+    },
+    {
+      "name": "surface",
+      "value": "#14FFFFFF"
+    },
+    {
+      "name": "card_background",
+      "value": "#1FFFFFFF"
+    },
+    {
+      "name": "text_primary",
+      "value": "#F4F8FF"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#A8B7CC"
+    },
+    {
+      "name": "success",
+      "value": "#67DA8D"
+    },
+    {
+      "name": "warning",
+      "value": "#FFB45C"
+    },
+    {
+      "name": "divider",
+      "value": "#26FFFFFF"
+    },
+    {
+      "name": "bg_top",
+      "value": "#0B1730"
+    },
+    {
+      "name": "bg_mid",
+      "value": "#171233"
+    },
+    {
+      "name": "bg_bottom",
+      "value": "#08201F"
+    },
+    {
+      "name": "blob_blue",
+      "value": "#6B3879FF"
+    },
+    {
+      "name": "blob_violet",
+      "value": "#667C5CFF"
+    },
+    {
+      "name": "blob_mint",
+      "value": "#521CB496"
+    },
+    {
+      "name": "blob_pink",
+      "value": "#4DD6549D"
+    },
+    {
+      "name": "blob_amber",
+      "value": "#42E69632"
+    },
+    {
+      "name": "glass_surface",
+      "value": "#1FFFFFFF"
+    },
+    {
+      "name": "glass_surface_strong",
+      "value": "#2EFFFFFF"
+    },
+    {
+      "name": "glass_border",
+      "value": "#33FFFFFF"
+    },
+    {
+      "name": "glass_highlight",
+      "value": "#40FFFFFF"
+    },
+    {
+      "name": "glass_input",
+      "value": "#1FFFFFFF"
+    },
+    {
+      "name": "glass_chip",
+      "value": "#1AFFFFFF"
+    },
+    {
+      "name": "glass_overlay",
+      "value": "#99040A16"
+    },
+    {
+      "name": "glass_shadow",
+      "value": "#66000000"
+    },
+    {
+      "name": "glass_accent_soft",
+      "value": "#337AB8FF"
+    },
+    {
+      "name": "glass_danger_soft",
+      "value": "#33FF6B6B"
+    },
+    {
+      "name": "glass_success_soft",
+      "value": "#3367DA8D"
+    },
+    {
+      "name": "glass_warning_soft",
+      "value": "#33FFB45C"
+    }
+  ]
+}

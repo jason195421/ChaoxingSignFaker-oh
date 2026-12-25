@@ -1,0 +1,1096 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "学习通课程与签到助手"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "学习通课程助手"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "学习通课程助手"
+    },
+    {
+      "name": "page_login",
+      "value": "账号登录"
+    },
+    {
+      "name": "page_courses",
+      "value": "我的课程"
+    },
+    {
+      "name": "page_activities",
+      "value": "签到状态"
+    },
+    {
+      "name": "page_settings",
+      "value": "设置"
+    },
+    {
+      "name": "label_username",
+      "value": "学号 / 手机号"
+    },
+    {
+      "name": "label_password",
+      "value": "密码"
+    },
+    {
+      "name": "action_login",
+      "value": "登录"
+    },
+    {
+      "name": "action_logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "action_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "action_clear_cache",
+      "value": "清除本地账号数据"
+    },
+    {
+      "name": "hint_username",
+      "value": "请输入学号或手机号"
+    },
+    {
+      "name": "hint_password",
+      "value": "请输入密码"
+    },
+    {
+      "name": "hint_empty_courses",
+      "value": "暂无课程数据"
+    },
+    {
+      "name": "hint_empty_activities",
+      "value": "暂无签到活动"
+    },
+    {
+      "name": "hint_readonly_notice",
+      "value": "签到功能仅限本人课程签到使用，请遵守课堂考勤规则。"
+    },
+    {
+      "name": "status_ready",
+      "value": "进行中"
+    },
+    {
+      "name": "status_signed",
+      "value": "已签到"
+    },
+    {
+      "name": "status_ended",
+      "value": "已结束"
+    },
+    {
+      "name": "settings_reminder",
+      "value": "签到状态提醒"
+    },
+    {
+      "name": "settings_reminder_desc",
+      "value": "有进行中的签到活动时在本应用内提示"
+    },
+    {
+      "name": "settings_refresh_interval",
+      "value": "自动刷新间隔（分钟）"
+    },
+    {
+      "name": "settings_preferred_only",
+      "value": "仅显示收藏课程"
+    },
+    {
+      "name": "error_unknown",
+      "value": "未知错误"
+    },
+    {
+      "name": "group_select_account",
+      "value": "选择账号"
+    },
+    {
+      "name": "group_no_accounts",
+      "value": "暂无可用账号，请先登录或添加其他账号"
+    },
+    {
+      "name": "account_self_prefix",
+      "value": "我 · "
+    },
+    {
+      "name": "group_loading",
+      "value": "加载中..."
+    },
+    {
+      "name": "group_load_list",
+      "value": "加载群列表"
+    },
+    {
+      "name": "group_refresh_list",
+      "value": "刷新群列表"
+    },
+    {
+      "name": "group_list_title",
+      "value": "群聊列表"
+    },
+    {
+      "name": "group_selected_tag",
+      "value": "已选择"
+    },
+    {
+      "name": "group_no_courses",
+      "value": "暂无课程，请检查登录的学习通账号是否正确。"
+    },
+    {
+      "name": "group_activities_title",
+      "value": "群内签到活动"
+    },
+    {
+      "name": "group_refresh_activities",
+      "value": "刷新活动"
+    },
+    {
+      "name": "group_no_activities",
+      "value": "该群聊暂无可用签到活动"
+    },
+    {
+      "name": "group_legacy_sign",
+      "value": "旧版签到"
+    },
+    {
+      "name": "group_history_notice",
+      "value": "群签到基于群聊历史消息展示，不会实时推送；请点击刷新活动获取最新签到。"
+    },
+    {
+      "name": "page_group_sign",
+      "value": "群签到"
+    },
+    {
+      "name": "error_select_account",
+      "value": "请先选择账号"
+    },
+    {
+      "name": "error_load_groups_first",
+      "value": "请先加载群列表"
+    },
+    {
+      "name": "error_unknown_sign_type",
+      "value": "无法识别该签到类型"
+    },
+    {
+      "name": "signout_activity_default_name",
+      "value": "签退活动"
+    },
+    {
+      "name": "account_current_title",
+      "value": "当前账号"
+    },
+    {
+      "name": "account_refresh_self",
+      "value": "刷新本人会话"
+    },
+    {
+      "name": "account_manage_face",
+      "value": "管理本人人脸照片"
+    },
+    {
+      "name": "account_other_title",
+      "value": "其他账号（代签）"
+    },
+    {
+      "name": "account_no_other",
+      "value": "暂未添加其他账号"
+    },
+    {
+      "name": "account_face_device_meta",
+      "value": "人脸照片 %d 张 · 设备 %s"
+    },
+    {
+      "name": "account_session_expired",
+      "value": "会话已失效"
+    },
+    {
+      "name": "account_refresh_session",
+      "value": "刷新会话"
+    },
+    {
+      "name": "account_share_link",
+      "value": "分享链接"
+    },
+    {
+      "name": "account_face_photo",
+      "value": "人脸照片"
+    },
+    {
+      "name": "action_delete",
+      "value": "删除"
+    },
+    {
+      "name": "account_share_link_tip",
+      "value": "分享链接（请妥善保管）"
+    },
+    {
+      "name": "account_copy_link",
+      "value": "复制链接"
+    },
+    {
+      "name": "account_delete_confirm",
+      "value": "确认删除该账号及其人脸照片？"
+    },
+    {
+      "name": "action_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "确认删除"
+    },
+    {
+      "name": "account_add_other",
+      "value": "添加其他账号"
+    },
+    {
+      "name": "account_add_password",
+      "value": "账号密码添加"
+    },
+    {
+      "name": "account_add_link",
+      "value": "链接添加"
+    },
+    {
+      "name": "account_add_scan",
+      "value": "扫码添加"
+    },
+    {
+      "name": "account_phone_placeholder",
+      "value": "对方手机号 / 学号"
+    },
+    {
+      "name": "account_password_placeholder",
+      "value": "对方密码"
+    },
+    {
+      "name": "account_adding",
+      "value": "添加中..."
+    },
+    {
+      "name": "account_add_btn",
+      "value": "添加账号"
+    },
+    {
+      "name": "account_link_placeholder",
+      "value": "粘贴分享链接"
+    },
+    {
+      "name": "account_add_link_btn",
+      "value": "添加链接账号"
+    },
+    {
+      "name": "account_authorization_notice",
+      "value": "添加他人账号用于代签前，请确认已获得对方授权。分享链接包含账号登录凭据，请勿泄露给他人。"
+    },
+    {
+      "name": "page_account_manager",
+      "value": "账号管理"
+    },
+    {
+      "name": "account_added_prefix",
+      "value": "已添加账号：%s"
+    },
+    {
+      "name": "account_scan_failed",
+      "value": "扫码失败：%s"
+    },
+    {
+      "name": "account_self_refreshed",
+      "value": "已刷新本人账号信息"
+    },
+    {
+      "name": "account_session_refreshed",
+      "value": "已刷新账号会话"
+    },
+    {
+      "name": "account_share_generate_failed",
+      "value": "生成分享链接失败"
+    },
+    {
+      "name": "account_copy_failed",
+      "value": "复制失败：%s"
+    },
+    {
+      "name": "account_share_copied",
+      "value": "已复制分享链接"
+    },
+    {
+      "name": "account_deleted",
+      "value": "已删除账号"
+    },
+    {
+      "name": "common_unknown_school",
+      "value": "未知学校"
+    },
+    {
+      "name": "error_login_first",
+      "value": "请先登录主账号"
+    },
+    {
+      "name": "error_enter_phone",
+      "value": "请输入手机号"
+    },
+    {
+      "name": "error_enter_password",
+      "value": "请输入密码"
+    },
+    {
+      "name": "error_cannot_add_self",
+      "value": "自己不能添加自己！"
+    },
+    {
+      "name": "error_user_exists",
+      "value": "%s(%s) 用户已经存在！"
+    },
+    {
+      "name": "error_login_failed",
+      "value": "登录错误"
+    },
+    {
+      "name": "error_user_not_found",
+      "value": "用户不存在"
+    },
+    {
+      "name": "error_relogin_failed",
+      "value": "重新登录失败"
+    },
+    {
+      "name": "error_enter_username",
+      "value": "请输入学号或手机号"
+    },
+    {
+      "name": "error_login_parse",
+      "value": "登录响应解析失败"
+    },
+    {
+      "name": "error_unknown_school",
+      "value": "未知学校"
+    },
+    {
+      "name": "error_user_info_failed",
+      "value": "获取用户信息失败，请重新登录"
+    },
+    {
+      "name": "error_course_list",
+      "value": "课程列表返回异常"
+    },
+    {
+      "name": "error_http_empty",
+      "value": "响应内容为空"
+    },
+    {
+      "name": "sign_type_password",
+      "value": "签到码签到"
+    },
+    {
+      "name": "sign_type_location",
+      "value": "位置签到"
+    },
+    {
+      "name": "sign_type_qrcode",
+      "value": "二维码签到"
+    },
+    {
+      "name": "sign_type_photo",
+      "value": "拍照签到"
+    },
+    {
+      "name": "sign_type_gesture",
+      "value": "手势签到"
+    },
+    {
+      "name": "sign_type_unsupported",
+      "value": "暂不支持的签到类型"
+    },
+    {
+      "name": "error_wrong_position_range",
+      "value": "位置不在设置范围内，距离签到点%d米"
+    },
+    {
+      "name": "error_wrong_position_retry",
+      "value": "签到位置超出范围，请重新选择位置"
+    },
+    {
+      "name": "error_face_photo_blocked",
+      "value": "同一张人脸照片多次使用被学习通拦截"
+    },
+    {
+      "name": "error_face_retry_needed",
+      "value": "人脸校验需要重试"
+    },
+    {
+      "name": "error_link_empty",
+      "value": "链接不能为空"
+    },
+    {
+      "name": "error_qr_invalid_link",
+      "value": "二维码不是一个有效的链接"
+    },
+    {
+      "name": "error_link_format",
+      "value": "链接格式错误"
+    },
+    {
+      "name": "error_qr_not_for_add_user",
+      "value": "此二维码不能作用于添加用户"
+    },
+    {
+      "name": "signout_tip_main",
+      "value": "这是一个签退活动，请确保已经签到了本签退活动的主签到活动。\n点击跳转到主签到活动进行签到。"
+    },
+    {
+      "name": "signout_button_main",
+      "value": "跳转主签到活动"
+    },
+    {
+      "name": "signout_tip_published",
+      "value": "此签到已发布签退活动。\n点击跳转到签退活动进行签退。"
+    },
+    {
+      "name": "signout_button_published",
+      "value": "跳转签退活动"
+    },
+    {
+      "name": "signout_tip_unpublished",
+      "value": "此签到活动设置了签退活动，将在%s发布，请发布后及时签退。"
+    },
+    {
+      "name": "signout_button_unpublished",
+      "value": "签退未发布"
+    },
+    {
+      "name": "error_redirect_failed",
+      "value": "跳转失败"
+    },
+    {
+      "name": "error_cloud_token",
+      "value": "获取云盘上传令牌失败"
+    },
+    {
+      "name": "error_upload_image",
+      "value": "上传图片失败"
+    },
+    {
+      "name": "error_face_photo_id",
+      "value": "获取人脸照片ID失败，可能用户没有设置过人脸识别照片"
+    },
+    {
+      "name": "error_sign_info",
+      "value": "获取签到信息失败"
+    },
+    {
+      "name": "error_session_expired",
+      "value": "登录已过期，请重新登录"
+    },
+    {
+      "name": "error_not_in_class",
+      "value": "此用户不在班级"
+    },
+    {
+      "name": "error_face_client_id_missing",
+      "value": "未取得登录时的人脸签到凭据，请刷新账号信息后重试"
+    },
+    {
+      "name": "error_face_credential_parse",
+      "value": "无法解析人脸签到环境凭据，请刷新账号信息后重试"
+    },
+    {
+      "name": "error_face_missing_cid",
+      "value": "人脸签到环境凭据缺少 cid，请刷新账号信息后重试"
+    },
+    {
+      "name": "error_face_missing_sc",
+      "value": "人脸签到环境凭据缺少 sc，请刷新账号信息后重试"
+    },
+    {
+      "name": "error_face_no_credential",
+      "value": "人脸结果校验未生成凭据（%s），请重新进入签到页后重试"
+    },
+    {
+      "name": "error_face_cfr002",
+      "value": "人脸签到环境校验失败（CFR002），请更新学习通并刷新账号信息"
+    },
+    {
+      "name": "error_face_not_prepared",
+      "value": "人脸核验尚未准备完成"
+    },
+    {
+      "name": "error_face_liveness_failed",
+      "value": "活体检测失败"
+    },
+    {
+      "name": "error_face_failed",
+      "value": "未通过人脸校验"
+    },
+    {
+      "name": "error_face_env_abnormal",
+      "value": "签到环境异常，请重新进入签到页"
+    },
+    {
+      "name": "error_sign_code_wrong",
+      "value": "签到码不正确"
+    },
+    {
+      "name": "error_face_verify_failed_suffix",
+      "value": "人脸验证失败: %s"
+    },
+    {
+      "name": "error_late_or_ended",
+      "value": "迟到或签到已结束"
+    },
+    {
+      "name": "error_qr_need_enc",
+      "value": "签到失败：服务端要求提交二维码参数（enc），请重新扫描老师展示的二维码"
+    },
+    {
+      "name": "error_qr_expired",
+      "value": "二维码已过期"
+    },
+    {
+      "name": "error_already_signed",
+      "value": "已经签到过了"
+    },
+    {
+      "name": "error_same_device",
+      "value": "同一设备不允许重复签到，请重置设备码后重试"
+    },
+    {
+      "name": "error_captcha_rejected",
+      "value": "验证码凭据未被接受，请重新验证"
+    },
+    {
+      "name": "error_sign_failed",
+      "value": "签到失败"
+    },
+    {
+      "name": "error_gesture_code",
+      "value": "未能从微信签到页获取手势图案"
+    },
+    {
+      "name": "error_qr_empty",
+      "value": "二维码内容为空"
+    },
+    {
+      "name": "error_qr_invalid",
+      "value": "二维码格式不正确"
+    },
+    {
+      "name": "error_captcha_verify",
+      "value": "验证码校验失败"
+    },
+    {
+      "name": "error_captcha_config",
+      "value": "获取验证码配置失败"
+    },
+    {
+      "name": "error_captcha_image",
+      "value": "获取验证码图片失败"
+    },
+    {
+      "name": "error_captcha_retry",
+      "value": "验证码校验失败，请重试"
+    },
+    {
+      "name": "error_im_no_credential",
+      "value": "未获取到群签到凭据，请刷新账号信息后重试"
+    },
+    {
+      "name": "error_im_login",
+      "value": "获取群签到登录凭据失败"
+    },
+    {
+      "name": "error_group_list",
+      "value": "获取群列表失败"
+    },
+    {
+      "name": "error_attachment_format",
+      "value": "附件格式错误"
+    },
+    {
+      "name": "error_not_course_sign",
+      "value": "非课程签到消息"
+    },
+    {
+      "name": "error_not_sign_attachment",
+      "value": "非签到附件"
+    },
+    {
+      "name": "error_missing_active_id",
+      "value": "缺少签到ID"
+    },
+    {
+      "name": "error_unsupported_sign_type_msg",
+      "value": "不支持的签到类型"
+    },
+    {
+      "name": "error_missing_message_body",
+      "value": "缺少消息体"
+    },
+    {
+      "name": "error_missing_sign_attachment",
+      "value": "缺少签到附件"
+    },
+    {
+      "name": "error_group_not_found",
+      "value": "群聊不存在"
+    },
+    {
+      "name": "error_group_messages",
+      "value": "获取群签到消息失败"
+    },
+    {
+      "name": "profile_reset_device_code_done",
+      "value": "已重置该账号的设备码"
+    },
+    {
+      "name": "error_face_verify_failed",
+      "value": "人脸验证失败"
+    },
+    {
+      "name": "error_unknown_code",
+      "value": "未知错误"
+    },
+    {
+      "name": "page_face_photos",
+      "value": "人脸照片管理"
+    },
+    {
+      "name": "face_select_account",
+      "value": "目标账号"
+    },
+    {
+      "name": "face_upload_album",
+      "value": "从相册上传"
+    },
+    {
+      "name": "face_use_default",
+      "value": "使用默认头像"
+    },
+    {
+      "name": "face_limit_hint",
+      "value": "人脸照片最多保存 %d 张，签到时按使用次数自动选择；未设置照片时会自动使用学习通默认头像。"
+    },
+    {
+      "name": "face_no_photos",
+      "value": "暂未设置人脸照片"
+    },
+    {
+      "name": "face_used_count",
+      "value": "已使用 %d 次"
+    },
+    {
+      "name": "face_failed_before",
+      "value": "曾校验失败"
+    },
+    {
+      "name": "face_clear_confirm",
+      "value": "确认清空全部人脸照片？"
+    },
+    {
+      "name": "face_clear_all",
+      "value": "确认清空"
+    },
+    {
+      "name": "face_clear_btn",
+      "value": "清空全部照片"
+    },
+    {
+      "name": "face_not_found",
+      "value": "未找到目标账号"
+    },
+    {
+      "name": "face_max_reached",
+      "value": "最多保存 %d 张人脸照片"
+    },
+    {
+      "name": "face_pick_failed",
+      "value": "选择图片失败：%s"
+    },
+    {
+      "name": "face_upload_failed",
+      "value": "上传人脸照片失败"
+    },
+    {
+      "name": "face_added",
+      "value": "已添加人脸照片"
+    },
+    {
+      "name": "face_default_failed",
+      "value": "获取默认头像失败"
+    },
+    {
+      "name": "face_default_added",
+      "value": "已添加默认头像照片"
+    },
+    {
+      "name": "face_deleted",
+      "value": "已删除人脸照片"
+    },
+    {
+      "name": "face_cleared",
+      "value": "已清空人脸照片"
+    },
+    {
+      "name": "settings_section_features",
+      "value": "功能"
+    },
+    {
+      "name": "settings_open_accounts",
+      "value": "账号管理（添加 / 分享 / 其他账号）"
+    },
+    {
+      "name": "settings_open_groups",
+      "value": "群签到（群聊签到活动）"
+    },
+    {
+      "name": "settings_disclaimer",
+      "value": "签到功能仅限本人课程签到使用，请遵守课堂考勤规则"
+    },
+    {
+      "name": "login_hint",
+      "value": "使用本人学习通账号登录，支持查看课程与本人签到"
+    },
+    {
+      "name": "sign_loading",
+      "value": "正在加载签到信息..."
+    },
+    {
+      "name": "sign_title",
+      "value": "签到"
+    },
+    {
+      "name": "sign_out_tip_title",
+      "value": "签到 / 签退提示"
+    },
+    {
+      "name": "sign_jumping",
+      "value": "跳转中..."
+    },
+    {
+      "name": "sign_accounts_title",
+      "value": "签到账号（可多选代签）"
+    },
+    {
+      "name": "sign_accounts_hint",
+      "value": "将依次为选中账号签到，签到详情基于当前主账号加载"
+    },
+    {
+      "name": "sign_accounts_selected",
+      "value": "已选 %d/%d"
+    },
+    {
+      "name": "sign_select_all",
+      "value": "全选"
+    },
+    {
+      "name": "sign_select_self",
+      "value": "仅自己"
+    },
+    {
+      "name": "sign_self_prefix",
+      "value": "我 · "
+    },
+    {
+      "name": "sign_need_one_account",
+      "value": "至少保留一个签到账号"
+    },
+    {
+      "name": "sign_face_hint_with_photos",
+      "value": "本次签到需要人脸核验，将自动使用已保存的人脸照片完成核验（已保存 %d 张）"
+    },
+    {
+      "name": "sign_face_hint_default",
+      "value": "本次签到需要人脸核验，未保存人脸照片时将使用默认头像完成核验"
+    },
+    {
+      "name": "sign_captcha_hint",
+      "value": "该签到可能需要滑块验证码，提交时请按提示完成验证"
+    },
+    {
+      "name": "sign_signing",
+      "value": "签到中..."
+    },
+    {
+      "name": "sign_submit",
+      "value": "立即签到"
+    },
+    {
+      "name": "sign_result_title",
+      "value": "签到结果"
+    },
+    {
+      "name": "sign_retry_failed",
+      "value": "重试失败账号"
+    },
+    {
+      "name": "sign_result_success",
+      "value": "签到成功"
+    },
+    {
+      "name": "sign_result_already",
+      "value": "已签到过"
+    },
+    {
+      "name": "sign_result_success_multi",
+      "value": "%d 个账号签到成功"
+    },
+    {
+      "name": "sign_result_partial",
+      "value": "成功 %d 个，失败 %d 个"
+    },
+    {
+      "name": "sign_result_failed_some",
+      "value": "%d 个账号签到失败"
+    },
+    {
+      "name": "sign_result_all_failed",
+      "value": "全部账号签到失败"
+    },
+    {
+      "name": "sign_result_signing_account",
+      "value": "正在为 %s 签到..."
+    },
+    {
+      "name": "sign_result_account_missing",
+      "value": "账号不存在"
+    },
+    {
+      "name": "sign_result_prepare_failed",
+      "value": "签到准备失败"
+    },
+    {
+      "name": "sign_result_captcha_incomplete",
+      "value": "未完成安全验证"
+    },
+    {
+      "name": "sign_result_captcha_failed",
+      "value": "安全验证未通过，请重试"
+    },
+    {
+      "name": "sign_type_code_title",
+      "value": "签到码"
+    },
+    {
+      "name": "sign_type_code_placeholder",
+      "value": "请输入%d位签到码"
+    },
+    {
+      "name": "sign_type_gesture_title",
+      "value": "签到手势"
+    },
+    {
+      "name": "sign_type_gesture_empty",
+      "value": "未获取到手势"
+    },
+    {
+      "name": "sign_type_gesture_retry",
+      "value": "未获取到签到手势，请刷新重试"
+    },
+    {
+      "name": "sign_type_location_title",
+      "value": "位置签到"
+    },
+    {
+      "name": "sign_type_location_center",
+      "value": "签到点中心：%s, %s"
+    },
+    {
+      "name": "sign_type_location_range",
+      "value": "允许范围：%d 米"
+    },
+    {
+      "name": "sign_type_location_confirm",
+      "value": "请在下方确认或修改签到位置"
+    },
+    {
+      "name": "sign_type_qr_title",
+      "value": "二维码签到"
+    },
+    {
+      "name": "sign_type_qr_refresh_hint",
+      "value": "该二维码会定时刷新，请使用最新二维码签到"
+    },
+    {
+      "name": "sign_type_qr_scan",
+      "value": "扫描二维码"
+    },
+    {
+      "name": "sign_type_qr_paste_placeholder",
+      "value": "或粘贴二维码内容"
+    },
+    {
+      "name": "sign_type_qr_parse",
+      "value": "解析二维码内容"
+    },
+    {
+      "name": "sign_type_photo_title",
+      "value": "拍照签到"
+    },
+    {
+      "name": "sign_type_photo_pick_hint",
+      "value": "请选择一张照片用于签到"
+    },
+    {
+      "name": "sign_type_photo_pick",
+      "value": "选择图片"
+    },
+    {
+      "name": "sign_type_photo_not_required",
+      "value": "本次签到无需拍照，可直接提交"
+    },
+    {
+      "name": "sign_location_title",
+      "value": "签到位置"
+    },
+    {
+      "name": "sign_lat",
+      "value": "纬度"
+    },
+    {
+      "name": "sign_lng",
+      "value": "经度"
+    },
+    {
+      "name": "sign_lat_placeholder",
+      "value": "例如 39.904200"
+    },
+    {
+      "name": "sign_lng_placeholder",
+      "value": "例如 116.407400"
+    },
+    {
+      "name": "sign_address",
+      "value": "位置描述"
+    },
+    {
+      "name": "sign_address_placeholder",
+      "value": "例如 教学楼A座"
+    },
+    {
+      "name": "sign_address_default",
+      "value": "签到点"
+    },
+    {
+      "name": "sign_captcha_title",
+      "value": "安全验证"
+    },
+    {
+      "name": "sign_captcha_drag",
+      "value": "拖动滑块完成拼图"
+    },
+    {
+      "name": "sign_captcha_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "sign_captcha_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "sign_not_supported",
+      "value": "暂不支持该类型的签到"
+    },
+    {
+      "name": "sign_login_or_add",
+      "value": "请先登录或添加账号"
+    },
+    {
+      "name": "sign_need_one_selected",
+      "value": "请至少选择一个签到账号"
+    },
+    {
+      "name": "sign_info_not_loaded",
+      "value": "签到信息尚未加载完成"
+    },
+    {
+      "name": "sign_enter_code",
+      "value": "请输入签到码"
+    },
+    {
+      "name": "sign_enter_qr",
+      "value": "请先扫描或粘贴二维码内容"
+    },
+    {
+      "name": "sign_photo_select",
+      "value": "请先选择照片"
+    },
+    {
+      "name": "sign_enter_lat",
+      "value": "请输入纬度"
+    },
+    {
+      "name": "sign_enter_lng",
+      "value": "请输入经度"
+    },
+    {
+      "name": "sign_lat_format",
+      "value": "纬度格式不正确"
+    },
+    {
+      "name": "sign_lng_format",
+      "value": "经度格式不正确"
+    },
+    {
+      "name": "sign_lat_range",
+      "value": "纬度必须在 -90 到 90 之间"
+    },
+    {
+      "name": "sign_lng_range",
+      "value": "经度必须在 -180 到 180 之间"
+    },
+    {
+      "name": "sign_qr_expired_rescan",
+      "value": "二维码已过期，请重新扫描"
+    },
+    {
+      "name": "sign_qr_valid",
+      "value": "二维码有效"
+    },
+    {
+      "name": "sign_qr_unknown",
+      "value": "无法确认二维码是否过期"
+    },
+    {
+      "name": "sign_qr_summary",
+      "value": "活动ID：%s  码：%s  enc：%s"
+    },
+    {
+      "name": "sign_qr_has_enc",
+      "value": "已包含"
+    },
+    {
+      "name": "sign_qr_no_enc",
+      "value": "无"
+    },
+    {
+      "name": "sign_scan_failed",
+      "value": "扫码失败：%s"
+    },
+    {
+      "name": "sign_photo_pick_failed",
+      "value": "选择图片失败：%s"
+    },
+    {
+      "name": "sign_photo_read_failed",
+      "value": "读取图片失败：%s"
+    },
+    {
+      "name": "sign_completed_before",
+      "value": "您已完成过该签到"
+    },
+    {
+      "name": "sign_ended",
+      "value": "签到已截止"
+    },
+    {
+      "name": "sign_activity_invalid",
+      "value": "签到活动无效"
+    }
+  ]
+}

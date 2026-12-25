@@ -1,0 +1,1096 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Chaoxing course and sign-in assistant"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Chaoxing Course Companion"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Chaoxing Companion"
+    },
+    {
+      "name": "page_login",
+      "value": "Sign in"
+    },
+    {
+      "name": "page_courses",
+      "value": "My Courses"
+    },
+    {
+      "name": "page_activities",
+      "value": "Sign-in Status"
+    },
+    {
+      "name": "page_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "label_username",
+      "value": "Student ID / Phone"
+    },
+    {
+      "name": "label_password",
+      "value": "Password"
+    },
+    {
+      "name": "action_login",
+      "value": "Sign In"
+    },
+    {
+      "name": "action_logout",
+      "value": "Sign Out"
+    },
+    {
+      "name": "action_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "action_clear_cache",
+      "value": "Clear Local Account Data"
+    },
+    {
+      "name": "hint_username",
+      "value": "Enter student ID or phone"
+    },
+    {
+      "name": "hint_password",
+      "value": "Enter password"
+    },
+    {
+      "name": "hint_empty_courses",
+      "value": "No courses yet"
+    },
+    {
+      "name": "hint_empty_activities",
+      "value": "No sign-in activities"
+    },
+    {
+      "name": "hint_readonly_notice",
+      "value": "Use sign-in only for your own courses and follow classroom attendance rules."
+    },
+    {
+      "name": "status_ready",
+      "value": "Active"
+    },
+    {
+      "name": "status_signed",
+      "value": "Signed"
+    },
+    {
+      "name": "status_ended",
+      "value": "Ended"
+    },
+    {
+      "name": "settings_reminder",
+      "value": "Sign-in reminders"
+    },
+    {
+      "name": "settings_reminder_desc",
+      "value": "Show an in-app hint when a sign-in is active"
+    },
+    {
+      "name": "settings_refresh_interval",
+      "value": "Auto-refresh interval (minutes)"
+    },
+    {
+      "name": "settings_preferred_only",
+      "value": "Show favorite courses only"
+    },
+    {
+      "name": "error_unknown",
+      "value": "Unknown error"
+    },
+    {
+      "name": "group_select_account",
+      "value": "Choose account"
+    },
+    {
+      "name": "group_no_accounts",
+      "value": "No accounts available. Sign in or add another account first."
+    },
+    {
+      "name": "account_self_prefix",
+      "value": "Me · "
+    },
+    {
+      "name": "group_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "group_load_list",
+      "value": "Load Groups"
+    },
+    {
+      "name": "group_refresh_list",
+      "value": "Refresh Groups"
+    },
+    {
+      "name": "group_list_title",
+      "value": "Chat Groups"
+    },
+    {
+      "name": "group_selected_tag",
+      "value": "Selected"
+    },
+    {
+      "name": "group_no_courses",
+      "value": "No courses found. Check whether the Chaoxing account is correct."
+    },
+    {
+      "name": "group_activities_title",
+      "value": "Group Sign-in Activities"
+    },
+    {
+      "name": "group_refresh_activities",
+      "value": "Refresh"
+    },
+    {
+      "name": "group_no_activities",
+      "value": "No sign-in activities in this group"
+    },
+    {
+      "name": "group_legacy_sign",
+      "value": "Legacy sign-in"
+    },
+    {
+      "name": "group_history_notice",
+      "value": "Group sign-ins come from chat history and are not pushed in real time. Tap Refresh to fetch the latest ones."
+    },
+    {
+      "name": "page_group_sign",
+      "value": "Group Sign-in"
+    },
+    {
+      "name": "error_select_account",
+      "value": "Select an account first"
+    },
+    {
+      "name": "error_load_groups_first",
+      "value": "Load the group list first"
+    },
+    {
+      "name": "error_unknown_sign_type",
+      "value": "Unrecognized sign-in type"
+    },
+    {
+      "name": "signout_activity_default_name",
+      "value": "Sign-out Activity"
+    },
+    {
+      "name": "account_current_title",
+      "value": "Current Account"
+    },
+    {
+      "name": "account_refresh_self",
+      "value": "Refresh My Session"
+    },
+    {
+      "name": "account_manage_face",
+      "value": "My Face Photos"
+    },
+    {
+      "name": "account_other_title",
+      "value": "Other Accounts (Proxy Sign-in)"
+    },
+    {
+      "name": "account_no_other",
+      "value": "No other accounts added"
+    },
+    {
+      "name": "account_face_device_meta",
+      "value": "%d face photos · Device %s"
+    },
+    {
+      "name": "account_session_expired",
+      "value": "Session expired"
+    },
+    {
+      "name": "account_refresh_session",
+      "value": "Refresh Session"
+    },
+    {
+      "name": "account_share_link",
+      "value": "Share Link"
+    },
+    {
+      "name": "account_face_photo",
+      "value": "Face Photos"
+    },
+    {
+      "name": "action_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "account_share_link_tip",
+      "value": "Share Link (keep it safe)"
+    },
+    {
+      "name": "account_copy_link",
+      "value": "Copy Link"
+    },
+    {
+      "name": "account_delete_confirm",
+      "value": "Delete this account and its face photos?"
+    },
+    {
+      "name": "action_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "action_confirm_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "account_add_other",
+      "value": "Add Another Account"
+    },
+    {
+      "name": "account_add_password",
+      "value": "Add by Password"
+    },
+    {
+      "name": "account_add_link",
+      "value": "Add by Link"
+    },
+    {
+      "name": "account_add_scan",
+      "value": "Scan QR Code"
+    },
+    {
+      "name": "account_phone_placeholder",
+      "value": "Their phone / student ID"
+    },
+    {
+      "name": "account_password_placeholder",
+      "value": "Their password"
+    },
+    {
+      "name": "account_adding",
+      "value": "Adding..."
+    },
+    {
+      "name": "account_add_btn",
+      "value": "Add Account"
+    },
+    {
+      "name": "account_link_placeholder",
+      "value": "Paste share link"
+    },
+    {
+      "name": "account_add_link_btn",
+      "value": "Add Linked Account"
+    },
+    {
+      "name": "account_authorization_notice",
+      "value": "Make sure you have the other person's permission before adding their account for proxy sign-in. Share links contain login credentials; do not share them with anyone else."
+    },
+    {
+      "name": "page_account_manager",
+      "value": "Account Manager"
+    },
+    {
+      "name": "account_added_prefix",
+      "value": "Account added: %s"
+    },
+    {
+      "name": "account_scan_failed",
+      "value": "Scan failed: %s"
+    },
+    {
+      "name": "account_self_refreshed",
+      "value": "My account info refreshed"
+    },
+    {
+      "name": "account_session_refreshed",
+      "value": "Account session refreshed"
+    },
+    {
+      "name": "account_share_generate_failed",
+      "value": "Failed to generate share link"
+    },
+    {
+      "name": "account_copy_failed",
+      "value": "Copy failed: %s"
+    },
+    {
+      "name": "account_share_copied",
+      "value": "Share link copied"
+    },
+    {
+      "name": "account_deleted",
+      "value": "Account deleted"
+    },
+    {
+      "name": "common_unknown_school",
+      "value": "Unknown School"
+    },
+    {
+      "name": "error_login_first",
+      "value": "Please sign in to the main account first"
+    },
+    {
+      "name": "error_enter_phone",
+      "value": "Please enter a phone number"
+    },
+    {
+      "name": "error_enter_password",
+      "value": "Please enter a password"
+    },
+    {
+      "name": "error_cannot_add_self",
+      "value": "You cannot add yourself!"
+    },
+    {
+      "name": "error_user_exists",
+      "value": "%s (%s) already exists!"
+    },
+    {
+      "name": "error_login_failed",
+      "value": "Login failed"
+    },
+    {
+      "name": "error_user_not_found",
+      "value": "Account not found"
+    },
+    {
+      "name": "error_relogin_failed",
+      "value": "Failed to sign in again"
+    },
+    {
+      "name": "error_enter_username",
+      "value": "Please enter your student ID or phone number"
+    },
+    {
+      "name": "error_login_parse",
+      "value": "Failed to parse login response"
+    },
+    {
+      "name": "error_unknown_school",
+      "value": "Unknown School"
+    },
+    {
+      "name": "error_user_info_failed",
+      "value": "Failed to load account info, please sign in again"
+    },
+    {
+      "name": "error_course_list",
+      "value": "Unexpected course list response"
+    },
+    {
+      "name": "error_http_empty",
+      "value": "Empty response body"
+    },
+    {
+      "name": "sign_type_password",
+      "value": "Code Sign-in"
+    },
+    {
+      "name": "sign_type_location",
+      "value": "Location Sign-in"
+    },
+    {
+      "name": "sign_type_qrcode",
+      "value": "QR Code Sign-in"
+    },
+    {
+      "name": "sign_type_photo",
+      "value": "Photo Sign-in"
+    },
+    {
+      "name": "sign_type_gesture",
+      "value": "Gesture Sign-in"
+    },
+    {
+      "name": "sign_type_unsupported",
+      "value": "Unsupported sign-in type"
+    },
+    {
+      "name": "error_wrong_position_range",
+      "value": "Out of the allowed range, %d m from the sign-in point"
+    },
+    {
+      "name": "error_wrong_position_retry",
+      "value": "Sign-in location is out of range, please choose again"
+    },
+    {
+      "name": "error_face_photo_blocked",
+      "value": "The same face photo has been used too many times and was rejected"
+    },
+    {
+      "name": "error_face_retry_needed",
+      "value": "Face verification needs a retry"
+    },
+    {
+      "name": "error_link_empty",
+      "value": "Link cannot be empty"
+    },
+    {
+      "name": "error_qr_invalid_link",
+      "value": "The QR code is not a valid link"
+    },
+    {
+      "name": "error_link_format",
+      "value": "Invalid link format"
+    },
+    {
+      "name": "error_qr_not_for_add_user",
+      "value": "This QR code cannot be used to add an account"
+    },
+    {
+      "name": "signout_tip_main",
+      "value": "This is a sign-out activity. Make sure you have signed in to its main sign-in activity.\nTap to go to the main sign-in activity and sign in."
+    },
+    {
+      "name": "signout_button_main",
+      "value": "Go to Main Sign-in"
+    },
+    {
+      "name": "signout_tip_published",
+      "value": "A sign-out activity has been published.\nTap to go to the sign-out activity and sign out."
+    },
+    {
+      "name": "signout_button_published",
+      "value": "Go to Sign-out"
+    },
+    {
+      "name": "signout_tip_unpublished",
+      "value": "A sign-out activity is scheduled for %s. Please sign out in time once it is published."
+    },
+    {
+      "name": "signout_button_unpublished",
+      "value": "Sign-out Not Published"
+    },
+    {
+      "name": "error_redirect_failed",
+      "value": "Navigation failed"
+    },
+    {
+      "name": "error_cloud_token",
+      "value": "Failed to get cloud upload token"
+    },
+    {
+      "name": "error_upload_image",
+      "value": "Failed to upload image"
+    },
+    {
+      "name": "error_face_photo_id",
+      "value": "Failed to get face photo ID; the user may not have set a face recognition photo"
+    },
+    {
+      "name": "error_sign_info",
+      "value": "Failed to get sign-in info"
+    },
+    {
+      "name": "error_session_expired",
+      "value": "Session expired, please sign in again"
+    },
+    {
+      "name": "error_not_in_class",
+      "value": "This user is not in the class"
+    },
+    {
+      "name": "error_face_client_id_missing",
+      "value": "Face sign-in credentials were not obtained at login; refresh the account and try again"
+    },
+    {
+      "name": "error_face_credential_parse",
+      "value": "Failed to parse face sign-in environment credentials; refresh the account and try again"
+    },
+    {
+      "name": "error_face_missing_cid",
+      "value": "Face sign-in credentials are missing cid; refresh the account and try again"
+    },
+    {
+      "name": "error_face_missing_sc",
+      "value": "Face sign-in credentials are missing sc; refresh the account and try again"
+    },
+    {
+      "name": "error_face_no_credential",
+      "value": "Face verification did not produce credentials (%s); re-enter the sign-in page and try again"
+    },
+    {
+      "name": "error_face_cfr002",
+      "value": "Face sign-in environment check failed (CFR002); update Chaoxing and refresh the account"
+    },
+    {
+      "name": "error_face_not_prepared",
+      "value": "Face verification is not ready yet"
+    },
+    {
+      "name": "error_face_liveness_failed",
+      "value": "Liveness detection failed"
+    },
+    {
+      "name": "error_face_failed",
+      "value": "Face verification failed"
+    },
+    {
+      "name": "error_face_env_abnormal",
+      "value": "Sign-in environment abnormal, please re-enter the sign-in page"
+    },
+    {
+      "name": "error_sign_code_wrong",
+      "value": "Incorrect sign-in code"
+    },
+    {
+      "name": "error_face_verify_failed_suffix",
+      "value": "Face verification failed: %s"
+    },
+    {
+      "name": "error_late_or_ended",
+      "value": "You are late or sign-in has ended"
+    },
+    {
+      "name": "error_qr_need_enc",
+      "value": "Sign-in failed: the server requires the QR code parameter (enc); scan the QR code shown by the teacher again"
+    },
+    {
+      "name": "error_qr_expired",
+      "value": "QR code expired"
+    },
+    {
+      "name": "error_already_signed",
+      "value": "Already signed in"
+    },
+    {
+      "name": "error_same_device",
+      "value": "The same device cannot sign in repeatedly; reset the device code and try again"
+    },
+    {
+      "name": "error_captcha_rejected",
+      "value": "Captcha token was rejected, please verify again"
+    },
+    {
+      "name": "error_sign_failed",
+      "value": "Sign-in failed"
+    },
+    {
+      "name": "error_gesture_code",
+      "value": "Failed to get the gesture pattern from the WeChat sign-in page"
+    },
+    {
+      "name": "error_qr_empty",
+      "value": "QR code content is empty"
+    },
+    {
+      "name": "error_qr_invalid",
+      "value": "Invalid QR code format"
+    },
+    {
+      "name": "error_captcha_verify",
+      "value": "Captcha verification failed"
+    },
+    {
+      "name": "error_captcha_config",
+      "value": "Failed to get captcha configuration"
+    },
+    {
+      "name": "error_captcha_image",
+      "value": "Failed to get captcha image"
+    },
+    {
+      "name": "error_captcha_retry",
+      "value": "Captcha verification failed, please try again"
+    },
+    {
+      "name": "error_im_no_credential",
+      "value": "No chat-group sign-in credentials; refresh the account and try again"
+    },
+    {
+      "name": "error_im_login",
+      "value": "Failed to get chat-group sign-in credentials"
+    },
+    {
+      "name": "error_group_list",
+      "value": "Failed to get group list"
+    },
+    {
+      "name": "error_attachment_format",
+      "value": "Invalid attachment format"
+    },
+    {
+      "name": "error_not_course_sign",
+      "value": "Not a course sign-in message"
+    },
+    {
+      "name": "error_not_sign_attachment",
+      "value": "Not a sign-in attachment"
+    },
+    {
+      "name": "error_missing_active_id",
+      "value": "Missing sign-in ID"
+    },
+    {
+      "name": "error_unsupported_sign_type_msg",
+      "value": "Unsupported sign-in type"
+    },
+    {
+      "name": "error_missing_message_body",
+      "value": "Missing message body"
+    },
+    {
+      "name": "error_missing_sign_attachment",
+      "value": "Missing sign-in attachment"
+    },
+    {
+      "name": "error_group_not_found",
+      "value": "Group chat not found"
+    },
+    {
+      "name": "error_group_messages",
+      "value": "Failed to get group sign-in messages"
+    },
+    {
+      "name": "profile_reset_device_code_done",
+      "value": "Device code reset for this account"
+    },
+    {
+      "name": "error_face_verify_failed",
+      "value": "Face verification failed"
+    },
+    {
+      "name": "error_unknown_code",
+      "value": "unknown error"
+    },
+    {
+      "name": "page_face_photos",
+      "value": "Face Photo Manager"
+    },
+    {
+      "name": "face_select_account",
+      "value": "Target Account"
+    },
+    {
+      "name": "face_upload_album",
+      "value": "Upload from Album"
+    },
+    {
+      "name": "face_use_default",
+      "value": "Use Default Avatar"
+    },
+    {
+      "name": "face_limit_hint",
+      "value": "You can keep up to %d face photos; sign-in picks one automatically by usage count. If none are set, the default Chaoxing avatar is used."
+    },
+    {
+      "name": "face_no_photos",
+      "value": "No face photos set"
+    },
+    {
+      "name": "face_used_count",
+      "value": "Used %d times"
+    },
+    {
+      "name": "face_failed_before",
+      "value": "Failed before"
+    },
+    {
+      "name": "face_clear_confirm",
+      "value": "Clear all face photos?"
+    },
+    {
+      "name": "face_clear_all",
+      "value": "Clear All"
+    },
+    {
+      "name": "face_clear_btn",
+      "value": "Clear All Photos"
+    },
+    {
+      "name": "face_not_found",
+      "value": "Target account not found"
+    },
+    {
+      "name": "face_max_reached",
+      "value": "You can keep at most %d face photos"
+    },
+    {
+      "name": "face_pick_failed",
+      "value": "Failed to pick image: %s"
+    },
+    {
+      "name": "face_upload_failed",
+      "value": "Failed to upload face photo"
+    },
+    {
+      "name": "face_added",
+      "value": "Face photo added"
+    },
+    {
+      "name": "face_default_failed",
+      "value": "Failed to get default avatar"
+    },
+    {
+      "name": "face_default_added",
+      "value": "Default avatar photo added"
+    },
+    {
+      "name": "face_deleted",
+      "value": "Face photo deleted"
+    },
+    {
+      "name": "face_cleared",
+      "value": "Face photos cleared"
+    },
+    {
+      "name": "settings_section_features",
+      "value": "Features"
+    },
+    {
+      "name": "settings_open_accounts",
+      "value": "Account Manager (Add / Share / Other Accounts)"
+    },
+    {
+      "name": "settings_open_groups",
+      "value": "Group Sign-in (Chat Group Activities)"
+    },
+    {
+      "name": "settings_disclaimer",
+      "value": "Sign-in is for your own course attendance only; follow your class attendance rules"
+    },
+    {
+      "name": "login_hint",
+      "value": "Sign in with your own Chaoxing account to view courses and sign in for yourself"
+    },
+    {
+      "name": "sign_loading",
+      "value": "Loading sign-in info..."
+    },
+    {
+      "name": "sign_title",
+      "value": "Sign In"
+    },
+    {
+      "name": "sign_out_tip_title",
+      "value": "Sign-in / Sign-out Tips"
+    },
+    {
+      "name": "sign_jumping",
+      "value": "Opening..."
+    },
+    {
+      "name": "sign_accounts_title",
+      "value": "Sign-in Accounts (Multi-select)"
+    },
+    {
+      "name": "sign_accounts_hint",
+      "value": "Selected accounts are signed in one by one; details load for the primary account"
+    },
+    {
+      "name": "sign_accounts_selected",
+      "value": "%d of %d selected"
+    },
+    {
+      "name": "sign_select_all",
+      "value": "Select All"
+    },
+    {
+      "name": "sign_select_self",
+      "value": "Only Me"
+    },
+    {
+      "name": "sign_self_prefix",
+      "value": "Me · "
+    },
+    {
+      "name": "sign_need_one_account",
+      "value": "Keep at least one sign-in account"
+    },
+    {
+      "name": "sign_face_hint_with_photos",
+      "value": "Face verification is required; saved face photos will be used automatically (%d saved)"
+    },
+    {
+      "name": "sign_face_hint_default",
+      "value": "Face verification is required; the default avatar will be used if no face photo is saved"
+    },
+    {
+      "name": "sign_captcha_hint",
+      "value": "This sign-in may need a slider captcha; complete verification when prompted"
+    },
+    {
+      "name": "sign_signing",
+      "value": "Signing in..."
+    },
+    {
+      "name": "sign_submit",
+      "value": "Sign In Now"
+    },
+    {
+      "name": "sign_result_title",
+      "value": "Sign-in Results"
+    },
+    {
+      "name": "sign_retry_failed",
+      "value": "Retry Failed Accounts"
+    },
+    {
+      "name": "sign_result_success",
+      "value": "Signed in"
+    },
+    {
+      "name": "sign_result_already",
+      "value": "Already signed in"
+    },
+    {
+      "name": "sign_result_success_multi",
+      "value": "%d accounts signed in"
+    },
+    {
+      "name": "sign_result_partial",
+      "value": "%d succeeded, %d failed"
+    },
+    {
+      "name": "sign_result_failed_some",
+      "value": "%d accounts failed to sign in"
+    },
+    {
+      "name": "sign_result_all_failed",
+      "value": "All accounts failed to sign in"
+    },
+    {
+      "name": "sign_result_signing_account",
+      "value": "Signing in for %s..."
+    },
+    {
+      "name": "sign_result_account_missing",
+      "value": "Account not found"
+    },
+    {
+      "name": "sign_result_prepare_failed",
+      "value": "Failed to prepare sign-in"
+    },
+    {
+      "name": "sign_result_captcha_incomplete",
+      "value": "Security verification not completed"
+    },
+    {
+      "name": "sign_result_captcha_failed",
+      "value": "Security verification failed, please try again"
+    },
+    {
+      "name": "sign_type_code_title",
+      "value": "Sign-in Code"
+    },
+    {
+      "name": "sign_type_code_placeholder",
+      "value": "Enter the %d-digit sign-in code"
+    },
+    {
+      "name": "sign_type_gesture_title",
+      "value": "Sign-in Gesture"
+    },
+    {
+      "name": "sign_type_gesture_empty",
+      "value": "No gesture available"
+    },
+    {
+      "name": "sign_type_gesture_retry",
+      "value": "Failed to get the sign-in gesture, refresh and try again"
+    },
+    {
+      "name": "sign_type_location_title",
+      "value": "Location Sign-in"
+    },
+    {
+      "name": "sign_type_location_center",
+      "value": "Sign-in point center: %s, %s"
+    },
+    {
+      "name": "sign_type_location_range",
+      "value": "Allowed range: %d m"
+    },
+    {
+      "name": "sign_type_location_confirm",
+      "value": "Confirm or edit the sign-in location below"
+    },
+    {
+      "name": "sign_type_qr_title",
+      "value": "QR Code Sign-in"
+    },
+    {
+      "name": "sign_type_qr_refresh_hint",
+      "value": "This QR code refreshes periodically; use the latest one"
+    },
+    {
+      "name": "sign_type_qr_scan",
+      "value": "Scan QR Code"
+    },
+    {
+      "name": "sign_type_qr_paste_placeholder",
+      "value": "Or paste QR code content"
+    },
+    {
+      "name": "sign_type_qr_parse",
+      "value": "Parse QR Content"
+    },
+    {
+      "name": "sign_type_photo_title",
+      "value": "Photo Sign-in"
+    },
+    {
+      "name": "sign_type_photo_pick_hint",
+      "value": "Choose a photo for sign-in"
+    },
+    {
+      "name": "sign_type_photo_pick",
+      "value": "Choose Photo"
+    },
+    {
+      "name": "sign_type_photo_not_required",
+      "value": "No photo needed; submit directly"
+    },
+    {
+      "name": "sign_location_title",
+      "value": "Sign-in Location"
+    },
+    {
+      "name": "sign_lat",
+      "value": "Latitude"
+    },
+    {
+      "name": "sign_lng",
+      "value": "Longitude"
+    },
+    {
+      "name": "sign_lat_placeholder",
+      "value": "e.g. 39.904200"
+    },
+    {
+      "name": "sign_lng_placeholder",
+      "value": "e.g. 116.407400"
+    },
+    {
+      "name": "sign_address",
+      "value": "Location Description"
+    },
+    {
+      "name": "sign_address_placeholder",
+      "value": "e.g. Teaching Building A"
+    },
+    {
+      "name": "sign_address_default",
+      "value": "Sign-in Point"
+    },
+    {
+      "name": "sign_captcha_title",
+      "value": "Security Verification"
+    },
+    {
+      "name": "sign_captcha_drag",
+      "value": "Drag the slider to complete the puzzle"
+    },
+    {
+      "name": "sign_captcha_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "sign_captcha_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "sign_not_supported",
+      "value": "This sign-in type is not supported"
+    },
+    {
+      "name": "sign_login_or_add",
+      "value": "Sign in or add an account first"
+    },
+    {
+      "name": "sign_need_one_selected",
+      "value": "Select at least one sign-in account"
+    },
+    {
+      "name": "sign_info_not_loaded",
+      "value": "Sign-in info is not ready yet"
+    },
+    {
+      "name": "sign_enter_code",
+      "value": "Enter the sign-in code"
+    },
+    {
+      "name": "sign_enter_qr",
+      "value": "Scan or paste the QR code content first"
+    },
+    {
+      "name": "sign_photo_select",
+      "value": "Choose a photo first"
+    },
+    {
+      "name": "sign_enter_lat",
+      "value": "Enter latitude"
+    },
+    {
+      "name": "sign_enter_lng",
+      "value": "Enter longitude"
+    },
+    {
+      "name": "sign_lat_format",
+      "value": "Invalid latitude format"
+    },
+    {
+      "name": "sign_lng_format",
+      "value": "Invalid longitude format"
+    },
+    {
+      "name": "sign_lat_range",
+      "value": "Latitude must be between -90 and 90"
+    },
+    {
+      "name": "sign_lng_range",
+      "value": "Longitude must be between -180 and 180"
+    },
+    {
+      "name": "sign_qr_expired_rescan",
+      "value": "The QR code has expired; scan it again"
+    },
+    {
+      "name": "sign_qr_valid",
+      "value": "QR code is valid"
+    },
+    {
+      "name": "sign_qr_unknown",
+      "value": "Unable to determine whether the QR code has expired"
+    },
+    {
+      "name": "sign_qr_summary",
+      "value": "Activity ID: %s  Code: %s  enc: %s"
+    },
+    {
+      "name": "sign_qr_has_enc",
+      "value": "included"
+    },
+    {
+      "name": "sign_qr_no_enc",
+      "value": "none"
+    },
+    {
+      "name": "sign_scan_failed",
+      "value": "Scan failed: %s"
+    },
+    {
+      "name": "sign_photo_pick_failed",
+      "value": "Failed to pick photo: %s"
+    },
+    {
+      "name": "sign_photo_read_failed",
+      "value": "Failed to read photo: %s"
+    },
+    {
+      "name": "sign_completed_before",
+      "value": "You have already completed this sign-in"
+    },
+    {
+      "name": "sign_ended",
+      "value": "Sign-in has ended"
+    },
+    {
+      "name": "sign_activity_invalid",
+      "value": "Invalid sign-in activity"
+    }
+  ]
+}

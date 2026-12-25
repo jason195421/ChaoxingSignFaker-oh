@@ -1,69 +1,62 @@
-# ChaoxingSignFaker
+# ChaoxingSignFaker HarmonyOS 版
 
-[![wakatime](https://wakatime.com/badge/github/aquamarine5/ChaoxingSignFaker.svg)](https://wakatime.com/badge/github/aquamarine5/ChaoxingSignFaker)
-[![](https://tokei.rs/b1/github/aquamarine5/ChaoxingSignFaker)](https://github.com/XAMPPRocky/tokei)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Faquamarine5%2FChaoxingSignFaker.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Faquamarine5%2FChaoxingSignFaker?ref=badge_shield)
-![GitHub Release Date](https://img.shields.io/github/release-date/aquamarine5/ChaoxingSignFaker)
-![GitHub top language](https://img.shields.io/github/languages/top/aquamarine5/ChaoxingSignFaker)
-![GitHub License](https://img.shields.io/github/license/aquamarine5/ChaoxingSignFaker)
-[![Download count](https://img.shields.io/github/downloads/aquamarine5/ChaoxingSignFaker/total)]()
-
-<div align="center">
-
-<a href="https://trendshift.io/repositories/132022?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-132022" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/132022" alt="aquamarine5%2FChaoxingSignFaker | Trendshift" width="250" height="55"/></a>
-
-</div>
-
-> [!CAUTION]
-> ChaoxingSignFaker（随地大小签）是一个开源应用，使用AGPLv3.0许可证发布。开源代码本源为让源代码对所有人开发，保持代码的开放性并欢迎任何人参与到项目的开发中来，但**不欢迎**任何形式的修改代码、名称等进行二次分发、换皮和商业化等行为。
-
-> [!IMPORTANT]
-> ChaoxingSignFaker（随地大小签）仅作为交流学习使用，通过本项目加深前端设计、接口调用、数据库使用、网络通信安全等方面知识的理解。请勿将此项目用作商业用途。任何人或组织使用项目或项目中的代码进行的任何不正当违规和违法行为与作者无关，作者不承担任何因使用本应用而导致的法律或其他任何责任。
-
-## 使用
-
-> [!NOTE]
-> ChaoxingSignFaker（随地大小签）需要Android 8.0+（`minSdk>=26`）版本。  
-> 此应用**并不支持**iPhone、iPad以及鸿蒙（仅HarmonyOS NEXT）操作系统，也并没有准备适配的计划，不过可以使用任意安卓手机在代签选项页通过账号密码登录从而为您的账号使用应用的大部分签到功能。
-
-- 前往 [cdn.aquamarine5.fun](http://cdn.aquamarine5.fun) 下载最新版本。
-- 或前往 [Releases](https://github.com/aquamarine5/ChaoxingSignFaker) 的附件下载最新版本。
+基于 HarmonyOS NEXT（ArkTS / ArkUI）实现的「学习通课程与签到助手」，面向本人学习通账号使用。
 
 ## 功能
 
-- 使用一台设备登录多账号来签到（通过扫码、链接等方式添加其他账号）
-- 随意指定当前的位置以完成位置签到
-- 从图库选择照片以完成拍照签到
-- 为自己和其他账号完成二维码签到 **（需要一台设备在现场扫码，理论上可为任意多的用户签到）**
-- 支持点击签到
-- 支持自动滑动有验证码的签到
-- 支持签到之后的发布的签退操作
-- 支持手势签到和签到码签到（暂不支持破解手势码和签到码）
-- 支持从群聊获取签到
-- 支持自动获取人脸照片完成人脸识别签到
-- 支持学习通的校园定制版的签到操作
+- 学习通账号密码登录、退出登录、本地清除账号数据
+- 课程列表查看、收藏课程、仅显示收藏课程
+- 签到活动列表查看（按课程汇总、按时间排序、手动刷新）
+- 本人签到：
+  - 签到码签到（密码签到）
+  - 手势签到
+  - 位置签到（支持手动输入经纬度与位置描述）
+  - 二维码签到（支持扫码、相册识别与手动粘贴二维码内容，签到前校验二维码是否过期）
+  - 拍照签到（支持从相册选图，JPEG 压缩后上传；老师未要求拍照时可直接签到）
+- 签到提交遇到滑块验证码时弹出拼图滑块验证
+- 位置签到随机偏移及超范围自动收紧重试
+- 签到设备码本地持久化，遇到设备码重复提示时自动重置
+- 设置：签到提醒开关、仅显示收藏课程、自动刷新间隔
 
-## 开发
+当前版本仅支持单账号本人签到，不包含多账号代签、群签到、陌生人代签、人脸核验及签到后的签退功能。
 
-- 详见[CONTRIBUTING.md](./CONTRIBUTING.md)
+## 环境要求
 
-## About Brainspark Project
+- DevEco Studio 5.0 及以上（本项目在 DevEco Studio 26.0 / HarmonyOS 26.0.1 SDK 下验证编译通过）
+- 目标 SDK：`5.0.0(12)` 及以上
+- 仅申请 `ohos.permission.INTERNET` 权限
 
-- Brainspark 项目是 @aquamarine5 日常头脑风暴的一部分, Code Anything Possible。
+## 构建
 
-> [!TIP]
-> ChaoxingSignFaker（随地大小签） 使用 [Stackbricks](https://github.com/aquamarine5/Stackbricks) 来实现更新逻辑，同样由本作者维护。
+在项目根目录执行：
 
-<a href="https://www.star-history.com/?repos=aquamarine5%2FChaoxingSignFaker&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=aquamarine5/ChaoxingSignFaker&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=aquamarine5/ChaoxingSignFaker&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=aquamarine5/ChaoxingSignFaker&type=date&legend=top-left" />
- </picture>
-</a>
+```powershell
+$env:DEVECO_SDK_HOME = 'C:\Program Files\Huawei\DevEco Studio\sdk'
+& 'C:\Program Files\Huawei\DevEco Studio\tools\hvigor\bin\hvigorw.bat' --mode module -p product=default -p module=entry@default assembleHap --no-daemon
+```
 
-![Recorded sign counts](analysis/signCount.svg)
+或直接使用 DevEco Studio 打开项目根目录，选择 `entry` 模块进行构建。
 
-![Analyser user counts](analysis/userCount.svg)
+未配置签名时生成的产物为未签名 HAP：
 
-![Alt](https://repobeats.axiom.co/api/embed/629e66a936ab63b8d91a7dceb42437d55857900e.svg "Repobeats analytics image")
+`entry/build/default/outputs/default/entry-default-unsigned.hap`
+
+安装到真机或模拟器前，请在 DevEco Studio 中为项目配置自动签名或手动签名。
+
+## 目录结构
+
+```text
+├── AppScope/                         应用级配置与图标
+├── entry/src/main/ets/
+│   ├── common/                       通用工具（Result、CryptoUtil、AppState、PreferencesStore、Logger）
+│   ├── components/                   公共 UI 组件
+│   ├── entryability/                 EntryAbility
+│   ├── model/                        数据实体与签到模型
+│   ├── network/                      网络层（HttpClient、CookieJar、ChaoxingApi、ChaoxingSigners、CaptchaService）
+│   └── pages/                        页面（Index、LoginPage、CourseListPage、ActivityListPage、SignPage、SettingsPage）
+└── entry/src/main/resources/         资源文件
+```
+
+## 说明
+
+本应用仅用于本人课程与签到状态查询及签到学习交流，请遵守课堂考勤规则与相关法律法规。
