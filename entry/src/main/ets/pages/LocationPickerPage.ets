@@ -2,12 +2,14 @@ import { abilityAccessCtrl, common, PermissionRequestResult, Permissions } from 
 import { BusinessError } from '@kit.BasicServicesKit';
 import { geoLocationManager } from '@kit.LocationKit';
 import { MapComponent, map, mapCommon, site } from '@kit.MapKit';
-import { glassInput, glassPrimaryButton, glassSmallColumn } from '../common/GlassTheme';
+import { AppState } from '../common/AppState';
+import { glassInput, glassPrimaryButton, glassSmallColumn, glassSmallRow } from '../common/GlassTheme';
 import { I18n } from '../common/I18n';
 import { Logger } from '../common/Logger';
 import { bd09ToGcj02, distanceInMeters, gcj02ToBd09, GeoCoordinate, wgs84ToGcj02 } from '../common/CoordinateConverter';
 import { CallOutcome, runCatching, safeCallOutcome } from '../common/Result';
 import { ErrorBanner } from '../components/CommonComponents';
+import { FavoriteLocation } from '../model/Entities';
 import { LocationPoint } from '../model/SignModels';
 
 export interface LocationPickerParam {
@@ -34,6 +36,8 @@ export struct LocationPickerPage {
   @State isLocating: boolean = false;
   @State errorMessage: string = '';
   @State isSearchOpen: boolean = false;
+  @State isFavoritesOpen: boolean = false;
+  @State favoriteLocations: FavoriteLocation[] = [];
   private isDisposed: boolean = false;
   private pathStack: NavPathStack | null = null;
   private mapController: map.MapComponentController | null = null;
@@ -268,6 +272,82 @@ export struct LocationPickerPage {
             .align(Alignment.Top)
           }
 
+          if (this.isFavoritesOpen) {
+            Column({ space: 8 }) {
+              Row() {
+                Text(I18n.t('map_favorite_locations'))
+                  .fontSize(14)
+                  .fontWeight(FontWeight.Bold)
+                  .fontColor($r('app.color.text_primary'))
+                  .layoutWeight(1)
+                Text('×')
+                  .fontSize(20)
+                  .fontColor($r('app.color.text_secondary'))
+                  .onClick(() => {
+                    this.isFavoritesOpen = false;
+                  })
+              }
+              if (this.favoriteLocations.length === 0) {
+                Text(I18n.t('map_favorites_empty'))
+                  .fontSize(12)
+                  .fontColor($r('app.color.text_secondary'))
+                  .width('100%')
+                  .padding({ top: 12, bottom: 12 })
+              } else {
+                Scroll() {
+                  Column({ space: 6 }) {
+                    ForEach(this.favoriteLocations, (item: FavoriteLocation) => {
+                      Row({ space: 6 }) {
+                        Column({ space: 3 }) {
+                          Text(item.label.length > 0 ? item.label : I18n.t('map_default_address'))
+                            .fontSize(13)
+                            .fontWeight(FontWeight.Medium)
+                            .fontColor($r('app.color.text_primary'))
+                            .maxLines(1)
+                            .textOverflow({ overflow: TextOverflow.Ellipsis })
+                          Text(item.address)
+                            .fontSize(11)
+                            .fontColor($r('app.color.text_secondary'))
+                            .maxLines(1)
+                            .textOverflow({ overflow: TextOverflow.Ellipsis })
+                        }
+                        .layoutWeight(1)
+                        .alignItems(HorizontalAlign.Start)
+                        .onClick(() => {
+                          this.selectFavoriteLocation(item);
+                        })
+                        Text('×')
+                          .width(32)
+                          .height(36)
+                          .fontSize(18)
+                          .fontColor($r('app.color.danger'))
+                          .textAlign(TextAlign.Center)
+                          .onClick(() => {
+                            this.removeFavoriteLocation(item);
+                          })
+                      }
+                      .width('100%')
+                      .padding({ left: 10, right: 4, top: 7, bottom: 7 })
+                      .attributeModifier(glassSmallRow)
+                    }, (item: FavoriteLocation): string => `${item.latitude}_${item.longitude}`)
+                  }
+                  .width('100%')
+                }
+                .width('100%')
+                .constraintSize({ maxHeight: 240 })
+                .scrollBar(BarState.Auto)
+              }
+            }
+            .width('70%')
+            .constraintSize({ maxWidth: 300 })
+            .padding(10)
+            .backgroundColor($r('app.color.card_background'))
+            .borderRadius(18)
+            .border({ width: 1, color: $r('app.color.glass_border') })
+            .margin(10)
+            .align(Alignment.TopStart)
+          }
+
           Column({ space: 10 }) {
             Text(this.isLocating ? '…' : '◎')
               .width(48)
@@ -293,9 +373,38 @@ export struct LocationPickerPage {
               .borderRadius(14)
               .onClick(() => {
                 this.isSearchOpen = !this.isSearchOpen;
+                this.isFavoritesOpen = false;
                 if (!this.isSearchOpen) {
                   this.searchResults = [];
                 }
+              })
+            Text(this.isCurrentFavorite() ? '★' : '☆')
+              .width(48)
+              .height(48)
+              .fontSize(24)
+              .fontWeight(FontWeight.Bold)
+              .fontColor($r('app.color.star'))
+              .textAlign(TextAlign.Center)
+              .backgroundColor($r('app.color.primary'))
+              .borderRadius(14)
+              .accessibilityText(I18n.t(this.isCurrentFavorite() ? 'map_favorite_remove' : 'map_favorite_add'))
+              .onClick(() => {
+                this.toggleFavoriteLocation();
+              })
+            Text('★')
+              .width(48)
+              .height(48)
+              .fontSize(20)
+              .fontWeight(FontWeight.Bold)
+              .fontColor($r('app.color.on_primary'))
+              .textAlign(TextAlign.Center)
+              .backgroundColor($r('app.color.primary'))
+              .borderRadius(14)
+              .accessibilityText($r('app.string.map_favorite_locations'))
+              .onClick(() => {
+                this.isFavoritesOpen = !this.isFavoritesOpen;
+                this.isSearchOpen = false;
+                this.favoriteLocations = AppState.getInstance().getFavoriteLocations();
               })
             Text('✓')
               .width(48)
@@ -336,6 +445,7 @@ export struct LocationPickerPage {
     .backgroundColor($r('app.color.page_background'))
     .onReady((context: NavDestinationContext) => {
       this.pathStack = context.pathStack;
+      this.favoriteLocations = AppState.getInstance().getFavoriteLocations();
       const param: LocationPickerParam = context.pathInfo.param as LocationPickerParam;
       if (param !== undefined && param.onConfirm !== undefined) {
         this.onConfirm = param.onConfirm;
@@ -496,6 +606,53 @@ export struct LocationPickerPage {
 
   private coordinateKey(latitude: number, longitude: number): string {
     return latitude.toFixed(6) + ',' + longitude.toFixed(6);
+  }
+
+  private currentLocationPoint(): FavoriteLocation {
+    const location: GeoCoordinate = gcj02ToBd09({
+      latitude: this.selectedLatitude,
+      longitude: this.selectedLongitude
+    });
+    const address: string = this.displayAddress();
+    return {
+      label: address,
+      latitude: Number(location.latitude.toFixed(6)),
+      longitude: Number(location.longitude.toFixed(6)),
+      address: address
+    };
+  }
+
+  private isCurrentFavorite(): boolean {
+    const selected: FavoriteLocation = this.currentLocationPoint();
+    return this.favoriteLocations.some((item: FavoriteLocation): boolean =>
+      Math.abs(item.latitude - selected.latitude) < 0.000001 &&
+      Math.abs(item.longitude - selected.longitude) < 0.000001);
+  }
+
+  private toggleFavoriteLocation(): void {
+    const selected: FavoriteLocation = this.currentLocationPoint();
+    const state: AppState = AppState.getInstance();
+    if (this.isCurrentFavorite()) {
+      this.favoriteLocations = state.removeFavoriteLocation(selected.latitude, selected.longitude);
+    } else {
+      this.favoriteLocations = state.addFavoriteLocation(selected);
+    }
+  }
+
+  private removeFavoriteLocation(location: FavoriteLocation): void {
+    this.favoriteLocations = AppState.getInstance().removeFavoriteLocation(location.latitude, location.longitude);
+  }
+
+  private selectFavoriteLocation(location: FavoriteLocation): void {
+    const selected: GeoCoordinate = bd09ToGcj02({
+      latitude: location.latitude,
+      longitude: location.longitude
+    });
+    this.selectCoordinate({
+      latitude: selected.latitude,
+      longitude: selected.longitude
+    }, true, location.address);
+    this.isFavoritesOpen = false;
   }
 
   private displayAddress(): string {

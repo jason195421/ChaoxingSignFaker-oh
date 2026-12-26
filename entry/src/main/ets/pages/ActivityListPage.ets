@@ -1,6 +1,6 @@
 import { AppState } from '../common/AppState';
 import { I18n } from '../common/I18n';
-import { Course, SignActivity, SignPageParam } from '../model/Entities';
+import { Course, CourseActivitiesParam, SignActivity, SignPageParam } from '../model/Entities';
 import { ActivityCard, EmptyStateView, ErrorBanner } from '../components/CommonComponents';
 
 @Component
@@ -11,6 +11,7 @@ export struct ActivityListPage {
   @State isLoading: boolean = false;
   @State errorMessage: string = '';
   private pathStack: NavPathStack | null = null;
+  private profileKey: string = 'self';
 
   @Builder
   refreshMenu() {
@@ -51,7 +52,8 @@ export struct ActivityListPage {
               activity: activity,
               isShowCourse: this.isOverview,
               onOpen: (selected: SignActivity): void => {
-                const param: SignPageParam = { activity: selected, defaultProfileKey: 'self' };
+                AppState.getInstance().recordActivityOpen(selected, Date.now(), this.profileKey);
+                const param: SignPageParam = { activity: selected, defaultProfileKey: this.profileKey };
                 this.pathStack?.pushPath({ name: 'SignPage', param: param });
               }
             })
@@ -119,8 +121,10 @@ export struct ActivityListPage {
     .onReady((context: NavDestinationContext) => {
       this.pathStack = context.pathStack;
       this.isOverview = context.pathInfo.name === 'ActivityOverview';
-      if (!this.isOverview && Array.isArray(context.pathInfo.param)) {
-        this.courses = context.pathInfo.param as Course[];
+      if (!this.isOverview && context.pathInfo.param !== undefined && context.pathInfo.param !== null) {
+        const param: CourseActivitiesParam = context.pathInfo.param as CourseActivitiesParam;
+        this.courses = Array.isArray(param.courses) ? param.courses : [];
+        this.profileKey = typeof param.profileKey === 'string' && param.profileKey.length > 0 ? param.profileKey : 'self';
       }
       this.refresh(false);
     })
@@ -143,7 +147,7 @@ export struct ActivityListPage {
     const state: AppState = AppState.getInstance();
     let courses: Course[] = this.courses;
     if (this.isOverview) {
-      const result = await state.loadCourses(isForceRefresh);
+      const result = await state.loadCourses(isForceRefresh, 'self');
       if (!result.isSuccess || result.data === null) {
         this.isLoading = false;
         this.errorMessage = result.error;
@@ -151,7 +155,7 @@ export struct ActivityListPage {
       }
       courses = result.data;
     }
-    const result = await state.loadActivities(courses);
+    const result = await state.loadActivities(courses, this.profileKey);
     this.isLoading = false;
     if (result.isSuccess && result.data !== null) {
       this.activities = result.data;

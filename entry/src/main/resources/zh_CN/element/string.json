@@ -101,8 +101,28 @@
       "value": "有进行中的签到活动时在本应用内提示"
     },
     {
+      "name": "settings_im_reminder",
+      "value": "群聊签到提醒"
+    },
+    {
+      "name": "settings_im_reminder_desc",
+      "value": "课程页打开时检查课程群消息中的新签到。"
+    },
+    {
       "name": "settings_refresh_interval",
       "value": "自动刷新间隔（分钟）"
+    },
+    {
+      "name": "settings_statistics_title",
+      "value": "签到统计"
+    },
+    {
+      "name": "settings_statistics_desc",
+      "value": "成功签到次数只保存在本机。"
+    },
+    {
+      "name": "settings_statistics_other_accounts",
+      "value": "其他账号"
     },
     {
       "name": "settings_preferred_only",
@@ -215,6 +235,30 @@
     {
       "name": "account_session_expired",
       "value": "会话已失效"
+    },
+    {
+      "name": "account_clone_user",
+      "value": "克隆登录"
+    },
+    {
+      "name": "account_clone_active",
+      "value": "克隆中"
+    },
+    {
+      "name": "account_clone_mode_title",
+      "value": "当前正在克隆用户"
+    },
+    {
+      "name": "account_clone_exit",
+      "value": "退出克隆"
+    },
+    {
+      "name": "account_clone_started",
+      "value": "已切换到 %s 的课程"
+    },
+    {
+      "name": "account_clone_unavailable",
+      "value": "账号会话不可用，请先刷新会话再克隆登录"
     },
     {
       "name": "account_refresh_session",
@@ -781,6 +825,66 @@
       "value": "跳转中..."
     },
     {
+      "name": "sign_clone_current_user",
+      "value": "当前正在克隆的用户："
+    },
+    {
+      "name": "sign_activity_late_warning",
+      "value": "此签到已经在 %s 截止，现在签到可能会记为迟到。"
+    },
+    {
+      "name": "sign_activity_old_warning",
+      "value": "此签到的发布时间 %s 距离现在已经超过 6 小时，请确认没有选择错签到事件。"
+    },
+    {
+      "name": "sign_activity_expired_message",
+      "value": "当前签到活动已经截止，无法签到。"
+    },
+    {
+      "name": "sign_activity_already_signed_message",
+      "value": "当前签到活动已经签到，不能重复签到。"
+    },
+    {
+      "name": "sign_expired_for_other_users",
+      "value": "仍为其他用户签到"
+    },
+    {
+      "name": "sign_for_other_users",
+      "value": "为其他用户签到"
+    },
+    {
+      "name": "sign_activity_status_bug",
+      "value": "我认为这是 BUG，我并没有签到。"
+    },
+    {
+      "name": "sign_activity_status_bug_expired",
+      "value": "我认为这是 BUG，签到并没有截止。"
+    },
+    {
+      "name": "sign_other_users_empty_hint",
+      "value": "如果你想给其他用户签到但还没有添加其他用户，可以点击此跳转至添加用户向导。"
+    },
+    {
+      "name": "sign_other_users_title",
+      "value": "选择要签到的用户："
+    },
+    {
+      "name": "sign_other_users_self",
+      "value": "给自己签到"
+    },
+    {
+      "name": "sign_other_users_add_tags",
+      "value": "点击跳转添加标签..."
+    },
+    {
+      "name": "sign_other_users_select_one",
+      "value": "请选择要签到的用户"
+    },
+    {
+      "name": "sign_submit_other_user",
+      "value": "签到"
+    },
+    {
       "name": "sign_accounts_title",
       "value": "签到账号（可多选代签）"
     },
@@ -799,6 +903,10 @@
     {
       "name": "sign_select_self",
       "value": "仅自己"
+    },
+    {
+      "name": "sign_select_primary",
+      "value": "仅主账号"
     },
     {
       "name": "sign_self_prefix",
@@ -1371,6 +1479,258 @@
     {
       "name": "unstar_item",
       "value": "取消星标"
+    },
+    {
+      "name": "action_remove",
+      "value": "移除"
+    },
+    {
+      "name": "page_favorite_locations",
+      "value": "常用位置"
+    },
+    {
+      "name": "favorite_locations_empty",
+      "value": "还没有收藏位置"
+    },
+    {
+      "name": "course_reminders_title",
+      "value": "正在进行的签到提醒"
+    },
+    {
+      "name": "course_im_reminders_title",
+      "value": "从课程群聊发现的近期签到"
+    },
+    {
+      "name": "course_schedule_reminders_title",
+      "value": "根据当前课表推断的签到事件"
+    },
+    {
+      "name": "course_habit_recommendations_title",
+      "value": "根据常用签到时段推断的活动"
+    },
+    {
+      "name": "course_schedule_parse_error",
+      "value": "无法读取课表数据"
+    },
+    {
+      "name": "settings_favorite_locations_desc",
+      "value": "保存并管理签到常用位置"
+    },
+    {
+      "name": "map_favorite_locations",
+      "value": "收藏位置"
+    },
+    {
+      "name": "map_favorite_add",
+      "value": "收藏当前坐标"
+    },
+    {
+      "name": "map_favorite_remove",
+      "value": "取消收藏此位置"
+    },
+    {
+      "name": "map_favorites_empty",
+      "value": "暂无收藏位置"
+    },
+    {
+      "name": "settings_client_customization_desc",
+      "value": "配置学校单位和学习通客户端版本"
+    },
+    {
+      "name": "page_client_customization",
+      "value": "学校与客户端设置"
+    },
+    {
+      "name": "client_customization_title",
+      "value": "学校单位与客户端"
+    },
+    {
+      "name": "client_customization_description",
+      "value": "仅在学校使用学习通定制客户端或课程缺失时修改。学校单位编号将用于课程请求和签到请求。"
+    },
+    {
+      "name": "client_school_units",
+      "value": "账号可用的学校单位"
+    },
+    {
+      "name": "client_select_account",
+      "value": "要配置的账号"
+    },
+    {
+      "name": "client_school_unit_id",
+      "value": "学校单位编号"
+    },
+    {
+      "name": "client_school_unit_placeholder",
+      "value": "留空则使用账号默认单位"
+    },
+    {
+      "name": "client_app_profile",
+      "value": "学习通客户端版本"
+    },
+    {
+      "name": "client_profile_default",
+      "value": "学习通"
+    },
+    {
+      "name": "client_profile_xuezaixidian",
+      "value": "学在西电"
+    },
+    {
+      "name": "client_profile_hualionline",
+      "value": "华理在线"
+    },
+    {
+      "name": "client_custom_user_agent",
+      "value": "自定义 User-Agent"
+    },
+    {
+      "name": "client_custom_package_name",
+      "value": "自定义应用包名"
+    },
+    {
+      "name": "client_custom_package_name_placeholder",
+      "value": "留空时使用所选预设的包名"
+    },
+    {
+      "name": "client_custom_user_agent_placeholder",
+      "value": "选填，可输入学校客户端提供的完整 User-Agent 字符串。"
+    },
+    {
+      "name": "client_configuration_invalid",
+      "value": "学校单位编号需为正整数，User-Agent 需为单行文本。"
+    },
+    {
+      "name": "client_configuration_saved",
+      "value": "客户端设置已保存"
+    },
+    {
+      "name": "action_save",
+      "value": "保存设置"
+    },
+    {
+      "name": "action_saving",
+      "value": "正在保存…"
+    },
+    {
+      "name": "action_reset",
+      "value": "恢复默认设置"
+    },
+    {
+      "name": "settings_update_card_title",
+      "value": "上游稳定版本信息"
+    },
+    {
+      "name": "settings_latest_stable_version",
+      "value": "最新稳定版：%s (%s)"
+    },
+    {
+      "name": "settings_current_version",
+      "value": "当前程序版本：%s (%s)"
+    },
+    {
+      "name": "settings_update_source",
+      "value": "上游 Android 版更新由 Stackbricks 提供，鸿蒙版请查看 GitHub 发行页。"
+    },
+    {
+      "name": "settings_open_releases",
+      "value": "查看上游发行页"
+    },
+    {
+      "name": "settings_donate_message",
+      "value": "随地大小签帮到你了嘛？\n那就给作者赞赏一杯奶茶吧。或者给两杯奶茶，怎么样？"
+    },
+    {
+      "name": "settings_github_star",
+      "value": "前往 GitHub 给作者点一个 Star 吧\n前往：aquamarine5/\nChaoxingSignFaker"
+    },
+    {
+      "name": "settings_contact_author",
+      "value": "想要联系作者？\n发送邮件到："
+    },
+    {
+      "name": "settings_contact_email",
+      "value": "aquamarine5forever@gmail.com"
+    },
+    {
+      "name": "settings_build_footer",
+      "value": "ChaoxingSignFaker %s (%s)，鸿蒙版，开发者 @aquamarine5，保留所有权利。"
+    },
+    {
+      "name": "settings_local_options",
+      "value": "本应用设置"
+    },
+    {
+      "name": "settings_device_code_hide",
+      "value": "关闭设备码提示图标"
+    },
+    {
+      "name": "settings_external_query",
+      "value": "允许其他应用查询学习通信息"
+    },
+    {
+      "name": "settings_external_query_help",
+      "value": "外部应用查询说明"
+    },
+    {
+      "name": "settings_dev_mode",
+      "value": "启用开发模式"
+    },
+    {
+      "name": "settings_dev_mode_unavailable_desc",
+      "value": "鸿蒙版开发工具尚未移植"
+    },
+    {
+      "name": "settings_statistics_rank",
+      "value": "签到次数排行榜"
+    },
+    {
+      "name": "settings_rank_unavailable_title",
+      "value": "排行榜暂不可用"
+    },
+    {
+      "name": "settings_rank_unavailable_message",
+      "value": "鸿蒙版当前仅在本地统计签到次数，上游联网排行榜服务尚未移植。"
+    },
+    {
+      "name": "settings_unsupported_title",
+      "value": "当前版本暂不支持"
+    },
+    {
+      "name": "settings_unsupported_confirm",
+      "value": "知道了"
+    },
+    {
+      "name": "settings_external_unavailable_message",
+      "value": "鸿蒙版目前没有提供供其他应用查询学习通信息的接口。"
+    },
+    {
+      "name": "settings_dev_mode_unavailable_message",
+      "value": "开发模式依赖上游 Android 专用调试工具，目前没有可用的鸿蒙版开发工具。"
+    },
+    {
+      "name": "settings_sponsor_dialog_title",
+      "value": "感谢支持随地大小签"
+    },
+    {
+      "name": "settings_sponsor_dialog_hint",
+      "value": "使用微信扫描二维码赞赏作者"
+    },
+    {
+      "name": "settings_dialog_close",
+      "value": "关闭"
+    },
+    {
+      "name": "settings_favorite_locations_title",
+      "value": "收藏的签到位置"
+    },
+    {
+      "name": "settings_custom_client_title",
+      "value": "自定义学校单位和客户端"
+    },
+    {
+      "name": "settings_open_link_failed",
+      "value": "无法打开链接"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { HttpClient } from './HttpClient';
 import { aesEncryptBase64 } from '../common/CryptoUtil';
-import { Account, Course, SignActivity } from '../model/Entities';
+import { Account, Course, SchoolUnit, SignActivity } from '../model/Entities';
 import { Result, requirePredictable, runCatching, safeCall } from '../common/Result';
 import { buildEncryptedDeviceInfo, ClientDeviceProfile } from './ChaoxingDeviceInfo';
 import { I18n } from '../common/I18n';
@@ -40,7 +40,7 @@ interface UserInfoResponse {
   uid?: string;
   clientId?: string;
   pic?: string;
-  unitConfigInfos: UnitConfigInfo[];
+  unitConfigInfos?: UnitConfigInfo[];
   accountInfo: AccountInfo;
 }
 
@@ -194,7 +194,11 @@ export class ChaoxingApi {
       avatarUrl: avatarUrl,
       clientId: rawClientId,
       imEncryptedPassword: imEncryptedPassword,
-      uid: rawUid.length > 0 ? rawUid : userInfo.puid.toString()
+      uid: rawUid.length > 0 ? rawUid : userInfo.puid.toString(),
+      schoolUnits: (Array.isArray(userInfo.unitConfigInfos) ? userInfo.unitConfigInfos : []).map((unit: UnitConfigInfo): SchoolUnit => ({
+        fid: unit.fid,
+        schoolName: unit.schoolname ?? ''
+      }))
     };
     const fetchedClientId: string = await this.fetchClientId();
     if (fetchedClientId.length > 0) {
@@ -208,7 +212,8 @@ export class ChaoxingApi {
     if (this.deviceProfile === null) {
       return '';
     }
-    const encryptedInfo: string = buildEncryptedDeviceInfo(this.deviceProfile.uniqueId, this.deviceProfile.deviceModel);
+    const encryptedInfo: string = buildEncryptedDeviceInfo(this.deviceProfile.uniqueId, this.deviceProfile.deviceModel,
+      this.deviceProfile.appProfileId ?? 'default', this.deviceProfile.packageName ?? '');
     const raw: Result<string> = await this.client.postForm(URL_USER_INFO, { 'data': encryptedInfo });
     if (!raw.isSuccess || raw.data === null) {
       return '';

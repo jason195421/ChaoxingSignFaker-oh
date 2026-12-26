@@ -25,6 +25,7 @@ export struct AccountManagerPage {
   @State selfPhone: string = '';
   @State selfSchool: string = '';
   @State deviceCode: string = '';
+  @State isDeviceCodeTipHidden: boolean = false;
   @State otherUsers: OtherUser[] = [];
   @State errorMessage: string = '';
   @State noticeMessage: string = '';
@@ -39,7 +40,9 @@ export struct AccountManagerPage {
   @State qrPixelMap: image.PixelMap | null = null;
   @State qrError: string = '';
   @State isQrGenerating: boolean = false;
+  @State cloneProfileKey: string = '';
   onOpenFacePhotos: (key: string) => void = () => {};
+  onCloneUser: () => void = () => {};
 
   build() {
     Scroll() {
@@ -144,11 +147,13 @@ export struct AccountManagerPage {
       .fontWeight(FontWeight.Medium)
       .fontColor($r('app.color.text_primary'))
       .textAlign(TextAlign.Center)
-    Text(I18n.t('account_device_tip', this.deviceCode))
-      .fontSize(12)
-      .fontColor($r('app.color.text_secondary'))
-      .textAlign(TextAlign.Center)
-      .margin({ top: 2, bottom: 8 })
+    if (!this.isDeviceCodeTipHidden) {
+      Text(I18n.t('account_device_tip', this.deviceCode))
+        .fontSize(12)
+        .fontColor($r('app.color.text_secondary'))
+        .textAlign(TextAlign.Center)
+        .margin({ top: 2, bottom: 8 })
+    }
 
     Row({ space: 9 }) {
       Image($r('app.media.ic_triangle_alert'))
@@ -423,6 +428,30 @@ export struct AccountManagerPage {
             .width('100%')
             .margin({ top: 10 })
 
+            Button({ type: ButtonType.Normal }) {
+              Row({ space: 8 }) {
+                Image($r('app.media.ic_square_stack'))
+                  .width(20)
+                  .height(20)
+                  .fillColor($r('app.color.on_primary'))
+                Text(this.cloneProfileKey === 'other:' + user.phoneNumber ?
+                  I18n.t('account_clone_active') : I18n.t('account_clone_user'))
+                  .fontSize(13)
+                  .fontColor($r('app.color.on_primary'))
+              }
+              .justifyContent(FlexAlign.Center)
+              .width('100%')
+            }
+            .width('100%')
+            .height(38)
+            .margin({ top: 8 })
+            .backgroundColor($r('app.color.primary'))
+            .borderRadius(14)
+            .enabled(!this.isSubmitting && !user.isObsoleteSession)
+            .onClick(() => {
+              this.cloneUser(user.phoneNumber);
+            })
+
             if (this.sharePhone === user.phoneNumber && this.shareLink.length > 0) {
               Column() {
                 Text(I18n.t('account_share_link_tip'))
@@ -501,7 +530,36 @@ export struct AccountManagerPage {
       this.selfSchool = self.schoolName;
     }
     this.deviceCode = state.getDeviceCode();
+    this.isDeviceCodeTipHidden = state.isDeviceCodeTipHidden();
     this.otherUsers = state.getOtherUsers();
+    this.cloneProfileKey = state.getCourseProfileKey();
+  }
+
+  private cloneUser(phoneNumber: string): void {
+    if (this.isSubmitting) {
+      return;
+    }
+    this.isSubmitting = true;
+    this.errorMessage = '';
+    this.noticeMessage = '';
+    safeCallOutcome<OtherUser>(async (): Promise<OtherUser> => {
+      const state: AppState = AppState.getInstance();
+      const refreshed: Result<OtherUser> = await state.refreshOtherUser(phoneNumber);
+      requirePredictable(refreshed.isSuccess && refreshed.data !== null, refreshed.error);
+      const cloned: Result<void> = state.startCloneSession(phoneNumber);
+      requirePredictable(cloned.isSuccess, cloned.error);
+      return refreshed.data as OtherUser;
+    }).then((outcome: CallOutcome<OtherUser>) => {
+      this.isSubmitting = false;
+      if (!outcome.isSuccess || outcome.data === null) {
+        this.errorMessage = outcome.error;
+        this.refresh();
+        return;
+      }
+      this.refresh();
+      this.noticeMessage = I18n.t('account_clone_started', outcome.data.displayName);
+      this.onCloneUser();
+    });
   }
 
   private generateQrCode(isShortLink: boolean): void {

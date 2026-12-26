@@ -26,10 +26,11 @@ export default class EntryAbility extends UIAbility {
     if (mainWindow === null) {
       return;
     }
-    const contentColor: string = isDark ? '#E6E0E9' : '#1D1B20';
+    const contentColor: string = isDark ? '#E6E1E5' : '#1C1B1F';
+    const systemBarColor: string = isDark ? '#1C1B1F' : '#FFFBFE';
     mainWindow.setWindowSystemBarProperties({
-      statusBarColor: '#00000000',
-      navigationBarColor: '#00000000',
+      statusBarColor: systemBarColor,
+      navigationBarColor: systemBarColor,
       statusBarContentColor: contentColor,
       navigationBarContentColor: contentColor
     }).catch((error: BusinessError) => {
@@ -45,11 +46,16 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     const mainWindow: window.Window = windowStage.getMainWindowSync();
     this.mainWindow = mainWindow;
-    mainWindow.setWindowLayoutFullScreen(true).then(() => {
+    mainWindow.setWindowLayoutFullScreen(false).then(() => {
       this.applySystemBarAppearance(this.context.config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
+      this.loadMainContent(windowStage);
     }).catch((error: BusinessError) => {
-      hilog.warn(DOMAIN, 'ChaoxingCompanion', 'Fullscreen setup failed: %{public}s', JSON.stringify(error));
+      hilog.warn(DOMAIN, 'ChaoxingCompanion', 'System bar inset setup failed: %{public}s', JSON.stringify(error));
+      this.loadMainContent(windowStage);
     });
+  }
+
+  private loadMainContent(windowStage: window.WindowStage): void {
     windowStage.loadContent('pages/Index', (err: BusinessError) => {
       if (err.code) {
         hilog.error(DOMAIN, 'ChaoxingCompanion', 'Failed to load content: %{public}s', JSON.stringify(err));

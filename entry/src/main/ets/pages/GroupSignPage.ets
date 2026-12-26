@@ -61,6 +61,7 @@ export struct GroupSignPage {
     .backgroundColor($r('app.color.page_background'))
     .onReady((context: NavDestinationContext) => {
       this.pathStack = context.pathStack;
+      this.selectedKey = AppState.getInstance().getCourseProfileKey();
       this.loadProfiles();
       if (this.selectedKey.length > 0) {
         this.loadGroups();

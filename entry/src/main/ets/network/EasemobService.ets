@@ -1,6 +1,6 @@
 import { http } from '@kit.NetworkKit';
 import { util } from '@kit.ArkTS';
-import { Account } from '../model/Entities';
+import { Account, SignActivity } from '../model/Entities';
 import { ChaoxingPredictableException, requirePredictable, Result, runCatching, safeCall } from '../common/Result';
 import { decodeUtf8, desDecryptHex } from '../common/CryptoUtil';
 import { HttpClient } from './HttpClient';
@@ -38,6 +38,47 @@ export interface IMSignActivityInfo {
   activeTypeName: string;
   isUnsupportedLegacySign: boolean;
   messageTimestamp: number;
+}
+
+export function toSignActivity(info: IMSignActivityInfo): SignActivity {
+  const courseId: number = Number(info.courseId);
+  const classId: number = Number(info.classId);
+  const activeTypeName: string = info.activeTypeName;
+  const lower: string = activeTypeName.toLowerCase();
+  let otherId: string = '';
+  if (activeTypeName.includes('二维码') || activeTypeName.includes('扫码') || lower.includes('qr') || lower.includes('scan')) {
+    otherId = '2';
+  } else if (activeTypeName.includes('位置') || lower.includes('location') || lower.includes('gps')) {
+    otherId = '4';
+  } else if (activeTypeName.includes('拍照') || activeTypeName.includes('照片') || lower.includes('photo') ||
+    lower.includes('picture')) {
+    otherId = '0';
+  } else if (activeTypeName.includes('手势') || lower.includes('gesture')) {
+    otherId = '3';
+  } else if (activeTypeName.includes('签到码') || activeTypeName.includes('密码') || activeTypeName.includes('编码') ||
+    lower.includes('password') || lower.includes('sign code') || lower.includes('code')) {
+    otherId = '5';
+  }
+  const messageTimestamp: number = info.messageTimestamp > 0 && info.messageTimestamp < 1000000000000 ?
+    info.messageTimestamp * 1000 : info.messageTimestamp;
+  const parsedStartTime: number | null = parseStartTimeText(info.startTimeTitle, messageTimestamp);
+  const startTime: number = parsedStartTime !== null ? parsedStartTime : Date.now();
+  return {
+    id: info.activeId,
+    name: info.title,
+    courseId: Number.isInteger(courseId) && courseId > 0 ? courseId : 0,
+    classId: Number.isInteger(classId) && classId > 0 ? classId : 0,
+    courseName: info.courseName,
+    startTime: startTime,
+    endTime: startTime + 20 * 60 * 1000,
+    status: 1,
+    userStatus: 0,
+    otherId: otherId,
+    activeType: 0,
+    type: 2,
+    nameFour: '',
+    ext: ''
+  };
 }
 
 interface EasemobTokenUser {

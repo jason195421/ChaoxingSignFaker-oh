@@ -4,5 +4,8 @@
   "dependencies": {
   },
   "devDependencies": {
+  },
+  "overrides": {
+    "@ohos/aki": "1.2.26"
   }
 }

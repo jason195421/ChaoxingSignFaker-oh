@@ -101,8 +101,28 @@
       "value": "Show an in-app hint when a sign-in is active"
     },
     {
+      "name": "settings_im_reminder",
+      "value": "Group chat sign-in reminders"
+    },
+    {
+      "name": "settings_im_reminder_desc",
+      "value": "Check course group messages for recently posted sign-ins while the course page is open."
+    },
+    {
       "name": "settings_refresh_interval",
       "value": "Auto-refresh interval (minutes)"
+    },
+    {
+      "name": "settings_statistics_title",
+      "value": "Sign-in statistics"
+    },
+    {
+      "name": "settings_statistics_desc",
+      "value": "Successful sign-ins are counted on this device only."
+    },
+    {
+      "name": "settings_statistics_other_accounts",
+      "value": "Other accounts"
     },
     {
       "name": "settings_preferred_only",
@@ -215,6 +235,30 @@
     {
       "name": "account_session_expired",
       "value": "Session expired"
+    },
+    {
+      "name": "account_clone_user",
+      "value": "Clone Sign-in"
+    },
+    {
+      "name": "account_clone_active",
+      "value": "Cloning"
+    },
+    {
+      "name": "account_clone_mode_title",
+      "value": "Currently using cloned account"
+    },
+    {
+      "name": "account_clone_exit",
+      "value": "Exit Clone"
+    },
+    {
+      "name": "account_clone_started",
+      "value": "Switched to %s's courses"
+    },
+    {
+      "name": "account_clone_unavailable",
+      "value": "This account session is unavailable. Refresh it before cloning."
     },
     {
       "name": "account_refresh_session",
@@ -781,6 +825,66 @@
       "value": "Opening..."
     },
     {
+      "name": "sign_clone_current_user",
+      "value": "Currently cloning user"
+    },
+    {
+      "name": "sign_activity_late_warning",
+      "value": "This sign-in expired at %s. Signing in now may be marked late."
+    },
+    {
+      "name": "sign_activity_old_warning",
+      "value": "This sign was published at %s, more than 6 hours ago. Make sure you selected the intended activity."
+    },
+    {
+      "name": "sign_activity_expired_message",
+      "value": "This sign-in activity has ended."
+    },
+    {
+      "name": "sign_activity_already_signed_message",
+      "value": "This sign-in activity is already complete and cannot be repeated."
+    },
+    {
+      "name": "sign_expired_for_other_users",
+      "value": "Continue for other users"
+    },
+    {
+      "name": "sign_for_other_users",
+      "value": "Sign in for other users"
+    },
+    {
+      "name": "sign_activity_status_bug",
+      "value": "I think this is a bug. I have not signed in."
+    },
+    {
+      "name": "sign_activity_status_bug_expired",
+      "value": "I think this is a bug. The sign-in has not ended."
+    },
+    {
+      "name": "sign_other_users_empty_hint",
+      "value": "To sign in for another user, add their account using the account manager."
+    },
+    {
+      "name": "sign_other_users_title",
+      "value": "Select users to sign in"
+    },
+    {
+      "name": "sign_other_users_self",
+      "value": "Sign in for myself"
+    },
+    {
+      "name": "sign_other_users_add_tags",
+      "value": "Tap to add tags..."
+    },
+    {
+      "name": "sign_other_users_select_one",
+      "value": "Select at least one user"
+    },
+    {
+      "name": "sign_submit_other_user",
+      "value": "Sign in"
+    },
+    {
       "name": "sign_accounts_title",
       "value": "Sign-in Accounts (Multi-select)"
     },
@@ -799,6 +903,10 @@
     {
       "name": "sign_select_self",
       "value": "Only Me"
+    },
+    {
+      "name": "sign_select_primary",
+      "value": "Only Main Account"
     },
     {
       "name": "sign_self_prefix",
@@ -1371,6 +1479,258 @@
     {
       "name": "unstar_item",
       "value": "Remove star"
+    },
+    {
+      "name": "action_remove",
+      "value": "Remove"
+    },
+    {
+      "name": "page_favorite_locations",
+      "value": "Favorite locations"
+    },
+    {
+      "name": "favorite_locations_empty",
+      "value": "No saved locations yet"
+    },
+    {
+      "name": "course_reminders_title",
+      "value": "Active sign-in reminders"
+    },
+    {
+      "name": "course_im_reminders_title",
+      "value": "Recent sign-ins found in course chats"
+    },
+    {
+      "name": "course_schedule_reminders_title",
+      "value": "Sign-ins inferred from your class schedule"
+    },
+    {
+      "name": "course_habit_recommendations_title",
+      "value": "Likely sign-ins based on your routine"
+    },
+    {
+      "name": "course_schedule_parse_error",
+      "value": "Unable to read your class schedule"
+    },
+    {
+      "name": "settings_favorite_locations_desc",
+      "value": "Save and manage locations for sign-ins"
+    },
+    {
+      "name": "map_favorite_locations",
+      "value": "Saved locations"
+    },
+    {
+      "name": "map_favorite_add",
+      "value": "Save this location"
+    },
+    {
+      "name": "map_favorite_remove",
+      "value": "Remove saved location"
+    },
+    {
+      "name": "map_favorites_empty",
+      "value": "No saved locations"
+    },
+    {
+      "name": "settings_client_customization_desc",
+      "value": "Configure a school unit and Chaoxing client profile"
+    },
+    {
+      "name": "page_client_customization",
+      "value": "School and client settings"
+    },
+    {
+      "name": "client_customization_title",
+      "value": "School unit and client"
+    },
+    {
+      "name": "client_customization_description",
+      "value": "Use this only when your school uses a customized Chaoxing client or courses are missing. The unit ID is applied to course requests and sign-in requests."
+    },
+    {
+      "name": "client_school_units",
+      "value": "Available school units"
+    },
+    {
+      "name": "client_select_account",
+      "value": "Account to customize"
+    },
+    {
+      "name": "client_school_unit_id",
+      "value": "School unit ID"
+    },
+    {
+      "name": "client_school_unit_placeholder",
+      "value": "Leave empty to use the account default"
+    },
+    {
+      "name": "client_app_profile",
+      "value": "Chaoxing client profile"
+    },
+    {
+      "name": "client_profile_default",
+      "value": "Chaoxing Study"
+    },
+    {
+      "name": "client_profile_xuezaixidian",
+      "value": "Xidian Study"
+    },
+    {
+      "name": "client_profile_hualionline",
+      "value": "ECUST Online"
+    },
+    {
+      "name": "client_custom_user_agent",
+      "value": "Custom User-Agent"
+    },
+    {
+      "name": "client_custom_package_name",
+      "value": "Custom app package name"
+    },
+    {
+      "name": "client_custom_package_name_placeholder",
+      "value": "Uses the selected preset when blank"
+    },
+    {
+      "name": "client_custom_user_agent_placeholder",
+      "value": "Optional. Enter the full User-Agent string from your school client."
+    },
+    {
+      "name": "client_configuration_invalid",
+      "value": "Enter a positive whole-number unit ID and a single-line User-Agent."
+    },
+    {
+      "name": "client_configuration_saved",
+      "value": "Client settings saved"
+    },
+    {
+      "name": "action_save",
+      "value": "Save settings"
+    },
+    {
+      "name": "action_saving",
+      "value": "Saving…"
+    },
+    {
+      "name": "action_reset",
+      "value": "Restore defaults"
+    },
+    {
+      "name": "settings_update_card_title",
+      "value": "Upstream stable release"
+    },
+    {
+      "name": "settings_latest_stable_version",
+      "value": "Latest stable release: %s (%s)"
+    },
+    {
+      "name": "settings_current_version",
+      "value": "Current app version: %s (%s)"
+    },
+    {
+      "name": "settings_update_source",
+      "value": "Stackbricks provides updates for the Android release. View GitHub for the HarmonyOS edition."
+    },
+    {
+      "name": "settings_open_releases",
+      "value": "View upstream releases"
+    },
+    {
+      "name": "settings_donate_message",
+      "value": "Has ChaoxingSignFaker helped you?\nTreat the author to a cup of milk tea, or perhaps two."
+    },
+    {
+      "name": "settings_github_star",
+      "value": "Give the author a star on GitHub\nVisit: aquamarine5/\nChaoxingSignFaker"
+    },
+    {
+      "name": "settings_contact_author",
+      "value": "Want to contact the author?\nSend an email to:"
+    },
+    {
+      "name": "settings_contact_email",
+      "value": "aquamarine5forever@gmail.com"
+    },
+    {
+      "name": "settings_build_footer",
+      "value": "ChaoxingSignFaker %s (%s), HarmonyOS edition, developed by @aquamarine5, All Rights Reserved."
+    },
+    {
+      "name": "settings_local_options",
+      "value": "App settings"
+    },
+    {
+      "name": "settings_device_code_hide",
+      "value": "Hide the device code hint"
+    },
+    {
+      "name": "settings_external_query",
+      "value": "Allow other apps to query Chaoxing information"
+    },
+    {
+      "name": "settings_external_query_help",
+      "value": "External app query information"
+    },
+    {
+      "name": "settings_dev_mode",
+      "value": "Enable developer mode"
+    },
+    {
+      "name": "settings_dev_mode_unavailable_desc",
+      "value": "Developer tools are not available in this HarmonyOS edition"
+    },
+    {
+      "name": "settings_statistics_rank",
+      "value": "Sign-in count leaderboard"
+    },
+    {
+      "name": "settings_rank_unavailable_title",
+      "value": "Leaderboard unavailable"
+    },
+    {
+      "name": "settings_rank_unavailable_message",
+      "value": "This HarmonyOS edition tracks sign-ins locally. The upstream online leaderboard service has not been ported."
+    },
+    {
+      "name": "settings_unsupported_title",
+      "value": "Not available in this edition"
+    },
+    {
+      "name": "settings_unsupported_confirm",
+      "value": "Got it"
+    },
+    {
+      "name": "settings_external_unavailable_message",
+      "value": "This HarmonyOS edition does not currently provide an interface for other apps to query Chaoxing information."
+    },
+    {
+      "name": "settings_dev_mode_unavailable_message",
+      "value": "Developer mode depends on upstream Android-only debugging tools. A HarmonyOS version of these tools is not available yet."
+    },
+    {
+      "name": "settings_sponsor_dialog_title",
+      "value": "Thank you for supporting ChaoxingSignFaker"
+    },
+    {
+      "name": "settings_sponsor_dialog_hint",
+      "value": "Scan this code with WeChat to support the author"
+    },
+    {
+      "name": "settings_dialog_close",
+      "value": "Close"
+    },
+    {
+      "name": "settings_favorite_locations_title",
+      "value": "Favorite sign-in locations"
+    },
+    {
+      "name": "settings_custom_client_title",
+      "value": "Customize school unit and client"
+    },
+    {
+      "name": "settings_open_link_failed",
+      "value": "Unable to open the link"
     }
   ]
 }

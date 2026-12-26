@@ -1,11 +1,13 @@
 import { common } from '@kit.AbilityKit';
 import { AppState } from '../common/AppState';
 import { I18n } from '../common/I18n';
-import { Course, SignPageParam } from '../model/Entities';
+import { Course, CourseActivitiesParam, SignPageParam } from '../model/Entities';
 import { ActivityListPage } from './ActivityListPage';
 import { AccountManagerPage } from './AccountManagerPage';
 import { CourseListPage } from './CourseListPage';
+import { ClientCustomizationPage } from './ClientCustomizationPage';
 import { FacePhotoManagerPage } from './FacePhotoManagerPage';
+import { FavoriteLocationPage } from './FavoriteLocationPage';
 import { GroupSignPage } from './GroupSignPage';
 import { LocationPickerPage } from './LocationPickerPage';
 import { LoginPage } from './LoginPage';
@@ -31,13 +33,21 @@ struct Index {
     if (name === 'CourseActivities' || name === 'ActivityOverview') {
       ActivityListPage()
     } else if (name === 'SignPage') {
-      SignPage()
+      SignPage({
+        onSelectTab: (index: number): void => {
+          this.currentTabIndex = index;
+        }
+      })
     } else if (name === 'FacePhotoManager') {
       FacePhotoManagerPage()
     } else if (name === 'GroupSign') {
       GroupSignPage()
     } else if (name === 'LocationPicker') {
       LocationPickerPage()
+    } else if (name === 'FavoriteLocations') {
+      FavoriteLocationPage()
+    } else if (name === 'ClientCustomization') {
+      ClientCustomizationPage()
     }
   }
 
@@ -47,13 +57,13 @@ struct Index {
       Image(icon)
         .width(26)
         .height(26)
-        .fillColor($r('app.color.on_primary_soft'))
+        .fillColor('#236A62')
         .opacity(this.currentTabIndex === index ? 1 : 0.6)
         .animation({ duration: 300 })
       if (this.currentTabIndex === index) {
         Text(label)
           .fontSize(12)
-          .fontColor($r('app.color.on_primary_soft'))
+          .fontColor('#236A62')
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
@@ -71,7 +81,11 @@ struct Index {
           TabContent() {
             CourseListPage({
               onOpenCourse: (courses: Course[]): void => {
-                this.pathStack.pushPath({ name: 'CourseActivities', param: courses });
+                const param: CourseActivitiesParam = {
+                  courses: courses,
+                  profileKey: AppState.getInstance().getCourseProfileKey()
+                };
+                this.pathStack.pushPath({ name: 'CourseActivities', param: param });
               },
               onOpenGroups: (): void => {
                 this.pathStack.pushPath({ name: 'GroupSign' });
@@ -88,6 +102,9 @@ struct Index {
               AccountManagerPage({
                 onOpenFacePhotos: (key: string): void => {
                   this.pathStack.pushPath({ name: 'FacePhotoManager', param: key });
+                },
+                onCloneUser: (): void => {
+                  this.currentTabIndex = 0;
                 }
               })
             }
@@ -102,6 +119,12 @@ struct Index {
               },
               onOpenActivities: (): void => {
                 this.pathStack.pushPath({ name: 'ActivityOverview' });
+              },
+              onOpenLocations: (): void => {
+                this.pathStack.pushPath({ name: 'FavoriteLocations' });
+              },
+              onOpenClientCustomization: (): void => {
+                this.pathStack.pushPath({ name: 'ClientCustomization' });
               }
             })
           }
@@ -110,7 +133,7 @@ struct Index {
         .width('100%')
         .height('100%')
         .barHeight(56)
-        .barBackgroundColor($r('app.color.primary_soft'))
+        .barBackgroundColor('#8FF0DD')
         .barBackgroundBlurStyle(BlurStyle.NONE)
         .backgroundColor($r('app.color.page_background'))
         .scrollable(false)
