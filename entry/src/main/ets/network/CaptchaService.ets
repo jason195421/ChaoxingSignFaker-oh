@@ -113,7 +113,7 @@ export async function verifyCaptcha(
     const parsed: CaptchaVerifyResponse =
       JSON.parse(unwrapCallback(response.data as string)) as CaptchaVerifyResponse;
     if (parsed.error === 1) {
-      requirePredictable(false, `${parsed.msg !== undefined ? parsed.msg : I18n.t('error_captcha_verify')}, ${I18n.t('error_captcha_verify')}`);
+      requirePredictable(false, I18n.t('error_captcha_verify'));
     }
     requirePredictable(parsed.result === true && parsed.extraData !== undefined, I18n.t('error_captcha_retry'));
     return parseExtraValidate(parsed.extraData as string);

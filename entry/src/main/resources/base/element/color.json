@@ -2,27 +2,55 @@
   "color": [
     {
       "name": "start_window_background",
-      "value": "#EEF5FF"
+      "value": "#FFFFFF"
     },
     {
       "name": "primary",
-      "value": "#1A73E8"
+      "value": "#0FA697"
+    },
+    {
+      "name": "primary_dark",
+      "value": "#0B8478"
+    },
+    {
+      "name": "primary_soft",
+      "value": "#E3F6F3"
+    },
+    {
+      "name": "on_primary",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "danger",
+      "value": "#E5484D"
+    },
+    {
+      "name": "danger_soft",
+      "value": "#FDECEC"
     },
     {
       "name": "surface",
-      "value": "#33FFFFFF"
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "page_background",
+      "value": "#FFFFFF"
     },
     {
       "name": "card_background",
-      "value": "#99FFFFFF"
+      "value": "#FFFFFF"
     },
     {
       "name": "text_primary",
-      "value": "#13233D"
+      "value": "#1B2430"
     },
     {
       "name": "text_secondary",
-      "value": "#5F6F86"
+      "value": "#6B7684"
+    },
+    {
+      "name": "text_on_color",
+      "value": "#1F2937"
     },
     {
       "name": "success",
@@ -34,87 +62,151 @@
     },
     {
       "name": "divider",
-      "value": "#66FFFFFF"
+      "value": "#E5E7EB"
     },
     {
       "name": "bg_top",
-      "value": "#E6F1FF"
+      "value": "#FFFFFF"
     },
     {
       "name": "bg_mid",
-      "value": "#F1EBFF"
+      "value": "#FFFFFF"
     },
     {
       "name": "bg_bottom",
-      "value": "#E4FAF5"
+      "value": "#FFFFFF"
     },
     {
       "name": "blob_blue",
-      "value": "#9E569EFF"
+      "value": "#00FFFFFF"
     },
     {
       "name": "blob_violet",
-      "value": "#859774FF"
+      "value": "#00FFFFFF"
     },
     {
       "name": "blob_mint",
-      "value": "#7538D6B0"
+      "value": "#00FFFFFF"
     },
     {
       "name": "blob_pink",
-      "value": "#6BFF8BCB"
+      "value": "#00FFFFFF"
     },
     {
       "name": "blob_amber",
-      "value": "#66FFBE5C"
+      "value": "#00FFFFFF"
     },
     {
       "name": "glass_surface",
-      "value": "#8CFFFFFF"
+      "value": "#FFFFFF"
     },
     {
       "name": "glass_surface_strong",
-      "value": "#B8FFFFFF"
+      "value": "#FFFFFF"
     },
     {
       "name": "glass_border",
-      "value": "#B8FFFFFF"
+      "value": "#E7EBEF"
     },
     {
       "name": "glass_highlight",
-      "value": "#E6FFFFFF"
+      "value": "#FFFFFF"
     },
     {
       "name": "glass_input",
-      "value": "#99FFFFFF"
+      "value": "#F4F6F8"
     },
     {
       "name": "glass_chip",
-      "value": "#66FFFFFF"
+      "value": "#F3F5F7"
     },
     {
       "name": "glass_overlay",
-      "value": "#660A1526"
+      "value": "#66000000"
     },
     {
       "name": "glass_shadow",
-      "value": "#261A3F8F"
+      "value": "#00000000"
     },
     {
       "name": "glass_accent_soft",
-      "value": "#241A73E8"
+      "value": "#E3F6F3"
     },
     {
       "name": "glass_danger_soft",
-      "value": "#26E53935"
+      "value": "#FDECEC"
     },
     {
       "name": "glass_success_soft",
-      "value": "#262E9E5B"
+      "value": "#E3F5E8"
     },
     {
       "name": "glass_warning_soft",
-      "value": "#26ED8A1A"
+      "value": "#FFF3D4"
+    },
+    {
+      "name": "card_yellow",
+      "value": "#FFF3D4"
+    },
+    {
+      "name": "card_coral",
+      "value": "#FFE2DA"
+    },
+    {
+      "name": "card_pink",
+      "value": "#FCE1EA"
+    },
+    {
+      "name": "card_blue",
+      "value": "#DEEBFF"
+    },
+    {
+      "name": "card_teal",
+      "value": "#D7F3EE"
+    },
+    {
+      "name": "card_orange",
+      "value": "#FFE8D2"
+    },
+    {
+      "name": "card_green",
+      "value": "#DFF3E4"
+    },
+    {
+      "name": "card_purple",
+      "value": "#ECE1FA"
+    },
+    {
+      "name": "card_yellow_ink",
+      "value": "#8A6100"
+    },
+    {
+      "name": "card_coral_ink",
+      "value": "#B4432F"
+    },
+    {
+      "name": "card_pink_ink",
+      "value": "#A23A68"
+    },
+    {
+      "name": "card_blue_ink",
+      "value": "#2B5FAD"
+    },
+    {
+      "name": "card_teal_ink",
+      "value": "#0B7C70"
+    },
+    {
+      "name": "card_orange_ink",
+      "value": "#A8560F"
+    },
+    {
+      "name": "card_green_ink",
+      "value": "#28764A"
+    },
+    {
+      "name": "card_purple_ink",
+      "value": "#6B3FA0"
     }
   ]
 }

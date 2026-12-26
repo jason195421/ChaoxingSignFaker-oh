@@ -4,6 +4,7 @@ import { Account, Course, SignActivity } from '../model/Entities';
 import { Result, requirePredictable, runCatching, safeCall } from '../common/Result';
 import { buildEncryptedDeviceInfo, ClientDeviceProfile } from './ChaoxingDeviceInfo';
 import { I18n } from '../common/I18n';
+import { Logger } from '../common/Logger';
 
 export const TRANSFER_KEY: string = 'u2oh6Vu^HWe4_AES';
 const URL_LOGIN: string = 'https://passport2.chaoxing.com/fanyalogin';
@@ -59,28 +60,28 @@ interface ClientIdHolder {
 interface CourseDataItem {
   id: number;
   name: string;
-  teacherfactor: string;
-  imageurl: string;
-  schools: string;
+  teacherfactor?: string;
+  imageurl?: string;
+  schools?: string;
 }
 
 interface CourseDataContainer {
-  data: CourseDataItem[];
+  data?: CourseDataItem[];
 }
 
 interface CourseContent {
   id: number;
-  course: CourseDataContainer;
+  course?: CourseDataContainer;
 }
 
 interface CourseChannel {
-  cataName: string;
-  content: CourseContent;
+  cataName?: string;
+  content?: CourseContent;
 }
 
 interface CourseListResponse {
   result: number;
-  channelList: CourseChannel[];
+  channelList?: CourseChannel[];
 }
 
 interface ActivityItem {
@@ -148,9 +149,11 @@ export class ChaoxingApi {
       const parsedLogin = runCatching<LoginResponse>((): LoginResponse => JSON.parse(raw.data as string) as LoginResponse);
       requirePredictable(parsedLogin.isSuccess && parsedLogin.data !== null, I18n.t('error_login_parse'));
       const response: LoginResponse = parsedLogin.data as LoginResponse;
-      const message: string = response.msg2 !== undefined && response.msg2.length > 0
+      const isMsg2Present: boolean = typeof response.msg2 === 'string' && response.msg2.length > 0;
+      const isErrorPresent: boolean = typeof response.error === 'string' && response.error.length > 0;
+      const message: string = isMsg2Present
         ? response.msg2
-        : (response.error !== undefined && response.error.length > 0 ? response.error : I18n.t('error_login_failed'));
+        : (isErrorPresent ? response.error : I18n.t('error_login_failed'));
       requirePredictable(response.status === true, message);
       return this.fetchAccount(trimmedUsername);
     });
@@ -159,29 +162,39 @@ export class ChaoxingApi {
   async fetchAccount(username: string): Promise<Account> {
     const raw: Result<string> = await this.client.get(URL_USER_INFO);
     requirePredictable(raw.isSuccess, raw.error);
-    const envelope: UserInfoEnvelope = JSON.parse(raw.data as string) as UserInfoEnvelope;
-    const response: UserInfoResponse = envelope.msg;
-    requirePredictable(response !== undefined && response !== null && response.puid > 0, I18n.t('error_user_info_failed'));
-    let avatarUrl: string = 'https://photo.chaoxing.com/p/' + response.puid + '_120?flag=1&psize=120_120c&ext=jpg';
-    if (response.pic !== undefined && response.pic !== null && response.pic.length > 0) {
-      avatarUrl = response.pic.replace(/^http:\/\//, 'https://');
+    const parsedEnvelope = runCatching<UserInfoEnvelope>((): UserInfoEnvelope =>
+      JSON.parse(raw.data as string) as UserInfoEnvelope);
+    requirePredictable(parsedEnvelope.isSuccess && parsedEnvelope.data !== null, I18n.t('error_user_info_failed'));
+    const envelope: UserInfoEnvelope = parsedEnvelope.data as UserInfoEnvelope;
+    const response: UserInfoResponse | undefined = envelope.msg;
+    requirePredictable(response !== undefined && response !== null && typeof response.puid === 'number' && response.puid > 0,
+      I18n.t('error_user_info_failed'));
+    const userInfo: UserInfoResponse = response as UserInfoResponse;
+    let avatarUrl: string = 'https://photo.chaoxing.com/p/' + userInfo.puid + '_120?flag=1&psize=120_120c&ext=jpg';
+    const pic: string = typeof userInfo.pic === 'string' ? userInfo.pic : '';
+    if (pic.length > 0) {
+      avatarUrl = pic.replace(/^http:\/\//, 'https://');
     }
     let imEncryptedPassword: string = '';
-    if (response.accountInfo !== undefined && response.accountInfo !== null &&
-      response.accountInfo.imAccount !== undefined && response.accountInfo.imAccount !== null &&
-      response.accountInfo.imAccount.password !== undefined) {
-      imEncryptedPassword = response.accountInfo.imAccount.password;
+    if (userInfo.accountInfo !== undefined && userInfo.accountInfo !== null &&
+      userInfo.accountInfo.imAccount !== undefined && userInfo.accountInfo.imAccount !== null &&
+      typeof userInfo.accountInfo.imAccount.password === 'string') {
+      imEncryptedPassword = userInfo.accountInfo.imAccount.password as string;
     }
+    const rawName: string = typeof userInfo.name === 'string' ? userInfo.name : '';
+    const rawSchoolName: string = typeof userInfo.schoolname === 'string' ? userInfo.schoolname : '';
+    const rawClientId: string = typeof userInfo.clientId === 'string' ? userInfo.clientId : '';
+    const rawUid: string = typeof userInfo.uid === 'string' ? userInfo.uid : '';
     const account: Account = {
       username: username,
-      displayName: response.name !== undefined && response.name.length > 0 ? response.name : username,
-      puid: response.puid,
-      fid: response.fid,
-      schoolName: response.schoolname !== undefined && response.schoolname.length > 0 ? response.schoolname : I18n.t('common_unknown_school'),
+      displayName: rawName.length > 0 ? rawName : username,
+      puid: userInfo.puid,
+      fid: userInfo.fid,
+      schoolName: rawSchoolName.length > 0 ? rawSchoolName : I18n.t('common_unknown_school'),
       avatarUrl: avatarUrl,
-      clientId: response.clientId !== undefined ? response.clientId : '',
+      clientId: rawClientId,
       imEncryptedPassword: imEncryptedPassword,
-      uid: response.uid !== undefined && response.uid.length > 0 ? response.uid : response.puid.toString()
+      uid: rawUid.length > 0 ? rawUid : userInfo.puid.toString()
     };
     const fetchedClientId: string = await this.fetchClientId();
     if (fetchedClientId.length > 0) {
@@ -213,34 +226,56 @@ export class ChaoxingApi {
 
   async fetchCourses(): Promise<Result<Course[]>> {
     return safeCall<Course[]>(async (): Promise<Course[]> => {
-      const raw: Result<string> = await this.client.get(URL_COURSE_LIST);
-      requirePredictable(raw.isSuccess, raw.error);
-      const response: CourseListResponse = JSON.parse(raw.data as string) as CourseListResponse;
-      requirePredictable(response.result === 1, I18n.t('error_course_list'));
-      const channels: CourseChannel[] = response.channelList ?? [];
-      const courses: Course[] = [];
-      for (const channel of channels) {
-        if (channel.cataName === undefined || channel.content === undefined || channel.content.course === undefined) {
-          continue;
-        }
-        const items: CourseDataItem[] = channel.content.course.data ?? [];
-        if (items.length === 0) {
-          continue;
-        }
-        const item: CourseDataItem = items[0];
-        courses.push({
-          courseId: item.id,
-          classId: channel.content.id,
-          courseName: item.name,
-          teacherName: item.teacherfactor ?? '',
-          className: channel.cataName,
-          imageUrl: item.imageurl ?? '',
-          schools: item.schools ?? '',
-          isPreferred: false
-        });
+      const firstCourses: Course[] = await this.fetchCoursesOnce();
+      if (firstCourses.length > 0) {
+        return firstCourses;
       }
-      return courses;
+      Logger.warn('Course list was empty, retrying once');
+      await new Promise<void>((resolve: () => void): void => {
+        setTimeout(resolve, 350);
+      });
+      const retryCourses: Course[] = await this.fetchCoursesOnce();
+      Logger.info('Course list retry returned ' + retryCourses.length + ' courses');
+      return retryCourses;
     });
+  }
+
+  private async fetchCoursesOnce(): Promise<Course[]> {
+    const raw: Result<string> = await this.client.get(URL_COURSE_LIST);
+    requirePredictable(raw.isSuccess, raw.error);
+    const parsed = runCatching<CourseListResponse>((): CourseListResponse => JSON.parse(raw.data as string) as CourseListResponse);
+    requirePredictable(parsed.isSuccess && parsed.data !== null, I18n.t('error_course_list'));
+    const response: CourseListResponse = parsed.data as CourseListResponse;
+    requirePredictable(response.result === 1, I18n.t('error_course_list'));
+    const channels: CourseChannel[] = response.channelList ?? [];
+    const courses: Course[] = [];
+    const courseKeys: Set<string> = new Set<string>();
+    for (const channel of channels) {
+      if (channel.content === undefined || channel.content.course === undefined) {
+        continue;
+      }
+      const items: CourseDataItem[] = channel.content.course.data ?? [];
+      if (items.length === 0) {
+        continue;
+      }
+      const item: CourseDataItem = items[0];
+      const courseKey: string = String(item.id) + '_' + String(channel.content.id);
+      if (courseKeys.has(courseKey)) {
+        continue;
+      }
+      courseKeys.add(courseKey);
+      courses.push({
+        courseId: item.id,
+        classId: channel.content.id,
+        courseName: item.name,
+        teacherName: item.teacherfactor ?? '',
+        className: channel.cataName ?? '',
+        imageUrl: item.imageurl ?? '',
+        schools: item.schools ?? '',
+        isPreferred: false
+      });
+    }
+    return courses;
   }
 
   async fetchActivities(courseId: number, classId: number, courseName: string): Promise<Result<SignActivity[]>> {

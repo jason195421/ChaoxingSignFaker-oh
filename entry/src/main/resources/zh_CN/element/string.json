@@ -65,6 +65,14 @@
       "value": "暂无课程数据"
     },
     {
+      "name": "hint_empty_preferred_courses",
+      "value": "暂无收藏课程，可关闭“仅显示收藏课程”查看全部课程"
+    },
+    {
+      "name": "action_show_all_courses",
+      "value": "查看全部课程"
+    },
+    {
       "name": "hint_empty_activities",
       "value": "暂无签到活动"
     },
@@ -1091,6 +1099,182 @@
     {
       "name": "sign_activity_invalid",
       "value": "签到活动无效"
+    },
+    {
+      "name": "error_http_status",
+      "value": "HTTP 请求失败（%d）"
+    },
+    {
+      "name": "settings_refresh_interval_value",
+      "value": "%d 分钟"
+    },
+    {
+      "name": "error_face_check_retry",
+      "value": "人脸核验环境校验未通过，请重新进入签到页后重试"
+    },
+    {
+      "name": "error_sign_failed_detail",
+      "value": "签到失败：%s"
+    },
+    {
+      "name": "page_location_picker",
+      "value": "地图选点"
+    },
+    {
+      "name": "sign_open_map",
+      "value": "地图选点"
+    },
+    {
+      "name": "sign_map_select_done",
+      "value": "已回填地图位置"
+    },
+    {
+      "name": "map_search_placeholder",
+      "value": "搜索地点或地址"
+    },
+    {
+      "name": "map_search",
+      "value": "搜索"
+    },
+    {
+      "name": "map_searching",
+      "value": "搜索中…"
+    },
+    {
+      "name": "map_hint",
+      "value": "点击地图或拖动地图选择位置"
+    },
+    {
+      "name": "map_loading",
+      "value": "地图加载中…"
+    },
+    {
+      "name": "map_selected_address",
+      "value": "已选地址"
+    },
+    {
+      "name": "map_resolving",
+      "value": "正在解析地址…"
+    },
+    {
+      "name": "map_default_address",
+      "value": "已选位置"
+    },
+    {
+      "name": "map_confirm",
+      "value": "使用此位置"
+    },
+    {
+      "name": "map_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "map_search_empty",
+      "value": "请输入要搜索的地点或地址"
+    },
+    {
+      "name": "map_no_results",
+      "value": "未找到相关地点"
+    },
+    {
+      "name": "map_load_failed",
+      "value": "地图加载失败：%s"
+    },
+    {
+      "name": "map_search_failed",
+      "value": "地点搜索失败：%s"
+    },
+    {
+      "name": "map_reverse_failed",
+      "value": "地址解析失败：%s"
+    },
+    {
+      "name": "map_result_no_coordinate",
+      "value": "该地点缺少坐标信息"
+    },
+    {
+      "name": "map_teacher_location",
+      "value": "教师签到位置"
+    },
+    {
+      "name": "map_teacher_range",
+      "value": "允许范围：%d 米"
+    },
+    {
+      "name": "map_out_of_range",
+      "value": "所选位置距教师签到点 %d 米，超出 %d 米范围"
+    },
+    {
+      "name": "map_locate_button",
+      "value": "定位"
+    },
+    {
+      "name": "map_locating",
+      "value": "定位中…"
+    },
+    {
+      "name": "map_locate_permission_denied",
+      "value": "未获得定位权限，请在系统设置中允许定位"
+    },
+    {
+      "name": "map_locate_permission_failed",
+      "value": "申请定位权限失败：%s"
+    },
+    {
+      "name": "map_locate_failed",
+      "value": "获取当前位置失败：%s"
+    },
+    {
+      "name": "permission_location_reason",
+      "value": "用于在地图中定位并选择当前位置"
+    },
+    {
+      "name": "account_qr_guide",
+      "value": "使用其他设备打开「随地大小签」扫描二维码，以将你的账号添加到其他设备中。"
+    },
+    {
+      "name": "account_qr_warning",
+      "value": "注意：分享二维码包含账号登录凭据，请勿泄露给不信任的人。"
+    },
+    {
+      "name": "account_qr_generate_failed",
+      "value": "生成二维码失败：%s"
+    },
+    {
+      "name": "account_qr_unavailable",
+      "value": "当前账号缺少可分享的登录凭据，请退出登录后重新登录"
+    },
+    {
+      "name": "account_device_tip",
+      "value": "设备码 %s"
+    },
+    {
+      "name": "account_section_added",
+      "value": "已添加的用户"
+    },
+    {
+      "name": "account_manage_face_short",
+      "value": "管理人脸照片"
+    },
+    {
+      "name": "settings_groups_desc",
+      "value": "查看群聊签到活动"
+    },
+    {
+      "name": "settings_accounts_desc",
+      "value": "添加、分享与管理代签账号"
+    },
+    {
+      "name": "settings_version",
+      "value": "版本 %s"
+    },
+    {
+      "name": "map_coords",
+      "value": "经度: %s, 纬度: %s"
+    },
+    {
+      "name": "map_location_label",
+      "value": "位置: %s"
     }
   ]
 }

@@ -22,7 +22,10 @@ const DEVICE_CODE_KEY: string = 'device_code';
 const DEVICE_UNIQUE_ID_KEY: string = 'device_unique_id';
 const DEVICE_MODEL_KEY: string = 'device_model';
 const SELF_COOKIE_KEY: string = 'session_cookies';
+const SELF_ENCRYPTED_PASSWORD_KEY: string = 'self_encrypted_password';
 const SELECTED_PROFILES_KEY: string = 'selected_profile_keys';
+const ACTIVITY_REQUEST_CONCURRENCY: number = 3;
+const COURSE_CACHE_DURATION_MS: number = 30000;
 
 export const MAX_FACE_PHOTOS: number = 15;
 
@@ -47,6 +50,10 @@ export function resolveActivityStatus(activity: SignActivity): ActivityViewStatu
 export class AppState {
   private static instance: AppState | null = null;
   private apiInstance: ChaoxingApi | null = null;
+  private coursesCache: Course[] | null = null;
+  private coursesCacheTime: number = 0;
+  private coursesRequest: Promise<Result<Course[]>> | null = null;
+  private coursesVersion: number = 0;
 
   static getInstance(): AppState {
     if (AppState.instance === null) {
@@ -112,6 +119,8 @@ export class AppState {
     const result: Result<Account> = await this.api.login(username, password);
     if (result.isSuccess && result.data !== null) {
       PreferencesStore.writeString(ACCOUNT_KEY, JSON.stringify(result.data));
+      PreferencesStore.writeString(SELF_ENCRYPTED_PASSWORD_KEY, aesEncryptBase64(password, TRANSFER_KEY));
+      this.resetCourseData();
     }
     return result;
   }
@@ -130,7 +139,16 @@ export class AppState {
   logout(): void {
     this.api.logout();
     PreferencesStore.writeString(ACCOUNT_KEY, '');
+    PreferencesStore.writeString(SELF_ENCRYPTED_PASSWORD_KEY, '');
     PreferencesStore.writeString(SELF_FACE_KEY, '');
+    this.resetCourseData();
+  }
+
+  private resetCourseData(): void {
+    this.coursesVersion++;
+    this.coursesCache = null;
+    this.coursesCacheTime = 0;
+    this.coursesRequest = null;
   }
 
   clearLocalData(): void {
@@ -249,6 +267,13 @@ export class AppState {
       parts.push(value.toString());
     });
     PreferencesStore.writeString(PREFERRED_KEY, parts.join(','));
+    if (this.coursesCache !== null) {
+      for (const course of this.coursesCache) {
+        if (course.courseId === courseId) {
+          course.isPreferred = ids.has(courseId);
+        }
+      }
+    }
   }
 
   private normalizeFacePhoto(raw: FacePhoto): FacePhoto {
@@ -568,10 +593,8 @@ export class AppState {
           break;
         }
       }
-      if (existing !== null && existing.encryptedPassword === link.encryptedPassword) {
-        requirePredictable(existing.displayName !== link.displayName,
-          I18n.t('error_user_exists', link.displayName, link.phoneNumber));
-      }
+      requirePredictable(existing === null || existing.encryptedPassword !== link.encryptedPassword,
+        I18n.t('error_user_exists', link.displayName, link.phoneNumber));
       const deviceCode: string = link.deviceCode.length > 0 ? link.deviceCode
         : (existing !== null && existing.deviceCode.length > 0 ? existing.deviceCode : randomDeviceCode());
       const uniqueId: string = link.uniqueId.length > 0 ? link.uniqueId
@@ -695,32 +718,109 @@ export class AppState {
       user.deviceCode, user.uniqueId, user.deviceModel);
   }
 
-  async loadCourses(): Promise<Result<Course[]>> {
-    return safeCall<Course[]>(async (): Promise<Course[]> => {
-      const result: Result<Course[]> = await this.api.fetchCourses();
-      requirePredictable(result.isSuccess && result.data !== null, result.error);
+  buildShareLinkForSelf(): string {
+    const account: Account | null = this.getAccount();
+    if (account === null) {
+      return '';
+    }
+    const encryptedPassword: string = PreferencesStore.readString(SELF_ENCRYPTED_PASSWORD_KEY, '');
+    if (encryptedPassword.length === 0) {
+      return '';
+    }
+    const faceIds: string[] = [];
+    for (const photo of this.getSelfFacePhotos()) {
+      faceIds.push(photo.objectId);
+    }
+    const identity: ClientDeviceProfile = this.getSelfDeviceIdentity();
+    return buildShareLink(account.username, encryptedPassword, account.displayName, faceIds,
+      identity.deviceCode, identity.uniqueId, identity.deviceModel);
+  }
+
+  async loadCourses(isForceRefresh: boolean = false): Promise<Result<Course[]>> {
+    const now: number = Date.now();
+    if (!isForceRefresh && this.coursesCache !== null && now - this.coursesCacheTime < COURSE_CACHE_DURATION_MS) {
+      return Result.ok<Course[]>(this.copyCourses(this.coursesCache));
+    }
+    if (this.coursesRequest !== null) {
+      return this.coursesRequest;
+    }
+    const version: number = this.coursesVersion;
+    const request: Promise<Result<Course[]>> = this.requestCourses(version);
+    this.coursesRequest = request;
+    const result: Result<Course[]> = await request;
+    if (this.coursesVersion === version && this.coursesRequest === request) {
+      this.coursesRequest = null;
+    }
+    return result;
+  }
+
+  private async requestCourses(version: number): Promise<Result<Course[]>> {
+    const result: Result<Course[]> = await safeCall<Course[]>(async (): Promise<Course[]> => {
+      const response: Result<Course[]> = await this.api.fetchCourses();
+      requirePredictable(response.isSuccess && response.data !== null, response.error);
       const preferredIds: Set<number> = this.getPreferredIds();
-      const courses: Course[] = result.data as Course[];
+      const courses: Course[] = response.data as Course[];
       for (const course of courses) {
         course.isPreferred = preferredIds.has(course.courseId);
       }
       return courses;
     });
+    if (result.isSuccess && result.data !== null) {
+      if (this.coursesVersion === version) {
+        this.coursesCache = this.copyCourses(result.data);
+        this.coursesCacheTime = Date.now();
+      }
+      return Result.ok<Course[]>(this.copyCourses(result.data));
+    }
+    return result;
   }
 
-  async loadActivities(courses: Course[]): Promise<SignActivity[]> {
+  private copyCourses(courses: Course[]): Course[] {
+    return courses.map((course: Course): Course => {
+      return {
+        courseId: course.courseId,
+        classId: course.classId,
+        courseName: course.courseName,
+        teacherName: course.teacherName,
+        className: course.className,
+        imageUrl: course.imageUrl,
+        schools: course.schools,
+        isPreferred: course.isPreferred
+      };
+    });
+  }
+
+  async loadActivities(courses: Course[]): Promise<Result<SignActivity[]>> {
+    const results: Result<SignActivity[]>[] = courses.map((): Result<SignActivity[]> => Result.failure<SignActivity[]>(''));
+    const api: ChaoxingApi = this.api;
+    let nextIndex: number = 0;
+    const loadNext = async (): Promise<void> => {
+      while (nextIndex < courses.length) {
+        const index: number = nextIndex;
+        nextIndex++;
+        const course: Course = courses[index];
+        results[index] = await api.fetchActivities(course.courseId, course.classId, course.courseName);
+      }
+    };
+    const workers: Promise<void>[] = [];
+    const workerCount: number = Math.min(ACTIVITY_REQUEST_CONCURRENCY, courses.length);
+    for (let i = 0; i < workerCount; i++) {
+      workers.push(loadNext());
+    }
+    await Promise.all(workers);
     const activities: SignActivity[] = [];
-    for (const course of courses) {
-      const result: Result<SignActivity[]> = await this.api.fetchActivities(
-        course.courseId,
-        course.classId,
-        course.courseName
-      );
+    let firstError: string = '';
+    for (const result of results) {
       if (result.isSuccess && result.data !== null) {
         activities.push(...result.data);
+      } else if (firstError.length === 0) {
+        firstError = result.error;
       }
     }
+    if (firstError.length > 0 && activities.length === 0 && courses.length > 0) {
+      return Result.failure<SignActivity[]>(firstError);
+    }
     activities.sort((left: SignActivity, right: SignActivity): number => right.startTime - left.startTime);
-    return activities;
+    return Result.ok<SignActivity[]>(activities);
   }
 }

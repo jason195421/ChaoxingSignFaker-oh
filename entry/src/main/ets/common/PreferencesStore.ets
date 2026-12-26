@@ -24,8 +24,7 @@ export class PreferencesStore {
   }
 
   static writeString(key: string, value: string): void {
-    PreferencesStore.getStore().putSync(key, value);
-    PreferencesStore.getStore().flush();
+    PreferencesStore.writeValue(key, value);
   }
 
   static readBoolean(key: string, defaultValue: boolean): boolean {
@@ -34,8 +33,7 @@ export class PreferencesStore {
   }
 
   static writeBoolean(key: string, value: boolean): void {
-    PreferencesStore.getStore().putSync(key, value);
-    PreferencesStore.getStore().flush();
+    PreferencesStore.writeValue(key, value);
   }
 
   static readNumber(key: string, defaultValue: number): number {
@@ -44,12 +42,20 @@ export class PreferencesStore {
   }
 
   static writeNumber(key: string, value: number): void {
-    PreferencesStore.getStore().putSync(key, value);
-    PreferencesStore.getStore().flush();
+    PreferencesStore.writeValue(key, value);
+  }
+
+  private static writeValue(key: string, value: preferences.ValueType): void {
+    const store: preferences.Preferences = PreferencesStore.getStore();
+    if (store.hasSync(key) && store.getSync(key, value) === value) {
+      return;
+    }
+    store.putSync(key, value);
+    store.flushSync();
   }
 
   static clear(): void {
     PreferencesStore.getStore().clearSync();
-    PreferencesStore.getStore().flush();
+    PreferencesStore.getStore().flushSync();
   }
 }

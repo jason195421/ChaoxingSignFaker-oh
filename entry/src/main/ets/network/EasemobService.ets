@@ -196,7 +196,7 @@ async function requestIm(
     return Result.failure<RawBody>(response.error);
   }
   if (response.data.statusCode < 200 || response.data.statusCode >= 300) {
-    return Result.failure<RawBody>('HTTP ' + response.data.statusCode);
+    return Result.failure<RawBody>(I18n.t('error_http_status', response.data.statusCode));
   }
   return Result.ok<RawBody>({ body: response.data.body });
 }
@@ -481,12 +481,12 @@ function parseStartTimeText(title: string, fallbackTimestamp: number): number | 
     return new Date(referenceDate.getFullYear(), Number(monthDayMatch[1]) - 1, Number(monthDayMatch[2]),
       Number(monthDayMatch[3]), Number(monthDayMatch[4])).getTime();
   }
-  const todayMatch: RegExpExecArray | null = /今天\s*(\d{1,2}):(\d{2})/.exec(title);
+  const todayMatch: RegExpExecArray | null = /(?:今天|today)\s*(\d{1,2}):(\d{2})/i.exec(title);
   if (todayMatch !== null) {
     return new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate(),
       Number(todayMatch[1]), Number(todayMatch[2])).getTime();
   }
-  const yesterdayMatch: RegExpExecArray | null = /昨天\s*(\d{1,2}):(\d{2})/.exec(title);
+  const yesterdayMatch: RegExpExecArray | null = /(?:昨天|yesterday)\s*(\d{1,2}):(\d{2})/i.exec(title);
   if (yesterdayMatch !== null) {
     const yesterday: Date = new Date(referenceDate.getFullYear(), referenceDate.getMonth(),
       referenceDate.getDate() - 1, Number(yesterdayMatch[1]), Number(yesterdayMatch[2]));

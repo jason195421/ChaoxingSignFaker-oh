@@ -1,4 +1,4 @@
-import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { AbilityConstant, Configuration, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
@@ -8,10 +8,12 @@ import { PreferencesStore } from '../common/PreferencesStore';
 const DOMAIN: number = 0x2026;
 
 export default class EntryAbility extends UIAbility {
+  private mainWindow: window.Window | null = null;
+
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     I18n.init(this.context);
     PreferencesStore.init(this.context);
-    this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
+    this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
     hilog.info(DOMAIN, 'ChaoxingCompanion', 'Ability onCreate');
   }
 
@@ -19,17 +21,32 @@ export default class EntryAbility extends UIAbility {
     hilog.info(DOMAIN, 'ChaoxingCompanion', 'Ability onDestroy');
   }
 
+  private applySystemBarAppearance(isDark: boolean): void {
+    const mainWindow: window.Window | null = this.mainWindow;
+    if (mainWindow === null) {
+      return;
+    }
+    const contentColor: string = '#1B2430';
+    mainWindow.setWindowSystemBarProperties({
+      statusBarColor: '#00000000',
+      navigationBarColor: '#00000000',
+      statusBarContentColor: contentColor,
+      navigationBarContentColor: contentColor
+    }).catch((error: BusinessError) => {
+      hilog.warn(DOMAIN, 'ChaoxingCompanion', 'System bar setup failed: %{public}s', JSON.stringify(error));
+    });
+  }
+
+  onConfigurationUpdate(newConfig: Configuration): void {
+    I18n.init(this.context);
+    this.applySystemBarAppearance(newConfig.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
+  }
+
   onWindowStageCreate(windowStage: window.WindowStage): void {
     const mainWindow: window.Window = windowStage.getMainWindowSync();
+    this.mainWindow = mainWindow;
     mainWindow.setWindowLayoutFullScreen(true).then(() => {
-      mainWindow.setWindowSystemBarProperties({
-        statusBarColor: '#00000000',
-        navigationBarColor: '#00000000',
-        statusBarContentColor: '#13233D',
-        navigationBarContentColor: '#13233D'
-      }).catch((error: BusinessError) => {
-        hilog.warn(DOMAIN, 'ChaoxingCompanion', 'System bar setup failed: %{public}s', JSON.stringify(error));
-      });
+      this.applySystemBarAppearance(this.context.config.colorMode === ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
     }).catch((error: BusinessError) => {
       hilog.warn(DOMAIN, 'ChaoxingCompanion', 'Fullscreen setup failed: %{public}s', JSON.stringify(error));
     });
@@ -43,6 +60,7 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageDestroy(): void {
+    this.mainWindow = null;
     hilog.info(DOMAIN, 'ChaoxingCompanion', 'Ability onWindowStageDestroy');
   }
 

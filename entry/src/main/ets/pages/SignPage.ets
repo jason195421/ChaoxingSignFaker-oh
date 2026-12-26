@@ -1,12 +1,13 @@
 import { common } from '@kit.AbilityKit';
-import { fileIo } from '@kit.CoreFileKit';
-import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { scanBarcode, scanCore } from '@kit.ScanKit';
 import { AppState } from '../common/AppState';
+import { compressImage } from '../common/ImageCompressor';
 import { I18n } from '../common/I18n';
+import { LocationPickerParam } from './LocationPickerPage';
 import { ProfileFaceTracker } from '../common/ProfileFaceTracker';
 import { CallOutcome, requirePredictable, runCatching, safeCallOutcome } from '../common/Result';
+import { isScanCancelError } from '../common/ScanHelper';
 import { ErrorBanner } from '../components/CommonComponents';
 import {
   glassCardColumn,
@@ -115,6 +116,7 @@ export struct SignPage {
   @State signOutTargetId: number = 0;
   @State isJumpingSignOut: boolean = false;
   private pathStack: NavPathStack | null = null;
+  private loadSequence: number = 0;
   private signerInstance: ChaoxingSigner | null = null;
   private primaryProfile: SignAccountProfile | null = null;
   private parsedQr: QRCodeParsed | null = null;
@@ -152,8 +154,7 @@ export struct SignPage {
                 .width('100%')
                 .fontSize(14)
                 .fontColor($r('app.color.warning'))
-                .backgroundColor('rgba(237,138,26,0.16)')
-                .backgroundBlurStyle(BlurStyle.Thin)
+                .backgroundColor($r('app.color.card_orange'))
                 .border({ width: 1, color: $r('app.color.glass_border') })
                 .padding(12)
                 .borderRadius(16)
@@ -166,8 +167,7 @@ export struct SignPage {
                 .fontSize(16)
                 .fontWeight(FontWeight.Bold)
                 .fontColor($r('app.color.success'))
-                .backgroundColor('rgba(46,158,91,0.18)')
-                .backgroundBlurStyle(BlurStyle.Thin)
+                .backgroundColor($r('app.color.card_green'))
                 .border({ width: 1, color: $r('app.color.glass_border') })
                 .padding(14)
                 .borderRadius(18)
@@ -190,7 +190,7 @@ export struct SignPage {
                   .fontSize(12)
                   .fontWeight(FontWeight.Medium)
                   .fontColor($r('app.color.primary'))
-                  .backgroundColor($r('app.color.glass_accent_soft'))
+                  .backgroundColor($r('app.color.primary_soft'))
                   .border({ width: 1, color: $r('app.color.glass_border') })
                   .padding({ left: 10, right: 10, top: 4, bottom: 4 })
                   .borderRadius(12)
@@ -233,7 +233,7 @@ export struct SignPage {
               .width('100%')
               .padding(16)
               .attributeModifier(glassCardColumn)
-              .backgroundColor('rgba(255,246,220,0.62)')
+              .backgroundColor($r('app.color.card_yellow'))
               .alignItems(HorizontalAlign.Start)
               .margin({ bottom: 12 })
             }
@@ -287,11 +287,11 @@ export struct SignPage {
                         .height(36)
                         .fontSize(12)
                         .padding({ left: 12, right: 12 })
-                        .backgroundColor(option.isSelected ? '#1A73E8' : $r('app.color.glass_chip'))
+                        .backgroundColor(option.isSelected ? $r('app.color.primary') : $r('app.color.glass_chip'))
                         .fontColor(option.isSelected ? '#FFFFFF' : $r('app.color.text_primary'))
                         .border({
                           width: 1,
-                          color: option.isSelected ? 'rgba(255,255,255,0.55)' : $r('app.color.glass_border')
+                          color: option.isSelected ? '#33FFFFFF' : $r('app.color.glass_border')
                         })
                         .borderRadius(18)
                         .enabled(!this.isSigning)
@@ -321,8 +321,7 @@ export struct SignPage {
                   .width('100%')
                   .fontSize(13)
                   .fontColor($r('app.color.primary'))
-                  .backgroundColor($r('app.color.glass_accent_soft'))
-                  .backgroundBlurStyle(BlurStyle.Thin)
+                  .backgroundColor($r('app.color.primary_soft'))
                   .border({ width: 1, color: $r('app.color.glass_border') })
                   .padding(12)
                   .borderRadius(16)
@@ -334,8 +333,7 @@ export struct SignPage {
                   .width('100%')
                   .fontSize(13)
                   .fontColor($r('app.color.primary'))
-                  .backgroundColor($r('app.color.glass_accent_soft'))
-                  .backgroundBlurStyle(BlurStyle.Thin)
+                  .backgroundColor($r('app.color.primary_soft'))
                   .border({ width: 1, color: $r('app.color.glass_border') })
                   .padding(12)
                   .borderRadius(16)
@@ -495,7 +493,6 @@ export struct SignPage {
               .aspectRatio(1)
               .justifyContent(FlexAlign.Center)
               .backgroundColor($r('app.color.glass_chip'))
-              .backgroundBlurStyle(BlurStyle.Thin)
               .border({ width: 1, color: $r('app.color.glass_border') })
               .borderRadius(16)
             }
@@ -641,7 +638,6 @@ export struct SignPage {
               .objectFit(ImageFit.Cover)
               .border({ width: 1, color: $r('app.color.glass_border') })
               .borderRadius(18)
-              .shadow({ radius: 18, color: $r('app.color.glass_shadow'), offsetX: 0, offsetY: 8 })
               .margin({ top: 8 })
           }
         } else {
@@ -663,11 +659,23 @@ export struct SignPage {
   @Builder
   locationSection() {
     Column() {
-      Text(I18n.t('sign_location_title'))
-        .fontSize(14)
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.text_primary'))
-        .alignSelf(ItemAlign.Start)
+      Row() {
+        Text(I18n.t('sign_location_title'))
+          .layoutWeight(1)
+          .fontSize(14)
+          .fontWeight(FontWeight.Medium)
+          .fontColor($r('app.color.text_primary'))
+        Button(I18n.t('sign_open_map'))
+          .height(34)
+          .fontSize(12)
+          .padding({ left: 14, right: 14 })
+          .attributeModifier(glassSoftButton)
+          .onClick(() => {
+            this.openLocationPicker();
+          })
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
       Text(I18n.t('sign_lat'))
         .fontSize(12)
         .fontColor($r('app.color.text_secondary'))
@@ -814,11 +822,9 @@ export struct SignPage {
       .width('100%')
       .constraintSize({ maxWidth: 340 })
       .padding({ left: 18, right: 18, top: 20, bottom: 20 })
-      .backgroundColor($r('app.color.glass_surface_strong'))
-      .backgroundBlurStyle(BlurStyle.Thick)
+      .backgroundColor($r('app.color.card_background'))
       .border({ width: 1, color: $r('app.color.glass_border') })
-      .borderRadius(28)
-      .shadow({ radius: 30, color: $r('app.color.glass_shadow'), offsetX: 0, offsetY: 14 })
+      .borderRadius(24)
       .onClick(() => {
       })
     }
@@ -826,7 +832,6 @@ export struct SignPage {
     .height('100%')
     .padding({ left: 16, right: 16 })
     .backgroundColor($r('app.color.glass_overlay'))
-    .backdropBlur(10)
     .justifyContent(FlexAlign.Center)
   }
   private titleText(): ResourceStr {
@@ -1031,7 +1036,12 @@ export struct SignPage {
     this.signOutTargetId = info.targetActiveId;
   }
 
+  private isStaleSequence(seq: number): boolean {
+    return seq !== this.loadSequence;
+  }
+
   private loadPrimarySigner(): void {
+    const seq: number = ++this.loadSequence;
     this.isLoading = true;
     this.errorMessage = '';
     this.noticeMessage = '';
@@ -1091,8 +1101,11 @@ export struct SignPage {
     }
     this.signerInstance = signer;
     safeCallOutcome<void>(async (): Promise<void> => {
-      await this.prepareSigner(signer);
+      await this.prepareSigner(signer, seq);
     }).then((outcome: CallOutcome<void>) => {
+      if (this.isStaleSequence(seq)) {
+        return;
+      }
       this.isLoading = false;
       if (!outcome.isSuccess) {
         this.errorMessage = outcome.error;
@@ -1100,22 +1113,31 @@ export struct SignPage {
     });
   }
 
-  private async refreshSignOutFromSigner(signer: ChaoxingSigner, isReload: boolean): Promise<void> {
+  private async refreshSignOutFromSigner(signer: ChaoxingSigner, isReload: boolean, seq: number): Promise<void> {
     const outcome: CallOutcome<SignInfoData> = await safeCallOutcome<SignInfoData>(async (): Promise<SignInfoData> => {
       if (isReload) {
         return await signer.reloadSignInfo();
       }
       return await signer.getSignInfo();
     });
+    if (this.isStaleSequence(seq)) {
+      return;
+    }
     if (outcome.isSuccess && outcome.data !== null) {
       this.applySignOutInfo(buildSignOutRedirectInfo(outcome.data));
     }
   }
 
-  private async prepareSigner(signer: ChaoxingSigner): Promise<void> {
+  private async prepareSigner(signer: ChaoxingSigner, seq: number): Promise<void> {
     const status: SignActivityStatus = await signer.prepare();
+    if (this.isStaleSequence(seq)) {
+      return;
+    }
     this.activityStatus = status;
-    await this.refreshSignOutFromSigner(signer, false);
+    await this.refreshSignOutFromSigner(signer, false, seq);
+    if (this.isStaleSequence(seq)) {
+      return;
+    }
     if (status !== SignActivityStatus.READY_TO_SIGN) {
       if (status === SignActivityStatus.ALREADY_SIGNED) {
         this.noticeMessage = I18n.t('sign_completed_before');
@@ -1129,11 +1151,20 @@ export struct SignPage {
     this.isCaptchaRequired = signer.isCaptchaRequired();
     this.isFaceRequired = signer.isFaceRequired();
     if (this.signType === SignType.PASSWORD) {
-      this.passwordLength = await (signer as PasswordSigner).getPasswordInfo();
+      const passwordLength: number = await (signer as PasswordSigner).getPasswordInfo();
+      if (!this.isStaleSequence(seq)) {
+        this.passwordLength = passwordLength;
+      }
     } else if (this.signType === SignType.GESTURE) {
-      this.gestureCode = await (signer as GestureSigner).getGestureSignCode();
+      const gestureCode: string = await (signer as GestureSigner).getGestureSignCode();
+      if (!this.isStaleSequence(seq)) {
+        this.gestureCode = gestureCode;
+      }
     } else if (this.signType === SignType.LOCATION) {
       const center = await (signer as LocationSigner).getLocationCenter();
+      if (this.isStaleSequence(seq)) {
+        return;
+      }
       this.locationCenterLat = center.latitude;
       this.locationCenterLng = center.longitude;
       this.locationRange = center.range;
@@ -1143,6 +1174,9 @@ export struct SignPage {
       this.locationAddress = I18n.t('sign_address_default');
     } else if (this.signType === SignType.QRCODE) {
       const qrInfo = await (signer as QRCodeSigner).getQRCodeSignInfo();
+      if (this.isStaleSequence(seq)) {
+        return;
+      }
       if (qrInfo.isPositionRequired) {
         this.isPositionRequired = true;
       }
@@ -1150,6 +1184,40 @@ export struct SignPage {
     } else if (this.signType === SignType.PHOTO) {
       this.isPhotoRequired = (signer as PhotoSigner).isPhotoRequired();
     }
+  }
+
+  private openLocationPicker(): void {
+    if (this.pathStack === null) {
+      return;
+    }
+    let latitude: number = this.hasLocationCenter ? this.locationCenterLat : 39.9042;
+    let longitude: number = this.hasLocationCenter ? this.locationCenterLng : 116.4074;
+    const inputLatitude: number = Number(this.locationLatText);
+    const inputLongitude: number = Number(this.locationLngText);
+    const hasValidInput: boolean = this.locationLatText.trim().length > 0 && this.locationLngText.trim().length > 0 &&
+      !Number.isNaN(inputLatitude) && !Number.isNaN(inputLongitude) &&
+      inputLatitude >= -90 && inputLatitude <= 90 && inputLongitude >= -180 && inputLongitude <= 180;
+    if (hasValidInput) {
+      latitude = inputLatitude;
+      longitude = inputLongitude;
+    }
+    const param: LocationPickerParam = {
+      initialLatitude: latitude,
+      initialLongitude: longitude,
+      initialAddress: this.locationAddress,
+      isTeacherLocationAvailable: this.hasLocationCenter && this.locationRange > 0,
+      teacherLatitude: this.locationCenterLat,
+      teacherLongitude: this.locationCenterLng,
+      teacherRange: this.locationRange,
+      onConfirm: (point: LocationPoint): void => {
+        this.locationLatText = point.latitude.toFixed(6);
+        this.locationLngText = point.longitude.toFixed(6);
+        this.locationAddress = point.address;
+        this.errorMessage = '';
+        this.noticeMessage = I18n.t('sign_map_select_done');
+      }
+    };
+    this.pathStack.pushPath({ name: 'LocationPicker', param: param });
   }
 
   private parseCoordinate(text: string, emptyMessage: string, formatMessage: string): number {
@@ -1545,7 +1613,7 @@ export struct SignPage {
         const value: string = outcome.data.originalValue;
         this.qrRawInput = value;
         this.parseQr(value);
-      } else if (!outcome.isSuccess) {
+      } else if (!outcome.isSuccess && !isScanCancelError(outcome.rawError)) {
         this.errorMessage = I18n.t('sign_scan_failed', outcome.error);
       }
     });
@@ -1616,7 +1684,7 @@ export struct SignPage {
 
   private loadPhoto(uri: string): void {
     safeCallOutcome<Uint8Array>(async (): Promise<Uint8Array> => {
-      return await this.compressPhoto(uri);
+      return await compressImage(uri);
     }).then((outcome: CallOutcome<Uint8Array>) => {
       if (!outcome.isSuccess || outcome.data === null) {
         this.errorMessage = I18n.t('sign_photo_read_failed', outcome.error);
@@ -1627,16 +1695,6 @@ export struct SignPage {
       this.photoName = uri.substring(uri.lastIndexOf('/') + 1);
       this.errorMessage = '';
     });
-  }
-
-  private async compressPhoto(uri: string): Promise<Uint8Array> {
-    const file: fileIo.File = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
-    const source: image.ImageSource = image.createImageSource(file.fd);
-    const pixelMap: image.PixelMap = await source.createPixelMap();
-    const packer: image.ImagePacker = image.createImagePacker();
-    const packed: ArrayBuffer = await packer.packing(pixelMap, { format: 'image/jpeg', quality: 50 });
-    fileIo.closeSync(file);
-    return new Uint8Array(packed);
   }
 
   private requestCaptcha(client: HttpClient, origin: string): Promise<string> {

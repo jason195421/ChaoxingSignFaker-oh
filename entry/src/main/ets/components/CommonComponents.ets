@@ -13,7 +13,6 @@ export struct StatusBadge {
       .fontColor(this.statusColor())
       .backgroundColor(this.statusBackground())
       .border({ width: 1, color: this.statusBorder() })
-      .backgroundBlurStyle(BlurStyle.Thin)
       .padding({ left: 10, right: 10, top: 5, bottom: 5 })
       .borderRadius(14)
       .flexShrink(0)
@@ -41,22 +40,22 @@ export struct StatusBadge {
 
   private statusBackground(): ResourceColor {
     if (this.status === ActivityViewStatus.SIGNED) {
-      return 'rgba(46,158,91,0.16)';
+      return $r('app.color.card_green');
     }
     if (this.status === ActivityViewStatus.READY) {
-      return 'rgba(237,138,26,0.18)';
+      return $r('app.color.card_yellow');
     }
-    return 'rgba(120,136,160,0.16)';
+    return $r('app.color.glass_chip');
   }
 
   private statusBorder(): ResourceColor {
     if (this.status === ActivityViewStatus.SIGNED) {
-      return 'rgba(46,158,91,0.30)';
+      return $r('app.color.card_green');
     }
     if (this.status === ActivityViewStatus.READY) {
-      return 'rgba(237,138,26,0.34)';
+      return $r('app.color.card_yellow');
     }
-    return 'rgba(120,136,160,0.26)';
+    return $r('app.color.glass_border');
   }
 }
 
@@ -91,7 +90,7 @@ export struct CourseCard {
       Column() {
         Text(this.course.isPreferred ? '★' : '☆')
           .fontSize(22)
-          .fontColor(this.course.isPreferred ? '#F5A623' : 'rgba(120,136,160,0.55)')
+          .fontColor(this.course.isPreferred ? '#F5A623' : $r('app.color.text_secondary'))
           .onClick(() => {
             this.onTogglePreferred(this.course.courseId);
           })
@@ -173,14 +172,21 @@ export struct EmptyStateView {
 
   build() {
     Column() {
-      Text('◌')
-        .fontSize(38)
-        .fontColor($r('app.color.primary'))
-        .opacity(0.55)
+      Text('?')
+        .width(60)
+        .height(60)
+        .fontSize(30)
+        .fontWeight(FontWeight.Bold)
+        .fontColor($r('app.color.text_primary'))
+        .textAlign(TextAlign.Center)
+        .border({ width: 2, color: $r('app.color.text_primary') })
+        .borderRadius(30)
       Text(this.message)
-        .fontSize(14)
-        .fontColor($r('app.color.text_secondary'))
-        .margin({ top: 10 })
+        .fontSize(15)
+        .fontColor($r('app.color.text_primary'))
+        .lineHeight(22)
+        .textAlign(TextAlign.Center)
+        .margin({ top: 16 })
     }
     .width('100%')
     .padding({ top: 44, bottom: 44, left: 24, right: 24 })
@@ -197,12 +203,11 @@ export struct ErrorBanner {
       Text(this.message)
         .width('100%')
         .fontSize(13)
-        .fontColor('#B3261E')
-        .backgroundColor('rgba(255,235,235,0.72)')
-        .backgroundBlurStyle(BlurStyle.Thin)
-        .border({ width: 1, color: 'rgba(255,255,255,0.72)' })
+        .fontColor($r('app.color.danger'))
+        .backgroundColor($r('app.color.danger_soft'))
+        .border({ width: 1, color: '#33E5484D' })
         .padding(12)
-        .borderRadius(16)
+        .borderRadius(14)
         .margin({ bottom: 12 })
     }
   }

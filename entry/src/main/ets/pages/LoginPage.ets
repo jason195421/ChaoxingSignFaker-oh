@@ -25,13 +25,8 @@ export struct LoginPage {
             .width(56)
             .height(56)
             .justifyContent(FlexAlign.Center)
-            .linearGradient({
-              angle: 135,
-              colors: [['#5C9BFF', 0.0], ['#7C6CFF', 0.55], ['#38D6B0', 1.0]]
-            })
-            .borderRadius(28)
-            .border({ width: 1, color: '#80FFFFFF' })
-            .shadow({ radius: 20, color: 'rgba(60,110,235,0.35)', offsetX: 0, offsetY: 8 })
+            .backgroundColor($r('app.color.primary'))
+            .borderRadius(18)
             .margin({ bottom: 14 })
 
             Text($r('app.string.page_login'))
@@ -99,8 +94,6 @@ export struct LoginPage {
             .margin({ top: 14 })
             .padding({ left: 14, right: 14, top: 12, bottom: 12 })
             .backgroundColor($r('app.color.glass_chip'))
-            .backgroundBlurStyle(BlurStyle.Thin)
-            .border({ width: 1, color: $r('app.color.glass_border') })
             .borderRadius(16)
         }
         .width('100%')
@@ -113,6 +106,7 @@ export struct LoginPage {
     }
     .width('100%')
     .height('100%')
+    .backgroundColor($r('app.color.page_background'))
     .justifyContent(FlexAlign.Center)
   }
 

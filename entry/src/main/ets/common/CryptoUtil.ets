@@ -73,6 +73,25 @@ function decryptWithSpec(algorithm: string, keyAlgorithm: string, keyBytes: Uint
   return decodeUtf8(output.data);
 }
 
+function isPrintableText(text: string): boolean {
+  if (text.length === 0) {
+    return false;
+  }
+  for (let index = 0; index < text.length; index++) {
+    const code: number = text.charCodeAt(index);
+    if (code === 0xfffd) {
+      return false;
+    }
+    if (code < 0x20 && code !== 0x09 && code !== 0x0a && code !== 0x0d) {
+      return false;
+    }
+    if (code === 0x7f) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function desDecryptHex(cipherHex: string, keyText: string): string {
   const keyBytes: Uint8Array = encodeUtf8(keyText);
   const cipherBytes: Uint8Array = hexToBytes(cipherHex);
@@ -80,11 +99,11 @@ export function desDecryptHex(cipherHex: string, keyText: string): string {
   tripleKey.set(keyBytes, 0);
   tripleKey.set(keyBytes, 8);
   tripleKey.set(keyBytes, 16);
-  const singleAlgorithms: string[] = ['3DES192|ECB|PKCS7', '3DES192|ECB|PKCS5Padding', '3DES192|ECB|NoPadding'];
+  const singleAlgorithms: string[] = ['3DES192|ECB|PKCS7', '3DES192|ECB|PKCS5Padding'];
   let lastResult: Result<string> | null = null;
   for (const algorithm of singleAlgorithms) {
     const result: Result<string> = runCatching<string>((): string => decryptWithSpec(algorithm, '3DES192', tripleKey, cipherBytes));
-    if (result.isSuccess && result.data !== null) {
+    if (result.isSuccess && result.data !== null && isPrintableText(result.data)) {
       return result.data;
     }
     lastResult = result;
@@ -92,7 +111,7 @@ export function desDecryptHex(cipherHex: string, keyText: string): string {
   const desAlgorithms: string[] = ['DES64|ECB|PKCS7', 'DES64|ECB|PKCS5Padding', 'DES|ECB|PKCS5Padding'];
   for (const algorithm of desAlgorithms) {
     const result: Result<string> = runCatching<string>((): string => decryptWithSpec(algorithm, 'DES', keyBytes, cipherBytes));
-    if (result.isSuccess && result.data !== null) {
+    if (result.isSuccess && result.data !== null && isPrintableText(result.data)) {
       return result.data;
     }
     lastResult = result;

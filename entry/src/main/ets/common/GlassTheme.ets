@@ -6,11 +6,9 @@ export class GlassCardColumnModifier implements AttributeModifier<ColumnAttribut
   }
 
   applyNormalAttribute(instance: ColumnAttribute): void {
-    instance.backgroundColor($r('app.color.glass_surface'));
-    instance.backgroundBlurStyle(BlurStyle.Thin);
+    instance.backgroundColor($r('app.color.card_background'));
     instance.border({ width: 1, color: $r('app.color.glass_border') });
     instance.borderRadius(this.radius);
-    instance.shadow({ radius: 24, color: $r('app.color.glass_shadow'), offsetX: 0, offsetY: 10 });
   }
 }
 
@@ -22,20 +20,17 @@ export class GlassCardRowModifier implements AttributeModifier<RowAttribute> {
   }
 
   applyNormalAttribute(instance: RowAttribute): void {
-    instance.backgroundColor($r('app.color.glass_surface'));
-    instance.backgroundBlurStyle(BlurStyle.Thin);
+    instance.backgroundColor($r('app.color.card_background'));
     instance.border({ width: 1, color: $r('app.color.glass_border') });
     instance.borderRadius(this.radius);
-    instance.shadow({ radius: 24, color: $r('app.color.glass_shadow'), offsetX: 0, offsetY: 10 });
   }
 }
 
 export class GlassInputModifier implements AttributeModifier<TextInputAttribute> {
   applyNormalAttribute(instance: TextInputAttribute): void {
     instance.backgroundColor($r('app.color.glass_input'));
-    instance.backgroundBlurStyle(BlurStyle.Thin);
     instance.border({ width: 1, color: $r('app.color.glass_border') });
-    instance.borderRadius(16);
+    instance.borderRadius(14);
     instance.fontColor($r('app.color.text_primary'));
     instance.placeholderColor($r('app.color.text_secondary'));
   }
@@ -44,9 +39,8 @@ export class GlassInputModifier implements AttributeModifier<TextInputAttribute>
 export class GlassTextAreaModifier implements AttributeModifier<TextAreaAttribute> {
   applyNormalAttribute(instance: TextAreaAttribute): void {
     instance.backgroundColor($r('app.color.glass_input'));
-    instance.backgroundBlurStyle(BlurStyle.Thin);
     instance.border({ width: 1, color: $r('app.color.glass_border') });
-    instance.borderRadius(16);
+    instance.borderRadius(14);
     instance.fontColor($r('app.color.text_primary'));
     instance.placeholderColor($r('app.color.text_secondary'));
   }
@@ -54,32 +48,25 @@ export class GlassTextAreaModifier implements AttributeModifier<TextAreaAttribut
 
 export class GlassPrimaryButtonModifier implements AttributeModifier<ButtonAttribute> {
   applyNormalAttribute(instance: ButtonAttribute): void {
-    instance.linearGradient({
-      angle: 135,
-      colors: [['#5C9BFF', 0.0], ['#1A73E8', 0.55], ['#4B63F5', 1.0]]
-    });
-    instance.fontColor('#FFFFFF');
+    instance.backgroundColor($r('app.color.primary'));
+    instance.fontColor($r('app.color.on_primary'));
     instance.fontWeight(FontWeight.Medium);
     instance.borderRadius(16);
-    instance.border({ width: 1, color: '#59FFFFFF' });
-    instance.shadow({ radius: 18, color: '#401A73E8', offsetX: 0, offsetY: 8 });
   }
 }
 
 export class GlassSoftButtonModifier implements AttributeModifier<ButtonAttribute> {
   applyNormalAttribute(instance: ButtonAttribute): void {
-    instance.backgroundColor($r('app.color.glass_accent_soft'));
-    instance.backgroundBlurStyle(BlurStyle.Thin);
-    instance.fontColor($r('app.color.primary'));
+    instance.backgroundColor($r('app.color.card_teal'));
+    instance.fontColor($r('app.color.primary_dark'));
+    instance.fontWeight(FontWeight.Medium);
     instance.borderRadius(14);
-    instance.border({ width: 1, color: $r('app.color.glass_border') });
   }
 }
 
 export class GlassNeutralButtonModifier implements AttributeModifier<ButtonAttribute> {
   applyNormalAttribute(instance: ButtonAttribute): void {
     instance.backgroundColor($r('app.color.glass_chip'));
-    instance.backgroundBlurStyle(BlurStyle.Thin);
     instance.fontColor($r('app.color.text_primary'));
     instance.borderRadius(14);
     instance.border({ width: 1, color: $r('app.color.glass_border') });
@@ -88,25 +75,19 @@ export class GlassNeutralButtonModifier implements AttributeModifier<ButtonAttri
 
 export class GlassDangerButtonModifier implements AttributeModifier<ButtonAttribute> {
   applyNormalAttribute(instance: ButtonAttribute): void {
-    instance.linearGradient({
-      angle: 135,
-      colors: [['#FF7A6E', 0.0], ['#E5484D', 0.55], ['#D1345B', 1.0]]
-    });
+    instance.backgroundColor($r('app.color.danger'));
     instance.fontColor('#FFFFFF');
     instance.fontWeight(FontWeight.Medium);
     instance.borderRadius(16);
-    instance.border({ width: 1, color: '#59FFFFFF' });
-    instance.shadow({ radius: 18, color: '#33E5484D', offsetX: 0, offsetY: 8 });
   }
 }
 
 export class GlassDangerSoftButtonModifier implements AttributeModifier<ButtonAttribute> {
   applyNormalAttribute(instance: ButtonAttribute): void {
-    instance.backgroundColor($r('app.color.glass_danger_soft'));
-    instance.backgroundBlurStyle(BlurStyle.Thin);
-    instance.fontColor('#D13438');
+    instance.backgroundColor($r('app.color.danger_soft'));
+    instance.fontColor($r('app.color.danger'));
+    instance.fontWeight(FontWeight.Medium);
     instance.borderRadius(14);
-    instance.border({ width: 1, color: $r('app.color.glass_border') });
   }
 }
 

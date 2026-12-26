@@ -1,8 +1,7 @@
-import { fileIo } from '@kit.CoreFileKit';
-import { image } from '@kit.ImageKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { MAX_FACE_PHOTOS, AppState } from '../common/AppState';
 import { I18n } from '../common/I18n';
+import { compressImage } from '../common/ImageCompressor';
 import { CallOutcome, requirePredictable, safeCallOutcome } from '../common/Result';
 import { ErrorBanner } from '../components/CommonComponents';
 import {
@@ -38,8 +37,7 @@ export struct FacePhotoManagerPage {
               .width('100%')
               .fontSize(13)
               .fontColor($r('app.color.success'))
-              .backgroundColor('rgba(46,158,91,0.16)')
-              .backgroundBlurStyle(BlurStyle.Thin)
+              .backgroundColor($r('app.color.card_green'))
               .border({ width: 1, color: $r('app.color.glass_border') })
               .padding(12)
               .borderRadius(16)
@@ -60,10 +58,10 @@ export struct FacePhotoManagerPage {
                   Text((profile.isSelf ? I18n.t('account_self_prefix') : '') + profile.displayName)
                     .fontSize(13)
                     .fontColor(this.selectedKey === profile.key ? '#FFFFFF' : $r('app.color.text_primary'))
-                    .backgroundColor(this.selectedKey === profile.key ? '#1A73E8' : $r('app.color.glass_chip'))
+                    .backgroundColor(this.selectedKey === profile.key ? $r('app.color.primary') : $r('app.color.glass_chip'))
                     .border({
                       width: 1,
-                      color: this.selectedKey === profile.key ? 'rgba(255,255,255,0.55)' : $r('app.color.glass_border')
+                      color: this.selectedKey === profile.key ? '#33FFFFFF' : $r('app.color.glass_border')
                     })
                     .padding({ left: 14, right: 14, top: 8, bottom: 8 })
                     .borderRadius(18)
@@ -130,7 +128,6 @@ export struct FacePhotoManagerPage {
               .padding({ top: 24, bottom: 24 })
               .textAlign(TextAlign.Center)
               .backgroundColor($r('app.color.glass_chip'))
-              .backgroundBlurStyle(BlurStyle.Thin)
               .border({ width: 1, color: $r('app.color.glass_border') })
               .borderRadius(16)
           } else {
@@ -327,7 +324,7 @@ export struct FacePhotoManagerPage {
     this.errorMessage = '';
     this.noticeMessage = '';
     safeCallOutcome<FacePhoto[]>(async (): Promise<FacePhoto[]> => {
-      const bytes: Uint8Array = await this.compressPhoto(uri);
+      const bytes: Uint8Array = await compressImage(uri);
       const state: AppState = AppState.getInstance();
       const client = state.createClientForProfile(targetProfile);
       const uploaded = await uploadFacePhoto(client, targetProfile.account.puid, bytes);
@@ -397,15 +394,5 @@ export struct FacePhotoManagerPage {
     this.photos = [];
     this.isConfirmingClear = false;
     this.noticeMessage = I18n.t('face_cleared');
-  }
-
-  private async compressPhoto(uri: string): Promise<Uint8Array> {
-    const file: fileIo.File = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
-    const source: image.ImageSource = image.createImageSource(file.fd);
-    const pixelMap: image.PixelMap = await source.createPixelMap();
-    const packer: image.ImagePacker = image.createImagePacker();
-    const packed: ArrayBuffer = await packer.packing(pixelMap, { format: 'image/jpeg', quality: 50 });
-    fileIo.closeSync(file);
-    return new Uint8Array(packed);
   }
 }

@@ -13,9 +13,13 @@ export class I18n {
     if (manager === null) {
       return name;
     }
-    if (args.length === 0) {
-      return manager.getStringByNameSync(name);
+    try {
+      if (args.length === 0) {
+        return manager.getStringByNameSync(name);
+      }
+      return manager.getStringByNameSync(name, ...args);
+    } catch (error) {
+      return name;
     }
-    return manager.getStringByNameSync(name, ...args);
   }
 }

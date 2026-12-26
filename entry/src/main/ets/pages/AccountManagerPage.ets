@@ -1,9 +1,11 @@
 import { common } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
-import { scanBarcode, scanCore } from '@kit.ScanKit';
+import { image } from '@kit.ImageKit';
+import { generateBarcode, scanBarcode, scanCore } from '@kit.ScanKit';
 import { AppState } from '../common/AppState';
 import { I18n } from '../common/I18n';
 import { CallOutcome, requirePredictable, Result, safeCallOutcome } from '../common/Result';
+import { isScanCancelError } from '../common/ScanHelper';
 import { ErrorBanner } from '../components/CommonComponents';
 import {
   glassCardColumn,
@@ -22,18 +24,21 @@ export struct AccountManagerPage {
   @State selfName: string = '';
   @State selfPhone: string = '';
   @State selfSchool: string = '';
+  @State deviceCode: string = '';
   @State otherUsers: OtherUser[] = [];
   @State errorMessage: string = '';
   @State noticeMessage: string = '';
   @State isSubmitting: boolean = false;
-  @State isPasswordFormVisible: boolean = false;
-  @State isLinkFormVisible: boolean = false;
+  @State addMode: number = 0;
   @State addPhone: string = '';
   @State addPassword: string = '';
   @State addLink: string = '';
   @State pendingDeletePhone: string = '';
   @State sharePhone: string = '';
   @State shareLink: string = '';
+  @State qrPixelMap: image.PixelMap | null = null;
+  @State qrError: string = '';
+  @State isQrGenerating: boolean = false;
   private pathStack: NavPathStack | null = null;
 
   build() {
@@ -47,81 +52,247 @@ export struct AccountManagerPage {
               .width('100%')
               .fontSize(13)
               .fontColor($r('app.color.success'))
-              .backgroundColor('rgba(46,158,91,0.16)')
-              .backgroundBlurStyle(BlurStyle.Thin)
-              .border({ width: 1, color: $r('app.color.glass_border') })
+              .backgroundColor($r('app.color.card_green'))
               .padding(12)
-              .borderRadius(16)
+              .borderRadius(14)
               .margin({ bottom: 12 })
           }
 
           Column() {
             Row() {
+              Text(this.userInitial(this.selfName))
+                .fontSize(18)
+                .fontWeight(FontWeight.Bold)
+                .fontColor('#FFFFFF')
+                .width(44)
+                .height(44)
+                .textAlign(TextAlign.Center)
+                .backgroundColor($r('app.color.primary'))
+                .borderRadius(14)
               Column() {
-                Text(I18n.t('account_current_title'))
-                  .fontSize(12)
-                  .fontColor($r('app.color.text_secondary'))
-                  .alignSelf(ItemAlign.Start)
                 Text(this.selfName)
                   .fontSize(16)
                   .fontWeight(FontWeight.Medium)
                   .fontColor($r('app.color.text_primary'))
-                  .margin({ top: 4 })
                   .alignSelf(ItemAlign.Start)
+                  .maxLines(1)
+                  .textOverflow({ overflow: TextOverflow.Ellipsis })
                 Text(this.selfPhone + ' · ' + this.selfSchool)
                   .fontSize(12)
                   .fontColor($r('app.color.text_secondary'))
                   .margin({ top: 4 })
                   .alignSelf(ItemAlign.Start)
+                  .maxLines(1)
+                  .textOverflow({ overflow: TextOverflow.Ellipsis })
               }
               .layoutWeight(1)
               .alignItems(HorizontalAlign.Start)
-
-              Text(this.userInitial(this.selfName))
-                .fontSize(17)
-                .fontWeight(FontWeight.Bold)
-                .fontColor('#FFFFFF')
-                .width(42)
-                .height(42)
-                .textAlign(TextAlign.Center)
-                .backgroundColor('#1A73E8')
-                .borderRadius(21)
-                .border({ width: 1, color: 'rgba(255,255,255,0.55)' })
+              .margin({ left: 12 })
             }
             .width('100%')
 
-            Row({ space: 8 }) {
-              Button(I18n.t('account_refresh_self'))
-                .height(34)
+            if (this.qrPixelMap !== null) {
+              Image(this.qrPixelMap)
+                .width(208)
+                .height(208)
+                .margin({ top: 14 })
+                .interpolation(ImageInterpolation.None)
+            } else if (this.isQrGenerating) {
+              LoadingProgress()
+                .width(36)
+                .height(36)
+                .color($r('app.color.primary'))
+                .margin({ top: 26, bottom: 18 })
+            } else if (this.qrError.length > 0) {
+              Text(this.qrError)
                 .fontSize(12)
-                .padding({ left: 12, right: 12 })
-                .attributeModifier(glassSoftButton)
-                .enabled(!this.isSubmitting)
-                .onClick(() => {
-                  this.refreshSelf();
-                })
-              Button(I18n.t('account_manage_face'))
-                .height(34)
-                .fontSize(12)
-                .padding({ left: 12, right: 12 })
-                .attributeModifier(glassSoftButton)
-                .onClick(() => {
-                  this.openFacePhotos('self');
-                })
+                .fontColor($r('app.color.danger'))
+                .textAlign(TextAlign.Center)
+                .margin({ top: 18, bottom: 8 })
+                .padding({ left: 8, right: 8 })
             }
-            .margin({ top: 10 })
+
+            Text(I18n.t('account_qr_guide'))
+              .fontSize(12)
+              .fontColor($r('app.color.text_secondary'))
+              .lineHeight(18)
+              .textAlign(TextAlign.Center)
+              .width('100%')
+              .margin({ top: 12 })
           }
           .width('100%')
-          .padding(16)
-          .attributeModifier(glassCardColumn)
-          .alignItems(HorizontalAlign.Start)
+          .padding(18)
+          .backgroundColor($r('app.color.card_background'))
+          .border({ width: 1, color: $r('app.color.glass_border') })
+          .borderRadius(22)
+          .alignItems(HorizontalAlign.Center)
+          .margin({ bottom: 12 })
+
+          Text(I18n.t('account_device_tip', this.deviceCode))
+            .width('100%')
+            .fontSize(12)
+            .fontColor($r('app.color.text_secondary'))
+            .padding(12)
+            .backgroundColor($r('app.color.glass_chip'))
+            .borderRadius(16)
+            .margin({ bottom: 10 })
+
+          Text(I18n.t('account_qr_warning'))
+            .width('100%')
+            .fontSize(12)
+            .fontColor($r('app.color.card_yellow_ink'))
+            .lineHeight(18)
+            .padding(12)
+            .backgroundColor($r('app.color.card_yellow'))
+            .borderRadius(16)
+            .margin({ bottom: 12 })
+
+          Row({ space: 10 }) {
+            Button(I18n.t('account_manage_face'))
+              .layoutWeight(1)
+              .height(42)
+              .fontSize(13)
+              .padding({ left: 8, right: 8 })
+              .attributeModifier(glassPrimaryButton)
+              .onClick(() => {
+                this.openFacePhotos('self');
+              })
+            Button(I18n.t('account_refresh_self'))
+              .layoutWeight(1)
+              .height(42)
+              .fontSize(13)
+              .padding({ left: 8, right: 8 })
+              .attributeModifier(glassPrimaryButton)
+              .enabled(!this.isSubmitting)
+              .onClick(() => {
+                this.refreshSelf();
+              })
+          }
+          .width('100%')
           .margin({ bottom: 16 })
 
-          Text(I18n.t('account_other_title'))
-            .fontSize(15)
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.text_primary'))
-            .margin({ bottom: 8 })
+          Row() {
+            Button(I18n.t('account_add_scan'))
+              .layoutWeight(1)
+              .height(38)
+              .fontSize(13)
+              .backgroundColor(this.addMode === 0 ? $r('app.color.primary') : '#00FFFFFF')
+              .fontColor(this.addMode === 0 ? '#FFFFFF' : $r('app.color.text_secondary'))
+              .fontWeight(this.addMode === 0 ? FontWeight.Medium : FontWeight.Normal)
+              .borderRadius(12)
+              .onClick(() => {
+                this.addMode = 0;
+              })
+            Button(I18n.t('account_add_link'))
+              .layoutWeight(1)
+              .height(38)
+              .fontSize(13)
+              .backgroundColor(this.addMode === 1 ? $r('app.color.primary') : '#00FFFFFF')
+              .fontColor(this.addMode === 1 ? '#FFFFFF' : $r('app.color.text_secondary'))
+              .fontWeight(this.addMode === 1 ? FontWeight.Medium : FontWeight.Normal)
+              .borderRadius(12)
+              .onClick(() => {
+                this.addMode = 1;
+              })
+            Button(I18n.t('account_add_password'))
+              .layoutWeight(1)
+              .height(38)
+              .fontSize(13)
+              .backgroundColor(this.addMode === 2 ? $r('app.color.primary') : '#00FFFFFF')
+              .fontColor(this.addMode === 2 ? '#FFFFFF' : $r('app.color.text_secondary'))
+              .fontWeight(this.addMode === 2 ? FontWeight.Medium : FontWeight.Normal)
+              .borderRadius(12)
+              .onClick(() => {
+                this.addMode = 2;
+              })
+          }
+          .width('100%')
+          .padding(4)
+          .backgroundColor($r('app.color.glass_chip'))
+          .borderRadius(15)
+          .margin({ bottom: 12 })
+
+          if (this.addMode === 0) {
+            Button(I18n.t('account_add_scan'))
+              .width('100%')
+              .height(46)
+              .fontSize(15)
+              .attributeModifier(glassPrimaryButton)
+              .enabled(!this.isSubmitting)
+              .onClick(() => {
+                this.scanShareLink();
+              })
+          }
+
+          if (this.addMode === 2) {
+            Column() {
+              TextInput({ placeholder: I18n.t('account_phone_placeholder'), text: this.addPhone })
+                .width('100%')
+                .height(44)
+                .attributeModifier(glassInput)
+                .onChange((value: string) => {
+                  this.addPhone = value;
+                })
+              TextInput({ placeholder: I18n.t('account_password_placeholder'), text: this.addPassword })
+                .type(InputType.Password)
+                .width('100%')
+                .height(44)
+                .margin({ top: 8 })
+                .attributeModifier(glassInput)
+                .onChange((value: string) => {
+                  this.addPassword = value;
+                })
+              Button(this.isSubmitting ? I18n.t('account_adding') : I18n.t('account_add_btn'))
+                .width('100%')
+                .height(44)
+                .fontSize(14)
+                .margin({ top: 10 })
+                .attributeModifier(glassPrimaryButton)
+                .enabled(!this.isSubmitting)
+                .onClick(() => {
+                  this.addByPassword();
+                })
+            }
+            .width('100%')
+            .padding(14)
+            .attributeModifier(glassCardColumn)
+            .alignItems(HorizontalAlign.Start)
+          }
+
+          if (this.addMode === 1) {
+            Column() {
+              TextArea({ placeholder: I18n.t('account_link_placeholder'), text: this.addLink })
+                .width('100%')
+                .height(88)
+                .attributeModifier(glassTextArea)
+                .onChange((value: string) => {
+                  this.addLink = value;
+                })
+              Button(this.isSubmitting ? I18n.t('account_adding') : I18n.t('account_add_link_btn'))
+                .width('100%')
+                .height(44)
+                .fontSize(14)
+                .margin({ top: 10 })
+                .attributeModifier(glassPrimaryButton)
+                .enabled(!this.isSubmitting)
+                .onClick(() => {
+                  this.addFromLink(this.addLink, false);
+                })
+            }
+            .width('100%')
+            .padding(14)
+            .attributeModifier(glassCardColumn)
+            .alignItems(HorizontalAlign.Start)
+          }
+
+          Text(I18n.t('account_section_added'))
+            .fontSize(14)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#FFFFFF')
+            .padding({ left: 14, right: 14, top: 8, bottom: 8 })
+            .backgroundColor($r('app.color.primary'))
+            .borderRadius(12)
+            .margin({ top: 18, bottom: 10 })
             .alignSelf(ItemAlign.Start)
 
           if (this.otherUsers.length === 0) {
@@ -132,8 +303,6 @@ export struct AccountManagerPage {
               .padding({ top: 18, bottom: 18 })
               .textAlign(TextAlign.Center)
               .backgroundColor($r('app.color.glass_chip'))
-              .backgroundBlurStyle(BlurStyle.Thin)
-              .border({ width: 1, color: $r('app.color.glass_border') })
               .borderRadius(16)
           } else {
             Column({ space: 10 }) {
@@ -165,9 +334,8 @@ export struct AccountManagerPage {
                     if (user.isObsoleteSession) {
                       Text(I18n.t('account_session_expired'))
                         .fontSize(11)
-                        .fontColor('#B3261E')
-                        .backgroundColor('rgba(255,235,235,0.78)')
-                        .border({ width: 1, color: 'rgba(255,255,255,0.65)' })
+                        .fontColor($r('app.color.danger'))
+                        .backgroundColor($r('app.color.danger_soft'))
                         .padding({ left: 8, right: 8, top: 3, bottom: 3 })
                         .borderRadius(10)
                     }
@@ -241,9 +409,7 @@ export struct AccountManagerPage {
                     .width('100%')
                     .padding(12)
                     .backgroundColor($r('app.color.glass_chip'))
-                    .backgroundBlurStyle(BlurStyle.Thin)
-                    .border({ width: 1, color: $r('app.color.glass_border') })
-                    .borderRadius(16)
+                    .borderRadius(14)
                     .margin({ top: 10 })
                     .alignItems(HorizontalAlign.Start)
                   }
@@ -283,119 +449,6 @@ export struct AccountManagerPage {
             .width('100%')
           }
 
-          Text(I18n.t('account_add_other'))
-            .fontSize(15)
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.text_primary'))
-            .margin({ top: 20, bottom: 8 })
-            .alignSelf(ItemAlign.Start)
-
-          Row({ space: 8 }) {
-            Button(I18n.t('account_add_password'))
-              .layoutWeight(1)
-              .height(40)
-              .fontSize(12)
-              .backgroundColor(this.isPasswordFormVisible ? '#1A73E8' : $r('app.color.glass_chip'))
-              .fontColor(this.isPasswordFormVisible ? '#FFFFFF' : $r('app.color.primary'))
-              .border({
-                width: 1,
-                color: this.isPasswordFormVisible ? 'rgba(255,255,255,0.55)' : $r('app.color.glass_border')
-              })
-              .borderRadius(14)
-              .onClick(() => {
-                this.isPasswordFormVisible = !this.isPasswordFormVisible;
-                this.isLinkFormVisible = false;
-              })
-            Button(I18n.t('account_add_link'))
-              .layoutWeight(1)
-              .height(40)
-              .fontSize(12)
-              .backgroundColor(this.isLinkFormVisible ? '#1A73E8' : $r('app.color.glass_chip'))
-              .fontColor(this.isLinkFormVisible ? '#FFFFFF' : $r('app.color.primary'))
-              .border({
-                width: 1,
-                color: this.isLinkFormVisible ? 'rgba(255,255,255,0.55)' : $r('app.color.glass_border')
-              })
-              .borderRadius(14)
-              .onClick(() => {
-                this.isLinkFormVisible = !this.isLinkFormVisible;
-                this.isPasswordFormVisible = false;
-              })
-            Button(I18n.t('account_add_scan'))
-              .layoutWeight(1)
-              .height(40)
-              .fontSize(12)
-              .attributeModifier(glassSoftButton)
-              .enabled(!this.isSubmitting)
-              .onClick(() => {
-                this.scanShareLink();
-              })
-          }
-          .width('100%')
-
-          if (this.isPasswordFormVisible) {
-            Column() {
-              TextInput({ placeholder: I18n.t('account_phone_placeholder'), text: this.addPhone })
-                .width('100%')
-                .height(44)
-                .attributeModifier(glassInput)
-                .onChange((value: string) => {
-                  this.addPhone = value;
-                })
-              TextInput({ placeholder: I18n.t('account_password_placeholder'), text: this.addPassword })
-                .type(InputType.Password)
-                .width('100%')
-                .height(44)
-                .margin({ top: 8 })
-                .attributeModifier(glassInput)
-                .onChange((value: string) => {
-                  this.addPassword = value;
-                })
-              Button(this.isSubmitting ? I18n.t('account_adding') : I18n.t('account_add_btn'))
-                .width('100%')
-                .height(42)
-                .fontSize(14)
-                .margin({ top: 10 })
-                .attributeModifier(glassPrimaryButton)
-                .enabled(!this.isSubmitting)
-                .onClick(() => {
-                  this.addByPassword();
-                })
-            }
-            .width('100%')
-            .padding(14)
-            .attributeModifier(glassCardColumn)
-            .alignItems(HorizontalAlign.Start)
-            .margin({ top: 12 })
-          }
-
-          if (this.isLinkFormVisible) {
-            Column() {
-              TextArea({ placeholder: I18n.t('account_link_placeholder'), text: this.addLink })
-                .width('100%')
-                .height(88)
-                .attributeModifier(glassTextArea)
-                .onChange((value: string) => {
-                  this.addLink = value;
-                })
-              Button(this.isSubmitting ? I18n.t('account_adding') : I18n.t('account_add_link_btn'))
-                .width('100%')
-                .height(42)
-                .fontSize(14)
-                .margin({ top: 10 })
-                .attributeModifier(glassPrimaryButton)
-                .enabled(!this.isSubmitting)
-                .onClick(() => {
-                  this.addFromLink(this.addLink, false);
-                })
-            }
-            .width('100%')
-            .padding(14)
-            .attributeModifier(glassCardColumn)
-            .alignItems(HorizontalAlign.Start)
-            .margin({ top: 12 })
-          }
-
           Text(I18n.t('account_authorization_notice'))
             .fontSize(12)
             .fontColor($r('app.color.text_secondary'))
@@ -409,16 +462,22 @@ export struct AccountManagerPage {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor($r('app.color.surface'))
+      .backgroundColor($r('app.color.page_background'))
       .align(Alignment.TopStart)
     }
     .title(I18n.t('page_account_manager'))
-    .backgroundColor('rgba(255,255,255,0)')
+    .backgroundColor($r('app.color.page_background'))
     .onReady((context: NavDestinationContext) => {
       this.pathStack = context.pathStack;
       this.refresh();
+      this.generateQrCode(false);
+    })
+    .onShown(() => {
+      this.refresh();
+      this.generateQrCode(false);
     })
   }
+
   private userInitial(name: string): string {
     if (name.length > 0) {
       return name.substring(0, 1);
@@ -434,7 +493,57 @@ export struct AccountManagerPage {
       this.selfPhone = self.username;
       this.selfSchool = self.schoolName;
     }
+    this.deviceCode = state.getDeviceCode();
     this.otherUsers = state.getOtherUsers();
+  }
+
+  private generateQrCode(isShortLink: boolean): void {
+    if (this.isQrGenerating) {
+      return;
+    }
+    const fullLink: string = AppState.getInstance().buildShareLinkForSelf();
+    if (fullLink.length === 0) {
+      this.qrPixelMap = null;
+      this.qrError = I18n.t('account_qr_unavailable');
+      return;
+    }
+    let content: string = fullLink;
+    if (isShortLink) {
+      content = this.removeFaceParam(fullLink);
+    }
+    this.isQrGenerating = true;
+    this.qrError = '';
+    safeCallOutcome<image.PixelMap>(async (): Promise<image.PixelMap> => {
+      return await generateBarcode.createBarcode(content, {
+        scanType: scanCore.ScanType.QR_CODE,
+        width: 512,
+        height: 512
+      });
+    }).then((outcome: CallOutcome<image.PixelMap>) => {
+      this.isQrGenerating = false;
+      if (!outcome.isSuccess || outcome.data === null) {
+        if (!isShortLink && content.indexOf('&face=') >= 0) {
+          this.generateQrCode(true);
+          return;
+        }
+        this.qrPixelMap = null;
+        this.qrError = I18n.t('account_qr_generate_failed', outcome.error);
+        return;
+      }
+      this.qrPixelMap = outcome.data;
+    });
+  }
+
+  private removeFaceParam(link: string): string {
+    const faceIndex: number = link.indexOf('&face=');
+    if (faceIndex < 0) {
+      return link;
+    }
+    const nextIndex: number = link.indexOf('&', faceIndex + 6);
+    if (nextIndex < 0) {
+      return link.substring(0, faceIndex);
+    }
+    return link.substring(0, faceIndex) + link.substring(nextIndex);
   }
 
   private openFacePhotos(profileKey: string): void {
@@ -462,7 +571,7 @@ export struct AccountManagerPage {
       }
       this.addPhone = '';
       this.addPassword = '';
-      this.isPasswordFormVisible = false;
+      this.addMode = 0;
       this.refresh();
       this.noticeMessage = I18n.t('account_added_prefix', outcome.data.displayName);
     });
@@ -486,7 +595,7 @@ export struct AccountManagerPage {
         return;
       }
       this.addLink = '';
-      this.isLinkFormVisible = false;
+      this.addMode = 0;
       this.refresh();
       this.noticeMessage = I18n.t('account_added_prefix', outcome.data.displayName);
     });
@@ -503,7 +612,9 @@ export struct AccountManagerPage {
       return await scanBarcode.startScanForResult(context, options);
     }).then((outcome: CallOutcome<scanBarcode.ScanResult>) => {
       if (!outcome.isSuccess) {
-        this.errorMessage = I18n.t('account_scan_failed', outcome.error);
+        if (!isScanCancelError(outcome.rawError)) {
+          this.errorMessage = I18n.t('account_scan_failed', outcome.error);
+        }
         return;
       }
       if (outcome.data !== null) {

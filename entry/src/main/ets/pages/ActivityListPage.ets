@@ -9,9 +9,10 @@ export struct ActivityOverviewPage {
   @State activities: SignActivity[] = [];
   @State isLoading: boolean = false;
   @State errorMessage: string = '';
+  private requestSequence: number = 0;
 
   aboutToAppear(): void {
-    this.refresh();
+    this.refresh(false);
   }
 
   build() {
@@ -72,19 +73,31 @@ export struct ActivityOverviewPage {
     .height('100%')
   }
 
-  refresh(): void {
+  refresh(isForceRefresh: boolean = true): void {
+    const requestSequence: number = ++this.requestSequence;
     this.isLoading = true;
     this.errorMessage = '';
     const state: AppState = AppState.getInstance();
-    state.loadCourses().then((result) => {
+    state.loadCourses(isForceRefresh).then((result) => {
+      if (requestSequence !== this.requestSequence) {
+        return;
+      }
       if (!result.isSuccess || result.data === null) {
         this.isLoading = false;
         this.errorMessage = result.error;
         return;
       }
-      state.loadActivities(result.data).then((activities: SignActivity[]) => {
+      state.loadActivities(result.data).then((activitiesResult) => {
+        if (requestSequence !== this.requestSequence) {
+          return;
+        }
         this.isLoading = false;
-        this.activities = activities;
+        if (!activitiesResult.isSuccess || activitiesResult.data === null) {
+          this.activities = [];
+          this.errorMessage = activitiesResult.error;
+          return;
+        }
+        this.activities = activitiesResult.data;
       });
     });
   }
@@ -148,7 +161,7 @@ export struct CourseActivityPage {
       .height('100%')
     }
     .title(this.course !== null ? this.course.courseName : $r('app.string.page_activities'))
-    .backgroundColor('rgba(255,255,255,0)')
+    .backgroundColor($r('app.color.page_background'))
     .onReady((context: NavDestinationContext) => {
       this.pathStack = context.pathStack;
       const param: Course = context.pathInfo.param as Course;

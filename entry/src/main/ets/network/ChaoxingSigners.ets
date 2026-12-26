@@ -217,7 +217,10 @@ export abstract class ChaoxingSigner {
     }
     const raw: Result<string> = await this.client.get(`${URL_SIGN_INFO}?activeId=${this.activeId}`);
     requirePredictable(raw.isSuccess && raw.data !== null, raw.error);
-    const envelope: SignInfoEnvelope = JSON.parse(raw.data as string) as SignInfoEnvelope;
+    const parsed = runCatching<SignInfoEnvelope>((): SignInfoEnvelope =>
+      JSON.parse(raw.data as string) as SignInfoEnvelope);
+    requirePredictable(parsed.isSuccess && parsed.data !== null, I18n.t('error_sign_info'));
+    const envelope: SignInfoEnvelope = parsed.data as SignInfoEnvelope;
     requirePredictable(envelope.data !== undefined && envelope.data !== null, I18n.t('error_sign_info'));
     const data: RawSignInfoData = envelope.data;
     const info: SignInfoData = {
@@ -283,8 +286,7 @@ export abstract class ChaoxingSigner {
       this.buildPreSignUrl(true),
       http.RequestMethod.POST,
       body,
-      dataHostHeaders,
-      false
+      dataHostHeaders
     );
     if (first.isSuccess && first.data !== null && first.data.statusCode !== 404) {
       rawResponse = first.data;
@@ -293,8 +295,7 @@ export abstract class ChaoxingSigner {
         this.buildPreSignUrl(false),
         http.RequestMethod.POST,
         body,
-        refererHeaders,
-        false
+        refererHeaders
       );
       requirePredictable(second.isSuccess && second.data !== null, second.error);
       rawResponse = second.data as RawResponse;
@@ -306,7 +307,8 @@ export abstract class ChaoxingSigner {
     if (response.statusCode === 302 || response.body.includes('校验失败，未查询到活动数据')) {
       throw new ChaoxingPredictableException(I18n.t('error_not_in_class'));
     }
-    requirePredictable(response.statusCode >= 200 && response.statusCode < 300, `HTTP ${response.statusCode}`);
+    requirePredictable(response.statusCode >= 200 && response.statusCode < 300,
+      I18n.t('error_http_status', response.statusCode));
     if (response.body.includes('下次早点哦')) {
       return SignActivityStatus.EXPIRED;
     }
@@ -375,13 +377,6 @@ export abstract class ChaoxingSigner {
         best = photo;
       }
     }
-    if (best === null) {
-      for (const photo of photos) {
-        if (best === null || photo.useCount < best.useCount) {
-          best = photo;
-        }
-      }
-    }
     return best !== null ? best.objectId : '';
   }
 
@@ -433,7 +428,7 @@ export abstract class ChaoxingSigner {
     const response: FaceCheckResponse = responseParsed.data as FaceCheckResponse;
     const responseCode: string = response.code !== undefined ? response.code : '';
     requirePredictable(responseCode !== 'CFR002', I18n.t('error_face_cfr002'));
-    requirePredictable(response.status === 1 && response.enc !== undefined && response.enc.length > 0,
+    requirePredictable(Number(response.status) === 1 && response.enc !== undefined && response.enc.length > 0,
       I18n.t('error_face_no_credential', responseCode.length > 0 ? responseCode : I18n.t('error_unknown_code')));
     this.facePhotoId = objectId;
     this.faceEnc = response.enc as string;
@@ -524,7 +519,8 @@ export abstract class ChaoxingSigner {
     );
     requirePredictable(response.isSuccess && response.data !== null, response.error);
     const raw: RawResponse = response.data as RawResponse;
-    requirePredictable(raw.statusCode >= 200 && raw.statusCode < 300, 'HTTP ' + raw.statusCode);
+    requirePredictable(raw.statusCode >= 200 && raw.statusCode < 300,
+      I18n.t('error_http_status', raw.statusCode));
     return raw;
   }
 
@@ -609,7 +605,10 @@ export abstract class ChaoxingSigner {
     const raw: string = await this.getText(
       `${URL_CHECK_SIGN_CODE}?activeId=${this.activeId}&signCode=${encodeURIComponent(signCode)}`
     );
-    const parsed: CheckSignCodeResponse = JSON.parse(raw) as CheckSignCodeResponse;
+    const parsedResult = runCatching<CheckSignCodeResponse>((): CheckSignCodeResponse =>
+      JSON.parse(raw) as CheckSignCodeResponse);
+    requirePredictable(parsedResult.isSuccess && parsedResult.data !== null, I18n.t('error_sign_code_wrong'));
+    const parsed: CheckSignCodeResponse = parsedResult.data as CheckSignCodeResponse;
     requirePredictable(parsed.result === 1, I18n.t('error_sign_code_wrong'));
   }
 
@@ -634,7 +633,7 @@ export abstract class ChaoxingSigner {
     if (result.startsWith('checkFace_')) {
       const suffix: string = result.substring('checkFace_'.length);
       this.signEnc2 = suffix.length > 0 ? suffix : null;
-      throw new ChaoxingPredictableException(result);
+      throw new ChaoxingPredictableException(I18n.t('error_face_check_retry'));
     }
     if (result.startsWith('errorLocation')) {
       const segments: string[] = result.split('_');
@@ -665,7 +664,8 @@ export abstract class ChaoxingSigner {
       throw new ChaoxingPredictableException(I18n.t('error_face_failed'));
     }
     if (result !== 'success') {
-      throw new ChaoxingPredictableException(result.length > 0 ? result : I18n.t('error_sign_failed'));
+      throw new ChaoxingPredictableException(result.length > 0
+        ? I18n.t('error_sign_failed_detail', result) : I18n.t('error_sign_failed'));
     }
     return false;
   }

@@ -1,7 +1,8 @@
 import { AppState } from '../common/AppState';
-import { Course } from '../model/Entities';
+import { AppSettings, Course } from '../model/Entities';
 import { CourseCard, EmptyStateView, ErrorBanner } from '../components/CommonComponents';
-import { glassSoftButton } from '../common/GlassTheme';
+import { glassPrimaryButton, glassSoftButton } from '../common/GlassTheme';
+import { I18n } from '../common/I18n';
 
 @Component
 export struct CourseListPage {
@@ -10,9 +11,10 @@ export struct CourseListPage {
   @State isLoading: boolean = false;
   @State errorMessage: string = '';
   @State isPreferredOnly: boolean = false;
+  private requestSequence: number = 0;
 
   aboutToAppear(): void {
-    this.refresh();
+    this.refresh(false);
   }
 
   build() {
@@ -42,7 +44,21 @@ export struct CourseListPage {
 
       if (this.visibleCourses().length === 0 && !this.isLoading) {
         Column() {
-          EmptyStateView({ message: $r('app.string.hint_empty_courses') })
+          EmptyStateView({
+            message: this.courses.length > 0 && this.isPreferredOnly ?
+              I18n.t('hint_empty_preferred_courses') : I18n.t('hint_empty_courses')
+          })
+          if (this.courses.length > 0 && this.isPreferredOnly) {
+            Button(I18n.t('action_show_all_courses'))
+              .height(38)
+              .fontSize(14)
+              .padding({ left: 18, right: 18 })
+              .attributeModifier(glassPrimaryButton)
+              .margin({ top: 16 })
+              .onClick(() => {
+                this.showAllCourses();
+              })
+          }
         }
         .width('100%')
         .layoutWeight(1)
@@ -61,7 +77,7 @@ export struct CourseListPage {
                 }
               })
             }
-          }, (course: Course): string => course.courseId.toString())
+          }, (course: Course): string => course.courseId.toString() + '_' + course.classId.toString())
         }
         .width('100%')
         .layoutWeight(1)
@@ -79,14 +95,23 @@ export struct CourseListPage {
     }
     .width('100%')
     .height('100%')
+    .onVisibleAreaChange([0.0, 1.0], (isVisible: boolean, currentRatio: number) => {
+      if (isVisible && currentRatio > 0.0) {
+        this.isPreferredOnly = AppState.getInstance().getSettings().isPreferredOnly;
+      }
+    })
   }
 
-  refresh(): void {
+  refresh(isForceRefresh: boolean = true): void {
+    const requestSequence: number = ++this.requestSequence;
     const state: AppState = AppState.getInstance();
     this.isPreferredOnly = state.getSettings().isPreferredOnly;
     this.isLoading = true;
     this.errorMessage = '';
-    state.loadCourses().then((result) => {
+    state.loadCourses(isForceRefresh).then((result) => {
+      if (requestSequence !== this.requestSequence) {
+        return;
+      }
       this.isLoading = false;
       if (result.isSuccess && result.data !== null) {
         this.courses = result.data;
@@ -94,6 +119,14 @@ export struct CourseListPage {
         this.errorMessage = result.error;
       }
     });
+  }
+
+  private showAllCourses(): void {
+    const state: AppState = AppState.getInstance();
+    const settings: AppSettings = state.getSettings();
+    settings.isPreferredOnly = false;
+    state.saveSettings(settings);
+    this.isPreferredOnly = false;
   }
 
   private visibleCourses(): Course[] {

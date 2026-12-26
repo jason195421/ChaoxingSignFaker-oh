@@ -45,7 +45,8 @@ export class HttpClient {
       const raw: Result<RawResponse> = await this.requestRaw(url, http.RequestMethod.GET, undefined, extraHeaders);
       requirePredictable(raw.isSuccess && raw.data !== null, raw.error);
       const response: RawResponse = raw.data as RawResponse;
-      requirePredictable(response.statusCode >= 200 && response.statusCode < 300, 'HTTP ' + response.statusCode);
+      requirePredictable(response.statusCode >= 200 && response.statusCode < 300,
+        I18n.t('error_http_status', response.statusCode));
       return response.body;
     });
   }
@@ -60,7 +61,8 @@ export class HttpClient {
       );
       requirePredictable(raw.isSuccess && raw.data !== null, raw.error);
       const response: RawResponse = raw.data as RawResponse;
-      requirePredictable(response.statusCode >= 200 && response.statusCode < 300, 'HTTP ' + response.statusCode);
+      requirePredictable(response.statusCode >= 200 && response.statusCode < 300,
+        I18n.t('error_http_status', response.statusCode));
       return response.body;
     });
   }
@@ -69,8 +71,7 @@ export class HttpClient {
     url: string,
     method: http.RequestMethod,
     body?: string | ArrayBuffer,
-    extraHeaders?: Record<string, string>,
-    followRedirects: boolean = true
+    extraHeaders?: Record<string, string>
   ): Promise<Result<RawResponse>> {
     return safeCall<RawResponse>(async (): Promise<RawResponse> => {
       const headers: Record<string, string> = this.buildHeaders(extraHeaders);
@@ -80,6 +81,7 @@ export class HttpClient {
           method: method,
           header: headers,
           expectDataType: http.HttpDataType.STRING,
+          usingCache: false,
           connectTimeout: 15000,
           readTimeout: 20000
         };
@@ -88,9 +90,11 @@ export class HttpClient {
         }
         const response: http.HttpResponse = await request.request(url, options);
         this.cookieJar.updateFromHeaders(response.header as Record<string, string>);
+        const rawBody: string = response.result === undefined || response.result === null
+          ? '' : String(response.result);
         return {
           statusCode: response.responseCode,
-          body: String(response.result)
+          body: rawBody
         };
       } finally {
         request.destroy();
@@ -145,11 +149,13 @@ export class HttpClient {
           method: http.RequestMethod.GET,
           header: headers,
           expectDataType: http.HttpDataType.ARRAY_BUFFER,
+          usingCache: false,
           connectTimeout: 15000,
           readTimeout: 20000
         });
         this.cookieJar.updateFromHeaders(response.header as Record<string, string>);
-        requirePredictable(response.responseCode >= 200 && response.responseCode < 300, 'HTTP ' + response.responseCode);
+        requirePredictable(response.responseCode >= 200 && response.responseCode < 300,
+          I18n.t('error_http_status', response.responseCode));
         const result: ArrayBuffer = response.result as ArrayBuffer;
         requirePredictable(result !== undefined && result !== null, I18n.t('error_http_empty'));
         return new Uint8Array(result);

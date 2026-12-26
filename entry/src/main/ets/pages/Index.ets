@@ -8,6 +8,7 @@ import { AccountManagerPage } from './AccountManagerPage';
 import { CourseListPage } from './CourseListPage';
 import { FacePhotoManagerPage } from './FacePhotoManagerPage';
 import { GroupSignPage } from './GroupSignPage';
+import { LocationPickerPage } from './LocationPickerPage';
 import { LoginPage } from './LoginPage';
 import { SettingsPage } from './SettingsPage';
 import { SignPage } from './SignPage';
@@ -38,42 +39,35 @@ struct Index {
       FacePhotoManagerPage()
     } else if (name === 'GroupSign') {
       GroupSignPage()
+    } else if (name === 'LocationPicker') {
+      LocationPickerPage()
     }
   }
 
   @Builder
   TabBuilder(index: number) {
     Column() {
-      Column({ space: 2 }) {
+      Column({ space: 3 }) {
         Text(this.tabIcon(index))
-          .fontSize(18)
-          .fontColor(this.currentTabIndex === index ? $r('app.color.primary') : $r('app.color.text_secondary'))
+          .fontSize(20)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(this.currentTabIndex === index ? $r('app.color.primary') : '#CCFFFFFF')
         Text(this.tabLabel(index))
           .fontSize(11)
           .fontWeight(this.currentTabIndex === index ? FontWeight.Bold : FontWeight.Normal)
-          .fontColor(this.currentTabIndex === index ? $r('app.color.primary') : $r('app.color.text_secondary'))
+          .fontColor(this.currentTabIndex === index ? $r('app.color.primary') : '#CCFFFFFF')
       }
       .width('30%')
-      .constraintSize({ minWidth: 68, maxWidth: 104 })
-      .height(48)
+      .constraintSize({ minWidth: 72, maxWidth: 110 })
+      .height(46)
       .justifyContent(FlexAlign.Center)
-      .backgroundColor(this.currentTabIndex === index ? $r('app.color.glass_surface_strong') : 'rgba(255,255,255,0)')
-      .backgroundBlurStyle(this.currentTabIndex === index ? BlurStyle.Thin : BlurStyle.NONE)
-      .border({
-        width: this.currentTabIndex === index ? 1 : 0,
-        color: this.currentTabIndex === index ? $r('app.color.glass_border') : 'rgba(255,255,255,0)'
-      })
-      .borderRadius(26)
-      .shadow({
-        radius: this.currentTabIndex === index ? 14 : 0,
-        color: this.currentTabIndex === index ? $r('app.color.glass_shadow') : 'rgba(255,255,255,0)',
-        offsetX: 0,
-        offsetY: 4
-      })
+      .backgroundColor(this.currentTabIndex === index ? '#FFFFFF' : '#00FFFFFF')
+      .borderRadius(23)
     }
     .width('100%')
-    .height(64)
+    .height(68)
     .justifyContent(FlexAlign.Center)
+    .backgroundColor($r('app.color.primary'))
   }
 
   build() {
@@ -123,10 +117,10 @@ struct Index {
           }
           .width('100%')
           .height('100%')
-          .barHeight(64)
-          .barBackgroundColor('rgba(255,255,255,0.32)')
-          .barBackgroundBlurStyle(BlurStyle.Thin)
-          .backgroundColor('rgba(255,255,255,0)')
+          .barHeight(68)
+          .barBackgroundColor($r('app.color.primary'))
+          .barBackgroundBlurStyle(BlurStyle.NONE)
+          .backgroundColor($r('app.color.page_background'))
           .onChange((index: number) => {
             this.currentTabIndex = index;
           })

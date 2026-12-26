@@ -30,10 +30,9 @@ export struct GroupSignPage {
   private pathStack: NavPathStack | null = null;
   private currentClient: HttpClient | null = null;
   private session: EasemobSession | null = null;
-
-  aboutToAppear(): void {
-    this.loadProfiles();
-  }
+  private groupsRequestSequence: number = 0;
+  private activitiesRequestSequence: number = 0;
+  private openRequestSequence: number = 0;
 
   build() {
     NavDestination() {
@@ -46,8 +45,7 @@ export struct GroupSignPage {
               .width('100%')
               .fontSize(13)
               .fontColor($r('app.color.success'))
-              .backgroundColor('rgba(46,158,91,0.16)')
-              .backgroundBlurStyle(BlurStyle.Thin)
+              .backgroundColor($r('app.color.card_green'))
               .border({ width: 1, color: $r('app.color.glass_border') })
               .padding(12)
               .borderRadius(16)
@@ -75,11 +73,11 @@ export struct GroupSignPage {
                       .height(36)
                       .fontSize(12)
                       .padding({ left: 14, right: 14 })
-                      .backgroundColor(this.selectedKey === profile.key ? '#1A73E8' : $r('app.color.glass_chip'))
+                      .backgroundColor(this.selectedKey === profile.key ? $r('app.color.primary') : $r('app.color.glass_chip'))
                       .fontColor(this.selectedKey === profile.key ? '#FFFFFF' : $r('app.color.text_primary'))
                       .border({
                         width: 1,
-                        color: this.selectedKey === profile.key ? 'rgba(255,255,255,0.55)' : $r('app.color.glass_border')
+                        color: this.selectedKey === profile.key ? '#33FFFFFF' : $r('app.color.glass_border')
                       })
                       .borderRadius(18)
                       .onClick(() => {
@@ -152,7 +150,7 @@ export struct GroupSignPage {
                     Text(I18n.t('group_selected_tag'))
                       .fontSize(11)
                       .fontColor($r('app.color.primary'))
-                      .backgroundColor($r('app.color.glass_accent_soft'))
+                      .backgroundColor($r('app.color.primary_soft'))
                       .border({ width: 1, color: $r('app.color.glass_border') })
                       .padding({ left: 8, right: 8, top: 3, bottom: 3 })
                       .borderRadius(10)
@@ -163,7 +161,7 @@ export struct GroupSignPage {
                 .attributeModifier(glassSmallRow)
                 .border({
                   width: this.selectedGroupId === group.id ? 1.5 : 1,
-                  color: this.selectedGroupId === group.id ? '#1A73E8' : $r('app.color.glass_border')
+                  color: this.selectedGroupId === group.id ? $r('app.color.primary') : $r('app.color.glass_border')
                 })
                 .onClick(() => {
                   this.selectGroup(group);
@@ -180,7 +178,6 @@ export struct GroupSignPage {
               .margin({ top: 14 })
               .padding({ top: 18, bottom: 18 })
               .backgroundColor($r('app.color.glass_chip'))
-              .backgroundBlurStyle(BlurStyle.Thin)
               .border({ width: 1, color: $r('app.color.glass_border') })
               .borderRadius(16)
           }
@@ -213,7 +210,6 @@ export struct GroupSignPage {
                 .textAlign(TextAlign.Center)
                 .padding({ top: 20, bottom: 20 })
                 .backgroundColor($r('app.color.glass_chip'))
-                .backgroundBlurStyle(BlurStyle.Thin)
                 .border({ width: 1, color: $r('app.color.glass_border') })
                 .borderRadius(16)
             } else {
@@ -230,8 +226,8 @@ export struct GroupSignPage {
                         Text(I18n.t('group_legacy_sign'))
                           .fontSize(11)
                           .fontColor($r('app.color.warning'))
-                          .backgroundColor('rgba(237,138,26,0.16)')
-                          .border({ width: 1, color: 'rgba(255,255,255,0.6)' })
+                          .backgroundColor($r('app.color.card_orange'))
+                          .border({ width: 1, color: $r('app.color.card_orange') })
                           .padding({ left: 8, right: 8, top: 3, bottom: 3 })
                           .borderRadius(10)
                       }
@@ -273,7 +269,6 @@ export struct GroupSignPage {
             .margin({ top: 18 })
             .padding(14)
             .backgroundColor($r('app.color.glass_chip'))
-            .backgroundBlurStyle(BlurStyle.Thin)
             .border({ width: 1, color: $r('app.color.glass_border') })
             .borderRadius(16)
         }
@@ -317,6 +312,12 @@ export struct GroupSignPage {
       return;
     }
     this.selectedKey = key;
+    this.groupsRequestSequence++;
+    this.activitiesRequestSequence++;
+    this.openRequestSequence++;
+    this.isLoadingGroups = false;
+    this.isLoadingActivities = false;
+    this.isOpeningActivity = false;
     this.groups = [];
     this.activities = [];
     this.selectedGroupId = '';
@@ -346,6 +347,9 @@ export struct GroupSignPage {
     }
     this.errorMessage = '';
     this.noticeMessage = '';
+    const requestSeq: number = ++this.groupsRequestSequence;
+    this.activitiesRequestSequence++;
+    this.isLoadingActivities = false;
     this.isLoadingGroups = true;
     this.groups = [];
     this.activities = [];
@@ -353,15 +357,23 @@ export struct GroupSignPage {
     this.session = null;
     const client: HttpClient = AppState.getInstance().createClientForProfile(profile);
     const account: Account = profile.account;
+    const profileKey: string = profile.key;
     this.currentClient = client;
     fetchEasemobSession(client, account).then((sessionOutcome) => {
+      if (requestSeq !== this.groupsRequestSequence || this.selectedKey !== profileKey) {
+        return;
+      }
       if (!sessionOutcome.isSuccess || sessionOutcome.data === null) {
         this.isLoadingGroups = false;
         this.errorMessage = sessionOutcome.error;
         return;
       }
       this.session = sessionOutcome.data;
-      fetchJoinedChatGroups(client, sessionOutcome.data).then((groupOutcome) => {
+      const sessionData: EasemobSession = sessionOutcome.data;
+      fetchJoinedChatGroups(client, sessionData).then((groupOutcome) => {
+        if (requestSeq !== this.groupsRequestSequence || this.selectedKey !== profileKey) {
+          return;
+        }
         this.isLoadingGroups = false;
         if (!groupOutcome.isSuccess || groupOutcome.data === null) {
           this.errorMessage = groupOutcome.error;
@@ -381,17 +393,23 @@ export struct GroupSignPage {
   }
 
   private reloadSelectedGroup(): void {
-    if (this.isLoadingActivities) {
-      return;
-    }
     if (this.session === null || this.currentClient === null || this.selectedGroupId.length === 0) {
       this.errorMessage = I18n.t('error_load_groups_first');
       return;
     }
+    const requestSeq: number = ++this.activitiesRequestSequence;
+    const targetGroupId: string = this.selectedGroupId;
+    const targetProfileKey: string = this.selectedKey;
+    const session: EasemobSession = this.session;
+    const client: HttpClient = this.currentClient;
     this.errorMessage = '';
     this.isLoadingActivities = true;
     this.activities = [];
-    fetchGroupSignActivities(this.currentClient, this.session, this.selectedGroupId).then((outcome) => {
+    fetchGroupSignActivities(client, session, targetGroupId).then((outcome) => {
+      if (requestSeq !== this.activitiesRequestSequence || this.selectedGroupId !== targetGroupId ||
+        this.selectedKey !== targetProfileKey) {
+        return;
+      }
       this.isLoadingActivities = false;
       if (!outcome.isSuccess || outcome.data === null) {
         this.activities = [];
@@ -407,19 +425,21 @@ export struct GroupSignPage {
     if (name.length === 0) {
       return '';
     }
-    if (name.includes('二维码') || name.includes('扫码')) {
+    const lower: string = name.toLowerCase();
+    if (name.includes('二维码') || name.includes('扫码') || lower.includes('qr') || lower.includes('scan')) {
       return '2';
     }
-    if (name.includes('位置')) {
+    if (name.includes('位置') || lower.includes('location') || lower.includes('gps')) {
       return '4';
     }
-    if (name.includes('拍照') || name.includes('照片')) {
+    if (name.includes('拍照') || name.includes('照片') || lower.includes('photo') || lower.includes('picture')) {
       return '0';
     }
-    if (name.includes('手势')) {
+    if (name.includes('手势') || lower.includes('gesture')) {
       return '3';
     }
-    if (name.includes('签到码') || name.includes('密码') || name.includes('编码')) {
+    if (name.includes('签到码') || name.includes('密码') || name.includes('编码') || lower.includes('password') ||
+      lower.includes('sign code') || lower.includes('code')) {
       return '5';
     }
     return '';
@@ -455,9 +475,14 @@ export struct GroupSignPage {
     }
     const baseActivity: SignActivity = this.buildFallbackActivity(info, '');
     const client: HttpClient = this.currentClient;
+    const requestSeq: number = ++this.openRequestSequence;
+    const profileKey: string = this.selectedKey;
     this.isOpeningActivity = true;
     this.errorMessage = '';
     fetchSignOutTargetActivity(client, baseActivity, info.activeId).then((outcome) => {
+      if (requestSeq !== this.openRequestSequence || this.selectedKey !== profileKey) {
+        return;
+      }
       this.isOpeningActivity = false;
       let target: SignActivity | null = null;
       if (outcome.isSuccess && outcome.data !== null) {

@@ -40,6 +40,7 @@ export class CookieJar {
 
   updateFromHeaders(headers: Record<string, string>): void {
     this.load();
+    let isChanged: boolean = false;
     const keys: string[] = Object.keys(headers);
     for (const key of keys) {
       if (key.toLowerCase() !== 'set-cookie') {
@@ -58,20 +59,31 @@ export class CookieJar {
         if (index > 0) {
           const name: string = firstPart.substring(0, index);
           const value: string = firstPart.substring(index + 1);
+          const previousValue: string | undefined = this.cookies.get(name);
           if (value.length === 0) {
-            this.cookies.delete(name);
-          } else {
+            if (previousValue !== undefined) {
+              this.cookies.delete(name);
+              isChanged = true;
+            }
+          } else if (previousValue !== value) {
             this.cookies.set(name, value);
+            isChanged = true;
           }
         }
       }
     }
-    this.persist();
+    if (isChanged) {
+      this.persist();
+    }
   }
 
   updateFid(fid: number): void {
     this.load();
-    this.cookies.set('fid', fid.toString());
+    const value: string = fid.toString();
+    if (this.cookies.get('fid') === value) {
+      return;
+    }
+    this.cookies.set('fid', value);
     this.persist();
   }
 

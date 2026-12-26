@@ -65,6 +65,14 @@
       "value": "No courses yet"
     },
     {
+      "name": "hint_empty_preferred_courses",
+      "value": "No favorite courses. Turn off the favorites filter to see all courses."
+    },
+    {
+      "name": "action_show_all_courses",
+      "value": "Show all courses"
+    },
+    {
       "name": "hint_empty_activities",
       "value": "No sign-in activities"
     },
@@ -1091,6 +1099,182 @@
     {
       "name": "sign_activity_invalid",
       "value": "Invalid sign-in activity"
+    },
+    {
+      "name": "error_http_status",
+      "value": "HTTP request failed (%d)"
+    },
+    {
+      "name": "settings_refresh_interval_value",
+      "value": "%d min"
+    },
+    {
+      "name": "error_face_check_retry",
+      "value": "Face verification environment check failed. Please re-enter the sign-in page and try again."
+    },
+    {
+      "name": "error_sign_failed_detail",
+      "value": "Sign-in failed: %s"
+    },
+    {
+      "name": "page_location_picker",
+      "value": "Select location on map"
+    },
+    {
+      "name": "sign_open_map",
+      "value": "Select on map"
+    },
+    {
+      "name": "sign_map_select_done",
+      "value": "Map location applied"
+    },
+    {
+      "name": "map_search_placeholder",
+      "value": "Search for a place or address"
+    },
+    {
+      "name": "map_search",
+      "value": "Search"
+    },
+    {
+      "name": "map_searching",
+      "value": "Searching…"
+    },
+    {
+      "name": "map_hint",
+      "value": "Tap the map or drag it to select a location"
+    },
+    {
+      "name": "map_loading",
+      "value": "Loading map…"
+    },
+    {
+      "name": "map_selected_address",
+      "value": "Selected address"
+    },
+    {
+      "name": "map_resolving",
+      "value": "Resolving address…"
+    },
+    {
+      "name": "map_default_address",
+      "value": "Selected location"
+    },
+    {
+      "name": "map_confirm",
+      "value": "Use this location"
+    },
+    {
+      "name": "map_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "map_search_empty",
+      "value": "Enter a place or address to search"
+    },
+    {
+      "name": "map_no_results",
+      "value": "No matching places found"
+    },
+    {
+      "name": "map_load_failed",
+      "value": "Failed to load map: %s"
+    },
+    {
+      "name": "map_search_failed",
+      "value": "Place search failed: %s"
+    },
+    {
+      "name": "map_reverse_failed",
+      "value": "Failed to resolve address: %s"
+    },
+    {
+      "name": "map_result_no_coordinate",
+      "value": "This place has no coordinates"
+    },
+    {
+      "name": "map_teacher_location",
+      "value": "Teacher sign-in location"
+    },
+    {
+      "name": "map_teacher_range",
+      "value": "Allowed range: %d m"
+    },
+    {
+      "name": "map_out_of_range",
+      "value": "The selected point is %d m from the teacher's location, beyond the %d m range"
+    },
+    {
+      "name": "map_locate_button",
+      "value": "Locate"
+    },
+    {
+      "name": "map_locating",
+      "value": "Locating..."
+    },
+    {
+      "name": "map_locate_permission_denied",
+      "value": "Location permission denied. Allow location access in system settings."
+    },
+    {
+      "name": "map_locate_permission_failed",
+      "value": "Failed to request location permission: %s"
+    },
+    {
+      "name": "map_locate_failed",
+      "value": "Failed to get current location: %s"
+    },
+    {
+      "name": "permission_location_reason",
+      "value": "Used to locate and select the current position on the map"
+    },
+    {
+      "name": "account_qr_guide",
+      "value": "Scan this QR code on another device to add your account to it."
+    },
+    {
+      "name": "account_qr_warning",
+      "value": "Warning: the shared QR code contains account credentials. Do not share it with anyone you do not trust."
+    },
+    {
+      "name": "account_qr_generate_failed",
+      "value": "Failed to generate QR code: %s"
+    },
+    {
+      "name": "account_qr_unavailable",
+      "value": "This account has no shareable credential. Please log out and log in again."
+    },
+    {
+      "name": "account_device_tip",
+      "value": "Device code %s"
+    },
+    {
+      "name": "account_section_added",
+      "value": "Added users"
+    },
+    {
+      "name": "account_manage_face_short",
+      "value": "Manage face photos"
+    },
+    {
+      "name": "settings_groups_desc",
+      "value": "View group chat sign-in activities"
+    },
+    {
+      "name": "settings_accounts_desc",
+      "value": "Add, share and manage proxy accounts"
+    },
+    {
+      "name": "settings_version",
+      "value": "Version %s"
+    },
+    {
+      "name": "map_coords",
+      "value": "Longitude: %s, Latitude: %s"
+    },
+    {
+      "name": "map_location_label",
+      "value": "Location: %s"
     }
   ]
 }

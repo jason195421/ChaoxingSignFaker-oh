@@ -48,7 +48,12 @@ export function extractUrlFromText(raw: string): string {
   }
   const match = trimmed.match(/https?:\/\/[^\s，。、]+/);
   if (match !== null && match.length > 0) {
-    return match[0];
+    let candidate: string = match[0];
+    const trailing: string = '.,;:!?)]}，。、；：！？）》】';
+    while (candidate.length > 0 && trailing.indexOf(candidate.charAt(candidate.length - 1)) >= 0) {
+      candidate = candidate.substring(0, candidate.length - 1);
+    }
+    return candidate;
   }
   return trimmed;
 }
@@ -58,7 +63,11 @@ export function parseShareLink(raw: string, isFromQr: boolean = false): Result<S
   if (trimmed.length === 0) {
     return Result.failure<ShareLinkData>(I18n.t('error_link_empty'));
   }
-  const url: string = isFromQr ? trimmed : extractUrlFromText(trimmed);
+  let url: string = isFromQr ? trimmed : extractUrlFromText(trimmed);
+  const hashIndex: number = url.indexOf('#');
+  if (hashIndex >= 0) {
+    url = url.substring(0, hashIndex);
+  }
   const schemeIndex: number = url.indexOf('://');
   if (schemeIndex <= 0) {
     return Result.failure<ShareLinkData>(isFromQr ? I18n.t('error_qr_invalid_link') : I18n.t('error_link_format'));
@@ -86,7 +95,7 @@ export function parseShareLink(raw: string, isFromQr: boolean = false): Result<S
     if (eqIndex <= 0) {
       continue;
     }
-    const key: string = pair.substring(0, eqIndex);
+    const key: string = pair.substring(0, eqIndex).toLowerCase();
     const rawValue: string = pair.substring(eqIndex + 1);
     const decoded = runCatching<string>((): string => decodeURIComponent(rawValue.replace(/\+/g, '%20')));
     const value: string = decoded.isSuccess && decoded.data !== null ? decoded.data : rawValue;
