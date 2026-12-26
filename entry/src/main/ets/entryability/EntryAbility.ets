@@ -13,7 +13,7 @@ export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     I18n.init(this.context);
     PreferencesStore.init(this.context);
-    this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT);
+    this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
     hilog.info(DOMAIN, 'ChaoxingCompanion', 'Ability onCreate');
   }
 
@@ -26,7 +26,7 @@ export default class EntryAbility extends UIAbility {
     if (mainWindow === null) {
       return;
     }
-    const contentColor: string = '#1B2430';
+    const contentColor: string = isDark ? '#E6E0E9' : '#1D1B20';
     mainWindow.setWindowSystemBarProperties({
       statusBarColor: '#00000000',
       navigationBarColor: '#00000000',

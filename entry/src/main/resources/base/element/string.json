@@ -1275,6 +1275,102 @@
     {
       "name": "map_location_label",
       "value": "Location: %s"
+    },
+    {
+      "name": "tab_sign",
+      "value": "Sign in"
+    },
+    {
+      "name": "tab_accounts",
+      "value": "Delegates"
+    },
+    {
+      "name": "login_intro",
+      "value": "ChaoxingSignFaker needs your Chaoxing account information.\nSign in with your Chaoxing account."
+    },
+    {
+      "name": "settings_logged_in_user",
+      "value": "Signed in as %s"
+    },
+    {
+      "name": "settings_activities_desc",
+      "value": "View sign-ins across all courses"
+    },
+    {
+      "name": "confirm_logout",
+      "value": "Sign out of this account?"
+    },
+    {
+      "name": "course_search_placeholder",
+      "value": "Search courses, teachers or schools"
+    },
+    {
+      "name": "action_clear_search",
+      "value": "Clear search"
+    },
+    {
+      "name": "course_no_matches",
+      "value": "No courses match “%s”"
+    },
+    {
+      "name": "merged_course_notice",
+      "value": "This course appears %d times. Sign-ins from all classes are shown together."
+    },
+    {
+      "name": "course_open_groups",
+      "value": "Find sign-ins\nin group chats"
+    },
+    {
+      "name": "course_open_scanner",
+      "value": "Scan a QR code\nto open a sign-in"
+    },
+    {
+      "name": "course_qr_not_found",
+      "value": "No matching QR sign-in was found in your courses."
+    },
+    {
+      "name": "activity_start_time",
+      "value": "Starts: %s"
+    },
+    {
+      "name": "activity_end_time",
+      "value": "Ends: %s"
+    },
+    {
+      "name": "activity_manual_end",
+      "value": "Manually"
+    },
+    {
+      "name": "group_search_placeholder",
+      "value": "Search group chats"
+    },
+    {
+      "name": "group_no_matches",
+      "value": "No group chats match “%s”"
+    },
+    {
+      "name": "group_browse_title",
+      "value": "Find sign-ins in group chats"
+    },
+    {
+      "name": "group_name",
+      "value": "Group: %s"
+    },
+    {
+      "name": "group_loading_hint",
+      "value": "Loading groups may take a moment…"
+    },
+    {
+      "name": "action_back",
+      "value": "Back"
+    },
+    {
+      "name": "star_item",
+      "value": "Pin to top"
+    },
+    {
+      "name": "unstar_item",
+      "value": "Remove star"
     }
   ]
 }

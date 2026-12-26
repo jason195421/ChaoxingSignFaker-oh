@@ -1275,6 +1275,102 @@
     {
       "name": "map_location_label",
       "value": "位置: %s"
+    },
+    {
+      "name": "tab_sign",
+      "value": "签到"
+    },
+    {
+      "name": "tab_accounts",
+      "value": "代签"
+    },
+    {
+      "name": "login_intro",
+      "value": "随地大小签（ChaoxingSignFaker）需要你的学习通账号信息\n请登录你的学习通账号"
+    },
+    {
+      "name": "settings_logged_in_user",
+      "value": "登录用户：%s"
+    },
+    {
+      "name": "settings_activities_desc",
+      "value": "查看所有课程的签到活动"
+    },
+    {
+      "name": "confirm_logout",
+      "value": "确定要登出吗？"
+    },
+    {
+      "name": "course_search_placeholder",
+      "value": "搜索课程名称 / 老师 / 学校"
+    },
+    {
+      "name": "action_clear_search",
+      "value": "清除搜索"
+    },
+    {
+      "name": "course_no_matches",
+      "value": "没有找到与“%s”匹配的课程"
+    },
+    {
+      "name": "merged_course_notice",
+      "value": "此课程名称在课程列表里面出现了%d次，已将所有班级的签到活动合并显示。"
+    },
+    {
+      "name": "course_open_groups",
+      "value": "从群聊列表\n查找签到"
+    },
+    {
+      "name": "course_open_scanner",
+      "value": "扫描签到二维码\n快速跳转"
+    },
+    {
+      "name": "course_qr_not_found",
+      "value": "在当前账号的课程中没有找到对应的二维码签到活动。"
+    },
+    {
+      "name": "activity_start_time",
+      "value": "开始时间：%s"
+    },
+    {
+      "name": "activity_end_time",
+      "value": "结束时间：%s"
+    },
+    {
+      "name": "activity_manual_end",
+      "value": "手动结束"
+    },
+    {
+      "name": "group_search_placeholder",
+      "value": "搜索群聊名称"
+    },
+    {
+      "name": "group_no_matches",
+      "value": "没有找到与“%s”匹配的群聊"
+    },
+    {
+      "name": "group_browse_title",
+      "value": "当前正从群聊列表中查找签到"
+    },
+    {
+      "name": "group_name",
+      "value": "群聊名称：%s"
+    },
+    {
+      "name": "group_loading_hint",
+      "value": "此过程加载时间较久\n请耐心等待…"
+    },
+    {
+      "name": "action_back",
+      "value": "返回"
+    },
+    {
+      "name": "star_item",
+      "value": "星标置顶"
+    },
+    {
+      "name": "unstar_item",
+      "value": "取消星标"
     }
   ]
 }

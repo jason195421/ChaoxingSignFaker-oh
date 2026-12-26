@@ -1,9 +1,8 @@
 import { common } from '@kit.AbilityKit';
 import { AppState } from '../common/AppState';
 import { I18n } from '../common/I18n';
-import { Course, SignActivity, SignPageParam } from '../model/Entities';
-import { GlassBackdrop } from '../components/GlassBackdrop';
-import { CourseActivityPage, ActivityOverviewPage } from './ActivityListPage';
+import { Course, SignPageParam } from '../model/Entities';
+import { ActivityListPage } from './ActivityListPage';
 import { AccountManagerPage } from './AccountManagerPage';
 import { CourseListPage } from './CourseListPage';
 import { FacePhotoManagerPage } from './FacePhotoManagerPage';
@@ -29,12 +28,10 @@ struct Index {
 
   @Builder
   pageMap(name: string) {
-    if (name === 'CourseActivities') {
-      CourseActivityPage()
+    if (name === 'CourseActivities' || name === 'ActivityOverview') {
+      ActivityListPage()
     } else if (name === 'SignPage') {
       SignPage()
-    } else if (name === 'AccountManager') {
-      AccountManagerPage()
     } else if (name === 'FacePhotoManager') {
       FacePhotoManagerPage()
     } else if (name === 'GroupSign') {
@@ -45,120 +42,94 @@ struct Index {
   }
 
   @Builder
-  TabBuilder(index: number) {
-    Column() {
-      Column({ space: 3 }) {
-        Text(this.tabIcon(index))
-          .fontSize(20)
-          .fontWeight(FontWeight.Bold)
-          .fontColor(this.currentTabIndex === index ? $r('app.color.primary') : '#CCFFFFFF')
-        Text(this.tabLabel(index))
-          .fontSize(11)
-          .fontWeight(this.currentTabIndex === index ? FontWeight.Bold : FontWeight.Normal)
-          .fontColor(this.currentTabIndex === index ? $r('app.color.primary') : '#CCFFFFFF')
+  tabItem(index: number, icon: Resource, label: Resource) {
+    Column({ space: 2 }) {
+      Image(icon)
+        .width(26)
+        .height(26)
+        .fillColor($r('app.color.on_primary_soft'))
+        .opacity(this.currentTabIndex === index ? 1 : 0.6)
+        .animation({ duration: 300 })
+      if (this.currentTabIndex === index) {
+        Text(label)
+          .fontSize(12)
+          .fontColor($r('app.color.on_primary_soft'))
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
-      .width('30%')
-      .constraintSize({ minWidth: 72, maxWidth: 110 })
-      .height(46)
-      .justifyContent(FlexAlign.Center)
-      .backgroundColor(this.currentTabIndex === index ? '#FFFFFF' : '#00FFFFFF')
-      .borderRadius(23)
     }
     .width('100%')
-    .height(68)
+    .height(56)
     .justifyContent(FlexAlign.Center)
-    .backgroundColor($r('app.color.primary'))
+    .accessibilityText(label)
   }
 
   build() {
-    Stack() {
-      GlassBackdrop()
-        .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
-
-      Navigation(this.pathStack) {
-        if (this.isLoggedIn) {
-          Tabs({ barPosition: BarPosition.End, index: this.currentTabIndex }) {
-            TabContent() {
-              CourseListPage({
-                onOpenCourse: (course: Course): void => {
-                  this.pathStack.pushPath({ name: 'CourseActivities', param: course });
-                }
-              })
-            }
-            .tabBar(this.TabBuilder(0))
-
-            TabContent() {
-              ActivityOverviewPage({
-                onOpenActivity: (activity: SignActivity): void => {
-                  const param: SignPageParam = {
-                    activity: activity,
-                    defaultProfileKey: 'self'
-                  };
-                  this.pathStack.pushPath({ name: 'SignPage', param: param });
-                }
-              })
-            }
-            .tabBar(this.TabBuilder(1))
-
-            TabContent() {
-              SettingsPage({
-                onLogout: (): void => {
-                  this.isLoggedIn = false;
-                },
-                onOpenAccounts: (): void => {
-                  this.pathStack.pushPath({ name: 'AccountManager' });
-                },
-                onOpenGroups: (): void => {
-                  this.pathStack.pushPath({ name: 'GroupSign' });
-                }
-              })
-            }
-            .tabBar(this.TabBuilder(2))
+    Navigation(this.pathStack) {
+      if (this.isLoggedIn) {
+        Tabs({ barPosition: BarPosition.End, index: this.currentTabIndex }) {
+          TabContent() {
+            CourseListPage({
+              onOpenCourse: (courses: Course[]): void => {
+                this.pathStack.pushPath({ name: 'CourseActivities', param: courses });
+              },
+              onOpenGroups: (): void => {
+                this.pathStack.pushPath({ name: 'GroupSign' });
+              },
+              onOpenActivity: (param: SignPageParam): void => {
+                this.pathStack.pushPath({ name: 'SignPage', param: param });
+              }
+            })
           }
-          .width('100%')
-          .height('100%')
-          .barHeight(68)
-          .barBackgroundColor($r('app.color.primary'))
-          .barBackgroundBlurStyle(BlurStyle.NONE)
-          .backgroundColor($r('app.color.page_background'))
-          .onChange((index: number) => {
-            this.currentTabIndex = index;
-          })
-        } else {
-          LoginPage({
-            onLoginSuccess: (): void => {
-              this.isLoggedIn = true;
+          .tabBar(this.tabItem(0, $r('app.media.ic_clipboard_pen_line'), $r('app.string.tab_sign')))
+
+          TabContent() {
+            if (this.currentTabIndex === 1) {
+              AccountManagerPage({
+                onOpenFacePhotos: (key: string): void => {
+                  this.pathStack.pushPath({ name: 'FacePhotoManager', param: key });
+                }
+              })
             }
-          })
+          }
+          .tabBar(this.tabItem(1, $r('app.media.ic_users_round'), $r('app.string.tab_accounts')))
+
+          TabContent() {
+            SettingsPage({
+              onLogout: (): void => {
+                this.currentTabIndex = 0;
+                this.isLoggedIn = false;
+              },
+              onOpenActivities: (): void => {
+                this.pathStack.pushPath({ name: 'ActivityOverview' });
+              }
+            })
+          }
+          .tabBar(this.tabItem(2, $r('app.media.ic_settings'), $r('app.string.page_settings')))
         }
+        .width('100%')
+        .height('100%')
+        .barHeight(56)
+        .barBackgroundColor($r('app.color.primary_soft'))
+        .barBackgroundBlurStyle(BlurStyle.NONE)
+        .backgroundColor($r('app.color.page_background'))
+        .scrollable(false)
+        .onChange((index: number) => {
+          this.currentTabIndex = index;
+        })
+      } else {
+        LoginPage({
+          onLoginSuccess: (): void => {
+            this.isLoggedIn = true;
+          }
+        })
       }
-      .navDestination(this.pageMap)
-      .hideTitleBar(true)
-      .backgroundColor('rgba(255,255,255,0)')
-      .width('100%')
-      .height('100%')
     }
+    .navDestination(this.pageMap)
+    .hideTitleBar(true)
+    .mode(NavigationMode.Stack)
+    .backgroundColor($r('app.color.page_background'))
     .width('100%')
     .height('100%')
-  }
-
-  private tabIcon(index: number): string {
-    if (index === 0) {
-      return '▤';
-    }
-    if (index === 1) {
-      return '◷';
-    }
-    return '⚙';
-  }
-
-  private tabLabel(index: number): ResourceStr {
-    if (index === 0) {
-      return $r('app.string.page_courses');
-    }
-    if (index === 1) {
-      return $r('app.string.page_activities');
-    }
-    return $r('app.string.page_settings');
   }
 }

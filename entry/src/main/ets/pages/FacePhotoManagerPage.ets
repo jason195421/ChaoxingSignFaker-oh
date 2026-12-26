@@ -57,7 +57,7 @@ export struct FacePhotoManagerPage {
                 ForEach(this.profiles, (profile: SignAccountProfile) => {
                   Text((profile.isSelf ? I18n.t('account_self_prefix') : '') + profile.displayName)
                     .fontSize(13)
-                    .fontColor(this.selectedKey === profile.key ? '#FFFFFF' : $r('app.color.text_primary'))
+                    .fontColor(this.selectedKey === profile.key ? $r('app.color.on_primary') : $r('app.color.text_primary'))
                     .backgroundColor(this.selectedKey === profile.key ? $r('app.color.primary') : $r('app.color.glass_chip'))
                     .border({
                       width: 1,
@@ -154,7 +154,7 @@ export struct FacePhotoManagerPage {
                     if (photo.isFailureBefore) {
                       Text(I18n.t('face_failed_before'))
                         .fontSize(11)
-                        .fontColor('#B3261E')
+                        .fontColor($r('app.color.danger'))
                         .margin({ top: 4 })
                     }
                   }

@@ -1,13 +1,12 @@
 import { common } from '@kit.AbilityKit';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
-import { scanBarcode, scanCore } from '@kit.ScanKit';
 import { AppState } from '../common/AppState';
 import { compressImage } from '../common/ImageCompressor';
 import { I18n } from '../common/I18n';
 import { LocationPickerParam } from './LocationPickerPage';
 import { ProfileFaceTracker } from '../common/ProfileFaceTracker';
 import { CallOutcome, requirePredictable, runCatching, safeCallOutcome } from '../common/Result';
-import { isScanCancelError } from '../common/ScanHelper';
+import { isScanCancelError, scanQrValue } from '../common/ScanHelper';
 import { ErrorBanner } from '../components/CommonComponents';
 import {
   glassCardColumn,
@@ -288,7 +287,7 @@ export struct SignPage {
                         .fontSize(12)
                         .padding({ left: 12, right: 12 })
                         .backgroundColor(option.isSelected ? $r('app.color.primary') : $r('app.color.glass_chip'))
-                        .fontColor(option.isSelected ? '#FFFFFF' : $r('app.color.text_primary'))
+                        .fontColor(option.isSelected ? $r('app.color.on_primary') : $r('app.color.text_primary'))
                         .border({
                           width: 1,
                           color: option.isSelected ? '#33FFFFFF' : $r('app.color.glass_border')
@@ -384,7 +383,7 @@ export struct SignPage {
                         .layoutWeight(1)
                       Text(item.message)
                         .fontSize(12)
-                        .fontColor(item.isSuccess ? $r('app.color.success') : '#B3261E')
+                        .fontColor(item.isSuccess ? $r('app.color.success') : $r('app.color.danger'))
                         .textAlign(TextAlign.End)
                     }
                     .width('100%')
@@ -435,7 +434,7 @@ export struct SignPage {
         this.activity = param.activity;
         this.signType = resolveSignType(param.activity.otherId);
         this.initAccountOptions(param.defaultProfileKey !== undefined ? param.defaultProfileKey : 'self');
-        this.loadPrimarySigner();
+        this.loadPrimarySigner(param.scannedValue);
       }
     })
   }
@@ -590,7 +589,7 @@ export struct SignPage {
         if (this.qrStatusText.length > 0) {
           Text(this.qrStatusText)
             .fontSize(13)
-            .fontColor(this.isQrExpired === true ? '#B3261E' : $r('app.color.success'))
+            .fontColor(this.isQrExpired === true ? $r('app.color.danger') : $r('app.color.success'))
             .margin({ top: 6 })
             .alignSelf(ItemAlign.Start)
         }
@@ -775,7 +774,7 @@ export struct SignPage {
         if (this.captchaError.length > 0) {
           Text(this.captchaError)
             .fontSize(12)
-            .fontColor('#B3261E')
+            .fontColor($r('app.color.danger'))
             .margin({ top: 8 })
         }
         Slider({ value: this.captchaPercent, min: 0, max: 100, step: 1 })
@@ -783,7 +782,7 @@ export struct SignPage {
           .constraintSize({ maxWidth: 300 })
           .selectedColor($r('app.color.primary'))
           .trackColor($r('app.color.glass_border'))
-          .blockColor('#FFFFFF')
+          .blockColor($r('app.color.primary'))
           .margin({ top: 12 })
           .enabled(!this.isCaptchaLoading && !this.isVerifyingCaptcha && this.captchaInfo !== null)
           .onChange((value: number, mode: SliderChangeMode) => {
@@ -1040,7 +1039,7 @@ export struct SignPage {
     return seq !== this.loadSequence;
   }
 
-  private loadPrimarySigner(): void {
+  private loadPrimarySigner(scannedValue?: string): void {
     const seq: number = ++this.loadSequence;
     this.isLoading = true;
     this.errorMessage = '';
@@ -1109,6 +1108,9 @@ export struct SignPage {
       this.isLoading = false;
       if (!outcome.isSuccess) {
         this.errorMessage = outcome.error;
+      } else if (scannedValue && this.signType === SignType.QRCODE && this.activityStatus === SignActivityStatus.READY_TO_SIGN) {
+        this.qrRawInput = scannedValue;
+        this.parseQr(scannedValue);
       }
     });
   }
@@ -1601,18 +1603,10 @@ export struct SignPage {
 
   private scanQrCode(): void {
     const context: common.Context = this.getUIContext().getHostContext() as common.Context;
-    const options: scanBarcode.ScanOptions = {
-      scanTypes: [scanCore.ScanType.QR_CODE],
-      enableMultiMode: false,
-      enableAlbum: true
-    };
-    safeCallOutcome<scanBarcode.ScanResult>(async (): Promise<scanBarcode.ScanResult> => {
-      return await scanBarcode.startScanForResult(context, options);
-    }).then((outcome: CallOutcome<scanBarcode.ScanResult>) => {
+    scanQrValue(context).then((outcome: CallOutcome<string>) => {
       if (outcome.isSuccess && outcome.data !== null) {
-        const value: string = outcome.data.originalValue;
-        this.qrRawInput = value;
-        this.parseQr(value);
+        this.qrRawInput = outcome.data;
+        this.parseQr(outcome.data);
       } else if (!outcome.isSuccess && !isScanCancelError(outcome.rawError)) {
         this.errorMessage = I18n.t('sign_scan_failed', outcome.error);
       }

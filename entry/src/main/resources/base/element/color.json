@@ -2,211 +2,135 @@
   "color": [
     {
       "name": "start_window_background",
-      "value": "#FFFFFF"
+      "value": "#FFFBFE"
     },
     {
       "name": "primary",
-      "value": "#0FA697"
+      "value": "#6650A4"
     },
     {
       "name": "primary_dark",
-      "value": "#0B8478"
+      "value": "#4F378B"
     },
     {
       "name": "primary_soft",
-      "value": "#E3F6F3"
+      "value": "#EADDFF"
     },
     {
       "name": "on_primary",
-      "value": "#FFFFFF"
+      "value": "#000000"
+    },
+    {
+      "name": "on_primary_soft",
+      "value": "#21005D"
     },
     {
       "name": "danger",
-      "value": "#E5484D"
+      "value": "#B3261E"
+    },
+    {
+      "name": "on_danger",
+      "value": "#FFFFFF"
     },
     {
       "name": "danger_soft",
-      "value": "#FDECEC"
+      "value": "#F9DEDC"
     },
     {
       "name": "surface",
-      "value": "#FFFFFF"
+      "value": "#FFFBFE"
     },
     {
       "name": "page_background",
-      "value": "#FFFFFF"
+      "value": "#FFFBFE"
     },
     {
       "name": "card_background",
-      "value": "#FFFFFF"
+      "value": "#F7F2FA"
     },
     {
       "name": "text_primary",
-      "value": "#1B2430"
+      "value": "#1C1B1F"
     },
     {
       "name": "text_secondary",
-      "value": "#6B7684"
-    },
-    {
-      "name": "text_on_color",
-      "value": "#1F2937"
+      "value": "#49454F"
     },
     {
       "name": "success",
-      "value": "#1F9254"
+      "value": "#175B35"
     },
     {
       "name": "warning",
-      "value": "#D97706"
+      "value": "#774B00"
     },
     {
       "name": "divider",
-      "value": "#E5E7EB"
+      "value": "#CAC4D0"
     },
     {
-      "name": "bg_top",
-      "value": "#FFFFFF"
-    },
-    {
-      "name": "bg_mid",
-      "value": "#FFFFFF"
-    },
-    {
-      "name": "bg_bottom",
-      "value": "#FFFFFF"
-    },
-    {
-      "name": "blob_blue",
-      "value": "#00FFFFFF"
-    },
-    {
-      "name": "blob_violet",
-      "value": "#00FFFFFF"
-    },
-    {
-      "name": "blob_mint",
-      "value": "#00FFFFFF"
-    },
-    {
-      "name": "blob_pink",
-      "value": "#00FFFFFF"
-    },
-    {
-      "name": "blob_amber",
-      "value": "#00FFFFFF"
-    },
-    {
-      "name": "glass_surface",
-      "value": "#FFFFFF"
-    },
-    {
-      "name": "glass_surface_strong",
-      "value": "#FFFFFF"
+      "name": "outline",
+      "value": "#79747E"
     },
     {
       "name": "glass_border",
-      "value": "#E7EBEF"
-    },
-    {
-      "name": "glass_highlight",
-      "value": "#FFFFFF"
+      "value": "#CAC4D0"
     },
     {
       "name": "glass_input",
-      "value": "#F4F6F8"
+      "value": "#00000000"
     },
     {
       "name": "glass_chip",
-      "value": "#F3F5F7"
+      "value": "#E7E0EC"
     },
     {
       "name": "glass_overlay",
       "value": "#66000000"
     },
     {
-      "name": "glass_shadow",
-      "value": "#00000000"
-    },
-    {
-      "name": "glass_accent_soft",
-      "value": "#E3F6F3"
-    },
-    {
-      "name": "glass_danger_soft",
-      "value": "#FDECEC"
-    },
-    {
-      "name": "glass_success_soft",
-      "value": "#E3F5E8"
-    },
-    {
-      "name": "glass_warning_soft",
-      "value": "#FFF3D4"
-    },
-    {
       "name": "card_yellow",
-      "value": "#FFF3D4"
-    },
-    {
-      "name": "card_coral",
-      "value": "#FFE2DA"
-    },
-    {
-      "name": "card_pink",
-      "value": "#FCE1EA"
-    },
-    {
-      "name": "card_blue",
-      "value": "#DEEBFF"
-    },
-    {
-      "name": "card_teal",
-      "value": "#D7F3EE"
+      "value": "#FFF0C3"
     },
     {
       "name": "card_orange",
-      "value": "#FFE8D2"
+      "value": "#FFE3C5"
     },
     {
       "name": "card_green",
-      "value": "#DFF3E4"
-    },
-    {
-      "name": "card_purple",
-      "value": "#ECE1FA"
+      "value": "#D1F4DD"
     },
     {
       "name": "card_yellow_ink",
-      "value": "#8A6100"
+      "value": "#664700"
     },
     {
-      "name": "card_coral_ink",
-      "value": "#B4432F"
+      "name": "profile_background",
+      "value": "#F0ADA0"
     },
     {
-      "name": "card_pink_ink",
-      "value": "#A23A68"
+      "name": "profile_content",
+      "value": "#36160F"
     },
     {
-      "name": "card_blue_ink",
-      "value": "#2B5FAD"
+      "name": "action_blue",
+      "value": "#7FB0DC"
     },
     {
-      "name": "card_teal_ink",
-      "value": "#0B7C70"
+      "name": "action_content",
+      "value": "#102638"
     },
     {
-      "name": "card_orange_ink",
-      "value": "#A8560F"
+      "name": "star",
+      "value": "#FFFF00"
     },
     {
-      "name": "card_green_ink",
-      "value": "#28764A"
+      "name": "star_inactive",
+      "value": "#AFA6C4"
     },
     {
-      "name": "card_purple_ink",
-      "value": "#6B3FA0"
+      "name": "recent_activity",
+      "value": "#FCC307"
     }
   ]
 }

@@ -49,6 +49,7 @@ export interface SignAccountProfile {
 export interface SignPageParam {
   activity: SignActivity;
   defaultProfileKey: string;
+  scannedValue?: string;
 }
 
 export interface Course {

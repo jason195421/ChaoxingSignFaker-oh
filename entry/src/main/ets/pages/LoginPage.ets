@@ -1,7 +1,6 @@
 import { AppState } from '../common/AppState';
 import { ErrorBanner } from '../components/CommonComponents';
-import { I18n } from '../common/I18n';
-import { glassCardColumn, glassInput, glassPrimaryButton } from '../common/GlassTheme';
+import { glassInput, glassPrimaryButton } from '../common/GlassTheme';
 
 @Component
 export struct LoginPage {
@@ -15,89 +14,79 @@ export struct LoginPage {
     Column() {
       Scroll() {
         Column() {
-          Column() {
-            Column() {
-              Text('✦')
-                .fontSize(26)
-                .fontColor('#FFFFFF')
-                .fontWeight(FontWeight.Bold)
-            }
-            .width(56)
+          Text($r('app.string.login_intro'))
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.text_primary'))
+            .lineHeight(24)
+            .textAlign(TextAlign.Center)
+            .margin({ bottom: 20 })
+
+          Text($r('app.string.label_username'))
+            .fontSize(16)
+            .fontColor($r('app.color.text_primary'))
+            .margin({ bottom: 4 })
+
+          TextInput({ placeholder: $r('app.string.hint_username'), text: this.username })
+            .width('100%')
             .height(56)
-            .justifyContent(FlexAlign.Center)
-            .backgroundColor($r('app.color.primary'))
-            .borderRadius(18)
-            .margin({ bottom: 14 })
+            .fontSize(16)
+            .attributeModifier(glassInput)
+            .enterKeyType(EnterKeyType.Next)
+            .enabled(!this.isLoading)
+            .onChange((value: string) => {
+              this.username = value;
+            })
 
-            Text($r('app.string.page_login'))
-              .fontSize(26)
-              .fontWeight(FontWeight.Bold)
-              .fontColor($r('app.color.text_primary'))
-              .width('100%')
-              .margin({ bottom: 20 })
+          Text($r('app.string.label_password'))
+            .fontSize(16)
+            .fontColor($r('app.color.text_primary'))
+            .margin({ top: 8, bottom: 4 })
 
-            Text($r('app.string.label_username'))
-              .fontSize(13)
-              .fontColor($r('app.color.text_secondary'))
-              .alignSelf(ItemAlign.Start)
-              .margin({ bottom: 6 })
+          TextInput({ placeholder: $r('app.string.hint_password'), text: this.password })
+            .type(InputType.Password)
+            .showPasswordIcon(true)
+            .width('100%')
+            .height(56)
+            .fontSize(16)
+            .attributeModifier(glassInput)
+            .margin({ bottom: 16 })
+            .enabled(!this.isLoading)
+            .enterKeyType(EnterKeyType.Done)
+            .onChange((value: string) => {
+              this.password = value;
+            })
+            .onSubmit(() => {
+              this.submit();
+            })
 
-            TextInput({ placeholder: $r('app.string.hint_username'), text: this.username })
-              .width('100%')
-              .height(46)
-              .fontSize(15)
-              .attributeModifier(glassInput)
-              .onChange((value: string) => {
-                this.username = value;
-              })
+          ErrorBanner({ message: this.errorMessage })
 
-            Text($r('app.string.label_password'))
-              .fontSize(13)
-              .fontColor($r('app.color.text_secondary'))
-              .alignSelf(ItemAlign.Start)
-              .margin({ top: 14, bottom: 6 })
-
-            TextInput({ placeholder: $r('app.string.hint_password'), text: this.password })
-              .type(InputType.Password)
-              .width('100%')
-              .height(46)
-              .fontSize(15)
-              .attributeModifier(glassInput)
-              .onChange((value: string) => {
-                this.password = value;
-              })
-
-            ErrorBanner({ message: this.errorMessage })
-              .margin({ top: 14 })
-
-            Button($r('app.string.action_login'))
-              .width('100%')
-              .height(48)
-              .fontSize(16)
-              .margin({ top: 10 })
-              .attributeModifier(glassPrimaryButton)
-              .enabled(!this.isLoading)
-              .onClick(() => {
-                this.submit();
-              })
+          Button() {
+            Row({ space: 8 }) {
+              if (this.isLoading) {
+                LoadingProgress()
+                  .width(18)
+                  .height(18)
+                  .color($r('app.color.on_primary'))
+              }
+              Text($r('app.string.action_login'))
+                .fontSize(16)
+                .fontWeight(FontWeight.Medium)
+                .fontColor($r('app.color.on_primary'))
+            }
           }
           .width('100%')
-          .padding(18)
-          .attributeModifier(glassCardColumn)
-          .alignItems(HorizontalAlign.Start)
-
-          Text(I18n.t('login_hint'))
-            .fontSize(12)
-            .fontColor($r('app.color.text_secondary'))
-            .lineHeight(20)
-            .width('100%')
-            .margin({ top: 14 })
-            .padding({ left: 14, right: 14, top: 12, bottom: 12 })
-            .backgroundColor($r('app.color.glass_chip'))
-            .borderRadius(16)
+          .height(42)
+          .attributeModifier(glassPrimaryButton)
+          .enabled(!this.isLoading)
+          .onClick(() => {
+            this.submit();
+          })
         }
         .width('100%')
-        .padding({ left: '5%', right: '5%', top: 20, bottom: 24 })
+        .constraintSize({ maxWidth: 512 })
+        .padding({ left: 16, right: 16, top: 16, bottom: 16 })
       }
       .width('100%')
       .constraintSize({ maxHeight: '100%' })
@@ -111,6 +100,9 @@ export struct LoginPage {
   }
 
   private async submit(): Promise<void> {
+    if (this.isLoading) {
+      return;
+    }
     this.isLoading = true;
     this.errorMessage = '';
     const result = await AppState.getInstance().login(this.username, this.password);
